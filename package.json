@@ -1,0 +1,52 @@
+{
+  "name": "g-ams-server",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "seed": "node prisma/seed.js",
+    "dev": "nodemon app.js",
+    "build": "npm run zip-files",
+    "zip-files": "mkdir -p build && zip -r build/hrsystem.zip *"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@prisma/adapter-mariadb": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "archiver": "^8.0.0",
+    "bcrypt": "^6.0.0",
+    "bcryptjs": "^3.0.3",
+    "body-parser": "^2.4.0",
+    "clear": "^0.1.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "date-fns-tz": "^3.2.0",
+    "dotenv": "^18.0.9",
+    "exceljs": "^4.4.0",
+    "express": "^5.3.0",
+    "express-async-handler": "^1.2.0",
+    "express-rate-limit": "^8.7.3",
+    "express-session": "^1.19.0",
+    "express-validator": "^7.3.2",
+    "fs": "^0.0.1-security",
+    "jsonwebtoken": "^9.0.3",
+    "luxon": "^3.7.2",
+    "mariadb": "^3.5.5",
+    "multer": "^2.5.0",
+    "mysql": "^2.18.1",
+    "mysql2": "^3.24.6",
+    "node-cron": "^4.6.0",
+    "nodemailer": "^10.3.1",
+    "os": "^0.1.2",
+    "path": "^0.12.7",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14",
+    "prisma": "^7.10.1"
+  }
+}
