@@ -1,53 +1,18 @@
-import authDao from "./departments-dao.js";
+import authDao from "./employees-dao.js";
 import {
-  comparePassword,
   generateAccessToken,
-  generateRefreshToken,
   hashRefreshToken,
 } from "../../../utils/auth.utils.js";
-
-import jwt from "jsonwebtoken";
 
 import "dotenv/config";
 
 // =====================================================
 
-async function authenticateUser(username, password) {
+async function getAllEmployees() {
   try {
-    const user = await authDao.getUserByUsername(username);
+    const fetchedEmployees = await authDao.getAllEmployees();
 
-    if (!user) {
-      const error = new Error("Username or Password is incorrect"); // Username not found
-      error.statusCode = 401;
-      throw error;
-    }
-
-    // const decryptedPassword = decrypt(user.password, keyHex);
-
-    // console.log({ password, decryptedPassword });
-
-    // const validPassword = password === decryptedPassword;
-    // const validPassword = password === user.password;
-    const validPassword = await comparePassword(password, user.passwordHash);
-
-    if (!validPassword) {
-      const error = new Error("Username or Password is incorrect"); // Invalid password
-      error.statusCode = 401;
-      throw error;
-    }
-
-    const accessToken = generateAccessToken({
-      username: user.username,
-      role: user.role,
-    });
-    const refreshToken = generateRefreshToken();
-    const hashedRefreshToken = hashRefreshToken(refreshToken);
-
-    await authDao.saveRefreshToken(user.uuid, hashedRefreshToken);
-
-    return { ...user, accessToken, refreshToken };
-
-    // return user;
+    return fetchedEmployees;
   } catch (error) {
     throw error;
   }
@@ -112,7 +77,7 @@ async function revokeRefreshToken(refreshToken) {
 }
 
 export default {
-  authenticateUser,
+  getAllEmployees,
   logout,
   refresh,
   revokeRefreshToken,

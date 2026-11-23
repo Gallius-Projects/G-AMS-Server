@@ -97,4 +97,4 @@ positionRouter.delete("/deletePosition/:id", async (req, res, next) => {
   }
 });
 
-export default authRouter;
+export default positionRouter;

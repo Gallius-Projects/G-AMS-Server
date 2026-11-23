@@ -307,24 +307,13 @@ async function getAllUsers() {
   }
 }
 
-async function getAllPositions() {
+async function getAllDepartments() {
   try {
-    const allPositions = await prisma.userpositions.findMany({
-      include: {
-        user: {
-          select: {
-            uid: true,
-            firstName: true,
-            middleIntl: true,
-            lastName: true,
-          },
-        },
-      },
-    });
+    const fetchedDepartments = await prisma.departments.findMany();
 
-    return allPositions;
+    return fetchedDepartments;
   } catch (error) {
-    console.error("Error fetching Users' Data", error);
+    console.error("Error fetching departments", error);
     throw error;
   }
 }
@@ -359,12 +348,60 @@ async function deleteUserById(uid) {
   }
 }
 
+async function getAllBrands() {
+  try {
+    const fetchedBrands = await prisma.brands.findMany();
+
+    return fetchedBrands;
+  } catch (error) {
+    console.error("Error fetching brands", error);
+    throw error;
+  }
+}
+
+async function getAllLocations() {
+  try {
+    const fetchedLocations = await prisma.locations.findMany();
+
+    return fetchedLocations;
+  } catch (error) {
+    console.error("Error fetching locations", error);
+    throw error;
+  }
+}
+
+async function getAllOffices() {
+  try {
+    const fetchedOffices = await prisma.offices.findMany();
+
+    return fetchedOffices;
+  } catch (error) {
+    console.error("Error fetching offices", error);
+    throw error;
+  }
+}
+
+async function getAllSuppliers() {
+  try {
+    const fetchedSupplierss = await prisma.suppliers.findMany();
+
+    return fetchedSupplierss;
+  } catch (error) {
+    console.error("Error fetching suppliers", error);
+    throw error;
+  }
+}
+
 export default {
   getAllCategories,
   createUser,
   updateUser,
   getAllUsers,
+  getAllDepartments,
   getUserById,
   deleteUserById,
-  getAllPositions,
+  getAllBrands,
+  getAllLocations,
+  getAllOffices,
+  getAllSuppliers,
 };

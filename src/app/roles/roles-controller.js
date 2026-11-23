@@ -1,31 +1,29 @@
 import express from "express";
-const departmentRouter = express.Router();
-import authService from "./departments-service.js";
-import sendEmail from "../../middlewares/emailSender.js";
-import { getAuthUser } from "../../../utils/auth.utils.js";
+const rolesRouter = express.Router();
+import rolesService from "./roles-service.js";
 
-departmentRouter.get("/getAllDepartments", async (req, res, next) => {
+rolesRouter.get("/getAllRoles", async (req, res, next) => {
   try {
-    const fetchedDepartments = await librariesService.getAllDepartments();
+    const fetchedRoles = await rolesService.getAllRoles();
 
-    res.json(fetchedDepartments);
+    res.json(fetchedRoles);
   } catch (error) {
     next(error);
   }
 });
 
-departmentRouter.get("/getDepartment/:id", async (req, res, next) => {
+rolesRouter.get("/getRole/:id", async (req, res, next) => {
   try {
     const id = parseInt(req.params.id, 10);
-    const fetchedDepartment = await librariesService.getDepartmentById(id);
+    const fetchedRole = await rolesService.getRoleById(id);
 
-    res.json(fetchedDepartment);
+    res.json(fetchedRole);
   } catch (error) {
     next(error);
   }
 });
 
-departmentRouter.put("/updateDepartment/:id", async (req, res, next) => {
+rolesRouter.put("/updateRole/:id", async (req, res, next) => {
   try {
     const id = parseInt(req.params.id, 10);
 
@@ -66,19 +64,19 @@ departmentRouter.put("/updateDepartment/:id", async (req, res, next) => {
 
     // console.log("Processed data for update:", data);
 
-    const result = await librariesService.updateLocation(id, data);
+    const result = await rolesService.updateRole(id, data);
 
     if (result === 0) {
-      throw new NotFoundError("Location not found");
+      throw new NotFoundError("Role not found");
     }
 
     // Create a new object without the "password" property
-    const LocationData = { ...result };
+    const roleData = { ...result };
 
     res.status(201).json({
-      message: "Location updated successfully",
+      message: "Role updated successfully",
       data: {
-        ...LocationData,
+        ...roleData,
       },
     });
   } catch (error) {
@@ -86,15 +84,15 @@ departmentRouter.put("/updateDepartment/:id", async (req, res, next) => {
   }
 });
 
-departmentRouter.delete("/deleteDepartment/:id", async (req, res, next) => {
+rolesRouter.delete("/deleteRole/:id", async (req, res, next) => {
   try {
     const id = parseInt(req.params.id, 10);
-    const deletedDepartment = await librariesService.deleteDepartmentById(id);
+    const deletedRole = await rolesService.deleteRoleById(id);
 
-    res.json(deletedDepartment);
+    res.json(deletedRole);
   } catch (error) {
     next(error);
   }
 });
 
-export default authRouter;
+export default rolesRouter;

@@ -1,4 +1,4 @@
-import authDao from "./employee-dao.js";
+import authDao from "./roles-dao.js";
 import {
   comparePassword,
   generateAccessToken,

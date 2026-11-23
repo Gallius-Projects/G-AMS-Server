@@ -137,14 +137,13 @@ async function getUserById(uid) {
   }
 }
 
-async function getAllPositions() {
+async function getAllDepartments() {
   try {
-    const fetchedPositions = await librariesDao.getAllPositions();
+    const fetchedDepartments = await librariesDao.getAllDepartments();
 
-    return fetchedPositions;
+    return fetchedDepartments;
   } catch (error) {
-    console.error("Error!", error);
-    throw new Error("Error in Process");
+    throw error;
   }
 }
 
@@ -159,11 +158,55 @@ async function deleteUserById(uid) {
   }
 }
 
+async function getAllBrands() {
+  try {
+    const fetchedBrands = await librariesDao.getAllBrands();
+
+    return fetchedBrands;
+  } catch (error) {
+    throw error;
+  }
+}
+
+async function getAllLocations() {
+  try {
+    const fetchedLocations = await librariesDao.getAllLocations();
+
+    return fetchedLocations;
+  } catch (error) {
+    throw error;
+  }
+}
+
+async function getAllOffices() {
+  try {
+    const fetchedOffices = await librariesDao.getAllOffices();
+
+    return fetchedOffices;
+  } catch (error) {
+    throw error;
+  }
+}
+
+async function getAllSuppliers() {
+  try {
+    const fetchedSuppliers = await librariesDao.getAllSuppliers();
+
+    return fetchedSuppliers;
+  } catch (error) {
+    throw error;
+  }
+}
+
 export default {
   getAllCategories,
   update,
   getAll,
   getUserById,
-  getAllPositions,
+  getAllDepartments,
   deleteUserById,
+  getAllBrands,
+  getAllLocations,
+  getAllOffices,
+  getAllSuppliers,
 };

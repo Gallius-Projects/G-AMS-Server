@@ -2,33 +2,44 @@ import phtimezone from "../../middlewares/phtimezone.js";
 
 import { prisma } from "../../config/prisma.js";
 
-async function getUserByUsername(username) {
+async function getAllEmployees() {
   try {
-    // console.log({ username });
-
-    const fetcheduser = await prisma.accounts.findUnique({
-      where: {
-        username,
-      },
-      select: {
-        uuid: true,
-        username: true,
-        passwordHash: true,
-        role: true,
-        employee: {
-          select: {
-            firstName: true,
-            lastName: true,
-            middleName: true,
-            employeeId: true,
+    const fetchedEmployees = await prisma.employees.findMany({
+      include: {
+        position: true,
+        department: true,
+        accounts: true,
+        accountLogs: {
+          include: {
+            involvedUser: {
+              include: {
+                employee: { select: { firstName: true, lastName: true } },
+              },
+            },
           },
+          orderBy: [{ updatedAt: "desc" }],
+          take: 1,
         },
       },
     });
 
-    return fetcheduser;
+    const employeesWithLatestLog = fetchedEmployees.map((employee) => {
+      const latestLog = employee?.accountLogs[0];
+
+      return {
+        ...employee,
+        updatedAt: latestLog?.updatedAt,
+        updatedBy: latestLog?.involvedUser?.employee
+          ? latestLog?.involvedUser?.employee.firstName +
+            " " +
+            latestLog?.involvedUser?.employee.lastName
+          : "--",
+      };
+    });
+
+    return employeesWithLatestLog;
   } catch (error) {
-    console.error("Error Authentication", error);
+    console.error("Error fetching employees", error);
     throw error;
   }
 }
@@ -97,7 +108,7 @@ async function revokeRefreshToken(hashedRefreshToken) {
 }
 
 export default {
-  getUserByUsername,
+  getAllEmployees,
   getUserByRefreshToken,
   saveRefreshToken,
   revokeRefreshToken,

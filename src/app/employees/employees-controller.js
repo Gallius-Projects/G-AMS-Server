@@ -1,12 +1,10 @@
 import express from "express";
 const employeeRouter = express.Router();
-import authService from "./employee-service.js";
-import sendEmail from "../../middlewares/emailSender.js";
-import { getAuthUser } from "../../../utils/auth.utils.js";
+import employeeService from "./employees-service.js";
 
 employeeRouter.get("/getAllEmployees", async (req, res, next) => {
   try {
-    const fetchedEmployees = await librariesService.getAllEmployees();
+    const fetchedEmployees = await employeeService.getAllEmployees();
 
     res.json(fetchedEmployees);
   } catch (error) {
@@ -17,7 +15,7 @@ employeeRouter.get("/getAllEmployees", async (req, res, next) => {
 employeeRouter.get("/getEmployee/:id", async (req, res, next) => {
   try {
     const id = parseInt(req.params.id, 10);
-    const fetchedEmployee = await librariesService.getEmployeeById(id);
+    const fetchedEmployee = await employeeService.getEmployeeById(id);
 
     res.json(fetchedEmployee);
   } catch (error) {
@@ -66,7 +64,7 @@ employeeRouter.put("/updateEmployee/:id", async (req, res, next) => {
 
     // console.log("Processed data for update:", data);
 
-    const result = await librariesService.updateLocation(id, data);
+    const result = await employeeService.updateLocation(id, data);
 
     if (result === 0) {
       throw new NotFoundError("Location not found");
@@ -89,7 +87,7 @@ employeeRouter.put("/updateEmployee/:id", async (req, res, next) => {
 employeeRouter.delete("/deleteEmployee/:id", async (req, res, next) => {
   try {
     const id = parseInt(req.params.id, 10);
-    const deletedEmployee = await librariesService.deleteEmployeeById(id);
+    const deletedEmployee = await employeeService.deleteEmployeeById(id);
 
     res.json(deletedEmployee);
   } catch (error) {
@@ -97,4 +95,4 @@ employeeRouter.delete("/deleteEmployee/:id", async (req, res, next) => {
   }
 });
 
-export default authRouter;
+export default employeeRouter;
