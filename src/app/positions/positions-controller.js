@@ -1,12 +1,12 @@
 import express from "express";
 const positionRouter = express.Router();
-import authService from "./Positions-service.js";
+import positionService from "./positions-service.js";
 import sendEmail from "../../middlewares/emailSender.js";
 import { getAuthUser } from "../../../utils/auth.utils.js";
 
 positionRouter.get("/getAllPositions", async (req, res, next) => {
   try {
-    const fetchedPositions = await librariesService.getAllPositions();
+    const fetchedPositions = await positionService.getAllPositions();
 
     res.json(fetchedPositions);
   } catch (error) {
@@ -17,7 +17,7 @@ positionRouter.get("/getAllPositions", async (req, res, next) => {
 positionRouter.get("/getPosition/:id", async (req, res, next) => {
   try {
     const id = parseInt(req.params.id, 10);
-    const fetchedPosition = await librariesService.getPositionById(id);
+    const fetchedPosition = await positionService.getPositionById(id);
 
     res.json(fetchedPosition);
   } catch (error) {
@@ -66,7 +66,7 @@ positionRouter.put("/updatePosition/:id", async (req, res, next) => {
 
     // console.log("Processed data for update:", data);
 
-    const result = await librariesService.updateLocation(id, data);
+    const result = await positionService.updateLocation(id, data);
 
     if (result === 0) {
       throw new NotFoundError("Location not found");
@@ -89,7 +89,7 @@ positionRouter.put("/updatePosition/:id", async (req, res, next) => {
 positionRouter.delete("/deletePosition/:id", async (req, res, next) => {
   try {
     const id = parseInt(req.params.id, 10);
-    const deletedPosition = await librariesService.deletePositionById(id);
+    const deletedPosition = await positionService.deletePositionById(id);
 
     res.json(deletedPosition);
   } catch (error) {

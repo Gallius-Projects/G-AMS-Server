@@ -1,6 +1,7 @@
 import phtimezone from "../../middlewares/phtimezone.js";
 
 import { prisma } from "../../config/prisma.js";
+import { getAuthUser } from "../../../utils/auth.utils.js";
 
 async function getAllAssets(requestedPage = 1, limit = 10, search = "") {
   try {
@@ -88,7 +89,7 @@ async function getAllAssets(requestedPage = 1, limit = 10, search = "") {
       const latestLog = asset?.inventoryLogs[0];
 
       return {
-        ...item,
+        ...asset,
         updatedAt: latestLog?.updatedAt,
         updatedBy: latestLog?.involvedUser?.employee
           ? latestLog?.involvedUser?.employee.firstName +
@@ -115,72 +116,194 @@ async function getAllAssets(requestedPage = 1, limit = 10, search = "") {
   }
 }
 
-async function getUserByRefreshToken(hashedRefreshToken) {
+async function getAssetById(id) {
   try {
-    const refreshTokenResult = await prisma.refreshToken.findFirst({
+    const fetchedAsset = await prisma.inventoryItems.findFirst({
       where: {
-        tokenHash: hashedRefreshToken,
-        revokedAt: null,
+        id,
       },
     });
 
-    const fetcheduser = await prisma.accounts.findUnique({
-      where: {
-        uuid: refreshTokenResult.userId,
-      },
-      select: {
-        username: true,
-        role: true,
-      },
-    });
-
-    return fetcheduser;
+    return fetchedAsset;
   } catch (error) {
-    console.error("Error Authentication", error);
+    console.error("Error Asset", error);
     throw error;
   }
 }
 
-async function saveRefreshToken(uuid, hashedToken) {
+async function generateAssetTag(officeId, categoryId, locationId) {
   try {
-    const expiresAt = new Date(Date.now() + 8 * 60 * 60 * 1000);
-
-    // Save to database
-    await prisma.refreshToken.create({
-      data: {
-        userId: uuid,
-        tokenHash: hashedToken,
-        expiresAt,
+    const lastLog = await prisma.inventoryLogs.findFirst({
+      where: {
+        updatedItem: {
+          categoryId: parseInt(categoryId),
+          officeId: parseInt(officeId),
+          locationId: parseInt(locationId),
+        },
+      },
+      orderBy: [{ updatedAt: "desc" }],
+      include: {
+        updatedItem: true,
       },
     });
+
+    const lastRelatedItem = lastLog?.updatedItem;
+
+    const office = await prisma.offices.findUnique({
+      where: { id: parseInt(officeId) },
+    });
+
+    const category = await prisma.categories.findUnique({
+      where: { id: parseInt(categoryId) },
+    });
+
+    const location = await prisma.locations.findUnique({
+      where: { id: parseInt(locationId) },
+    });
+
+    const slicedYear = new Date().getFullYear().toString().slice(-2);
+
+    const officeCode = office?.abbreviation || "--";
+    const locationCode = location?.abbreviation || "--";
+    const categoryCode = category?.abbreviation || "--";
+
+    let nextItemNumber = "0001";
+
+    if (lastRelatedItem) {
+      const lastAssetTag = lastRelatedItem?.newAssetTag || "0000";
+
+      const lastFour = lastAssetTag.slice(-4);
+
+      const nextNum = parseInt(lastFour) + 1;
+      nextItemNumber = String(nextNum).padStart(4, "0");
+    }
+
+    let generatedAssetTag;
+    if (location?.name === "PEZA") {
+      generatedAssetTag = `${officeCode}-OA-${locationCode}${slicedYear}-${categoryCode}${nextItemNumber}`;
+    } else {
+      generatedAssetTag = `${officeCode}-${locationCode}${slicedYear}-${categoryCode}${nextItemNumber}`;
+    }
+
+    return generatedAssetTag;
   } catch (error) {
     console.error("Error Updating Refresh Token", error);
     throw error;
   }
 }
 
-async function revokeRefreshToken(hashedRefreshToken) {
+async function addAsset(assetDetails) {
   try {
-    const result = await prisma.refreshToken.updateMany({
-      where: {
-        tokenHash: hashedRefreshToken,
-        revokedAt: null,
-      },
+    const {
+      name,
+      oldAssetTag,
+      newAssetTag,
+      serialNumber,
+      hostname,
+      status,
+      categoryId,
+      brandId,
+      locationId,
+      officeId,
+      supplierId,
+      deployedById,
+      datePurchased,
+      dateDeployed,
+      invoiceNo,
+      assetCondition,
+      isNew,
+      assignedTo,
+      purchasePrice,
+      warrantyExpiry,
+      updatedBy,
+      description,
+      remarks,
+    } = assetDetails;
+
+    if (hostname) {
+      const duplicatedHostname = await prisma.inventoryItems.findFirst({
+        where: { hostname: hostname || "" },
+      });
+
+      if (duplicatedHostname) {
+        throw new Error({ error: "Hostname already exists" }, { status: 400 });
+      }
+    }
+
+    if (oldAssetTag) {
+      const duplicatedOldAssetTag = await prisma.inventoryItems.findFirst({
+        where: { oldAssetTag },
+      });
+
+      if (duplicatedOldAssetTag) {
+        throw new Error(
+          { error: "Old Asset Tag already exists" },
+          { status: 400 },
+        );
+      }
+    }
+
+    const newItem = await prisma.inventoryItems.create({
       data: {
-        revokedAt: new Date(),
+        name,
+        oldAssetTag: oldAssetTag || null,
+        newAssetTag: newAssetTag || null,
+        serialNumber: serialNumber || "",
+        description: description || "",
+        hostname: hostname || "",
+        remarks: remarks || "",
+        status: status || "SPARE",
+        datePurchased: datePurchased || null,
+        dateDeployed: dateDeployed || null,
+        invoiceNo: invoiceNo || "",
+        assetCondition: assetCondition || "GOOD",
+        isNew: isNew ? isNew : false,
+        purchasePrice: Number(parseFloat(purchasePrice).toFixed(2)),
+        warrantyExpiry,
+        brand: {
+          connect: { id: parseInt(brandId) },
+        },
+        category: {
+          connect: { id: parseInt(categoryId) },
+        },
+        location: {
+          connect: { id: parseInt(locationId) },
+        },
+        office: {
+          connect: { id: parseInt(officeId) },
+        },
+        supplier: {
+          connect: { id: parseInt(supplierId) },
+        },
+        ...(assignedTo
+          ? { assignedEmp: { connect: { id: parseInt(assignedTo) } } }
+          : {}),
+        ...(deployedById
+          ? { deployedBy: { connect: { id: parseInt(deployedById) } } }
+          : {}),
       },
     });
 
-    return result.count > 0;
+    await prisma.inventoryLogs.create({
+      data: {
+        activity: `Item ${name} created`,
+        updatedItem: { connect: { id: newItem?.id } },
+        involvedUser: {
+          connect: { uuid: updatedBy },
+        },
+      },
+    });
+
+    return newItem;
   } catch (error) {
-    console.error("Error Revoking Refresh Token", error);
+    console.error("Error adding asset", error);
     throw error;
   }
 }
 
 export default {
   getAllAssets,
-  getUserByRefreshToken,
-  saveRefreshToken,
-  revokeRefreshToken,
+  getAssetById,
+  generateAssetTag,
+  addAsset,
 };

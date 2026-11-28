@@ -2,33 +2,28 @@ import phtimezone from "../../middlewares/phtimezone.js";
 
 import { prisma } from "../../config/prisma.js";
 
-async function getUserByUsername(username) {
+async function getAllPositions() {
   try {
-    // console.log({ username });
-
-    const fetcheduser = await prisma.accounts.findUnique({
-      where: {
-        username,
-      },
-      select: {
-        uuid: true,
-        username: true,
-        passwordHash: true,
-        role: true,
-        employee: {
-          select: {
-            firstName: true,
-            lastName: true,
-            middleName: true,
-            employeeId: true,
+    const fetchedPositions = await prisma.positions.findMany({
+      include: {
+        department: true,
+        accountLogs: {
+          include: {
+            involvedUser: {
+              include: {
+                employee: { select: { firstName: true, lastName: true } },
+              },
+            },
           },
+          orderBy: [{ updatedAt: "desc" }],
+          take: 1,
         },
       },
     });
 
-    return fetcheduser;
+    return fetchedPositions;
   } catch (error) {
-    console.error("Error Authentication", error);
+    console.error("Error fetching positions", error);
     throw error;
   }
 }
@@ -97,7 +92,7 @@ async function revokeRefreshToken(hashedRefreshToken) {
 }
 
 export default {
-  getUserByUsername,
+  getAllPositions,
   getUserByRefreshToken,
   saveRefreshToken,
   revokeRefreshToken,

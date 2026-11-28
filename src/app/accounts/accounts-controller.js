@@ -432,11 +432,11 @@ accountsRouter.put("/changePassword/:uid", async (req, res, next) => {
   }
 });
 
-accountsRouter.get("/getAllUsers", async (req, res, next) => {
+accountsRouter.get("/getAllAccounts", async (req, res, next) => {
   try {
-    const fetchedUsers = await accountsService.getAllUsers();
+    const fetchedAccounts = await accountsService.getAllAccounts();
 
-    res.json(fetchedUsers);
+    res.json(fetchedAccounts);
   } catch (error) {
     next(error);
   }

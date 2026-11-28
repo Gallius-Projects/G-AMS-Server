@@ -173,6 +173,7 @@ model inventoryItems {
   invoiceNo      String?
   dateDeployed   DateTime?
   datePurchased  DateTime?
+  warrantyExpiry DateTime?
   purchasePrice  Float
   assetCondition String?
   isNew          Boolean         @default(true)

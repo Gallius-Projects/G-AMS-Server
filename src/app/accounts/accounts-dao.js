@@ -335,27 +335,23 @@ async function changePassword(id, data) {
   }
 }
 
-async function getAllUsers() {
+async function getAllAccounts() {
   try {
-    const allUsers = await prisma.users.findMany({
+    const allAccounts = await prisma.accounts.findMany({
       include: {
-        roles: { include: { role: true } },
-        positions: true,
-        unit: true,
-        school: true,
-        userHRHead: true,
-        userHRHeadSubordinates: true,
-        userHRAssociate: true,
-        userHRAssociateSubordinates: true,
-        supervisor: true,
-        subordinates: true,
-        subUnitHead: true,
-        approvingAuthority: true,
-        approvingSubordinates: true,
+        employee: {
+          select: {
+            firstName: true,
+            lastName: true,
+            middleName: true,
+            employeeId: true,
+          },
+        },
+        role: true,
       },
     });
 
-    return allUsers;
+    return allAccounts;
   } catch (error) {
     console.error("Error fetching Users' Data", error);
     throw error;
@@ -405,7 +401,7 @@ export default {
   updateUser,
   updateUserStatus,
   changePassword,
-  getAllUsers,
+  getAllAccounts,
   getUserById,
   getAllPositions,
 };

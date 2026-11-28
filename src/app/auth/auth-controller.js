@@ -25,7 +25,7 @@ authRouter.post("/login", async (req, res, next) => {
       throw error;
     }
 
-    const { accessToken, refreshToken, passwordHash, uuid, ...userData } = user;
+    const { accessToken, refreshToken, passwordHash, ...userData } = user;
 
     delete userData.passwordHash;
 
@@ -57,8 +57,6 @@ authRouter.post("/login", async (req, res, next) => {
 authRouter.post("/logout", async (req, res, next) => {
   try {
     const refreshToken = req.cookies.refreshToken;
-
-    console.log(refreshToken);
 
     if (refreshToken) {
       await authService.revokeRefreshToken(refreshToken);

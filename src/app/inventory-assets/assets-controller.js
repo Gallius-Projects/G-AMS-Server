@@ -1,6 +1,7 @@
 import express from "express";
 const assetRouter = express.Router();
 import assetsService from "./assets-service.js";
+import { getAuthUser } from "../../../utils/auth.utils.js";
 
 assetRouter.get("/getAllAssets", async (req, res, next) => {
   try {
@@ -19,16 +20,13 @@ assetRouter.get("/getAllAssets", async (req, res, next) => {
       search,
     );
 
+    console.log(fetchedAssets);
+
     res.status(200).json({
       success: true,
-      data: fetchedAssets.result,
+      data: fetchedAssets.data,
       pagination: {
-        page: fetchedAssets.page,
-        limit: fetchedAssets.limit,
-        totalRecords: fetchedAssets.totalRecords,
-        totalPages: fetchedAssets.totalPages,
-        hasNextPage: fetchedAssets.page < fetchedAssets.totalPages,
-        hasPreviousPage: fetchedAssets.page > 1,
+        ...fetchedAssets.pagination,
       },
     });
   } catch (error) {
@@ -42,6 +40,52 @@ assetRouter.get("/getAsset/:id", async (req, res, next) => {
     const fetchedAsset = await assetsService.getAssetById(id);
 
     res.json(fetchedAsset);
+  } catch (error) {
+    next(error);
+  }
+});
+
+assetRouter.get("/generateAssetTag", async (req, res, next) => {
+  try {
+    const { officeId, categoryId, locationId } = req.query;
+
+    if (!officeId || !categoryId || !locationId) {
+      throw Error(
+        { error: "Invalid office, category, or location id" },
+        { status: 400 },
+      );
+    }
+
+    const newAssetTag = await assetsService.generateAssetTag(
+      officeId,
+      categoryId,
+      locationId,
+    );
+
+    res.json(newAssetTag);
+  } catch (error) {
+    next(error);
+  }
+});
+
+assetRouter.post("/addAsset", async (req, res, next) => {
+  try {
+    const { name, updatedBy } = req.body;
+
+    if (!name) {
+      throw new Error({ error: "Item name is required" }, { status: 400 });
+    }
+
+    const result = await assetsService.addAsset(req.body);
+
+    const assetData = { ...result };
+
+    res.status(201).json({
+      message: "Asset added successfully",
+      data: {
+        ...assetData,
+      },
+    });
   } catch (error) {
     next(error);
   }

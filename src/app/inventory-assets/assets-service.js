@@ -22,16 +22,35 @@ async function getAllAssets(search) {
   }
 }
 
-async function logout(refreshToken) {
+async function getAssetById(id) {
   try {
-    if (!refreshToken) {
-      return res.sendStatus(204);
-    }
+    const fetchedAsset = await assetsDao.getAssetById(id);
 
-    const users = await assetsDao.getAllUsers();
-    const foundUser = users.find((user) => user.refreshToken === refreshToken);
+    return fetchedAsset;
+  } catch (error) {
+    throw error;
+  }
+}
 
-    return foundUser;
+async function generateAssetTag(officeId, categoryId, locationId) {
+  try {
+    const newAssetTag = await assetsDao.generateAssetTag(
+      officeId,
+      categoryId,
+      locationId,
+    );
+
+    return newAssetTag;
+  } catch (error) {
+    throw error;
+  }
+}
+
+async function addAsset(assetDetails) {
+  try {
+    const newlyCreatedAsset = await assetsDao.addAsset(assetDetails);
+
+    return newlyCreatedAsset;
   } catch (error) {
     throw error;
   }
@@ -82,7 +101,9 @@ async function revokeRefreshToken(refreshToken) {
 
 export default {
   getAllAssets,
-  logout,
+  getAssetById,
+  generateAssetTag,
+  addAsset,
   refresh,
   revokeRefreshToken,
 };

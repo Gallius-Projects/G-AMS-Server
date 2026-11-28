@@ -272,11 +272,11 @@ async function changePassword(uid, data) {
   }
 }
 
-async function getAllUsers() {
+async function getAllAccounts() {
   try {
-    const fetchedUsers = await accountsDao.getAllUsers();
+    const fetchedAccounts = await accountsDao.getAllAccounts();
 
-    return fetchedUsers;
+    return fetchedAccounts;
   } catch (error) {
     console.error("Error!", error);
     throw new Error("Error in Process");
@@ -310,7 +310,7 @@ export default {
   updateUser,
   updateUserStatus,
   changePassword,
-  getAllUsers,
+  getAllAccounts,
   getUserById,
   getAllPositions,
 };

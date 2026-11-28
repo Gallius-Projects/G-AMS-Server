@@ -1,8 +1,6 @@
-import authDao from "./positions-dao.js";
+import positionsDao from "./positions-dao.js";
 import {
-  comparePassword,
   generateAccessToken,
-  generateRefreshToken,
   hashRefreshToken,
 } from "../../../utils/auth.utils.js";
 
@@ -12,42 +10,11 @@ import "dotenv/config";
 
 // =====================================================
 
-async function authenticateUser(username, password) {
+async function getAllPositions() {
   try {
-    const user = await authDao.getUserByUsername(username);
+    const fetchedPositions = await positionsDao.getAllPositions();
 
-    if (!user) {
-      const error = new Error("Username or Password is incorrect"); // Username not found
-      error.statusCode = 401;
-      throw error;
-    }
-
-    // const decryptedPassword = decrypt(user.password, keyHex);
-
-    // console.log({ password, decryptedPassword });
-
-    // const validPassword = password === decryptedPassword;
-    // const validPassword = password === user.password;
-    const validPassword = await comparePassword(password, user.passwordHash);
-
-    if (!validPassword) {
-      const error = new Error("Username or Password is incorrect"); // Invalid password
-      error.statusCode = 401;
-      throw error;
-    }
-
-    const accessToken = generateAccessToken({
-      username: user.username,
-      role: user.role,
-    });
-    const refreshToken = generateRefreshToken();
-    const hashedRefreshToken = hashRefreshToken(refreshToken);
-
-    await authDao.saveRefreshToken(user.uuid, hashedRefreshToken);
-
-    return { ...user, accessToken, refreshToken };
-
-    // return user;
+    return fetchedPositions;
   } catch (error) {
     throw error;
   }
@@ -59,7 +26,7 @@ async function logout(refreshToken) {
       return res.sendStatus(204);
     }
 
-    const users = await authDao.getAllUsers();
+    const users = await positionsDao.getAllUsers();
     const foundUser = users.find((user) => user.refreshToken === refreshToken);
 
     return foundUser;
@@ -78,7 +45,8 @@ async function refresh(refreshToken) {
 
     const hashedRefreshToken = await hashRefreshToken(refreshToken);
 
-    const foundUser = await authDao.getUserByRefreshToken(hashedRefreshToken);
+    const foundUser =
+      await positionsDao.getUserByRefreshToken(hashedRefreshToken);
 
     if (!foundUser) {
       const error = new Error("Forbidden");
@@ -102,7 +70,7 @@ async function revokeRefreshToken(refreshToken) {
   try {
     const hashedRefreshToken = hashRefreshToken(refreshToken);
 
-    const revoked = await authDao.revokeRefreshToken(hashedRefreshToken);
+    const revoked = await positionsDao.revokeRefreshToken(hashedRefreshToken);
 
     return revoked;
   } catch (err) {
@@ -112,7 +80,7 @@ async function revokeRefreshToken(refreshToken) {
 }
 
 export default {
-  authenticateUser,
+  getAllPositions,
   logout,
   refresh,
   revokeRefreshToken,

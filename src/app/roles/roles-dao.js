@@ -1,39 +1,42 @@
-import phtimezone from "../../middlewares/phtimezone.js";
-
 import { prisma } from "../../config/prisma.js";
 
-async function getUserByUsername(username) {
+async function getAllRoles() {
   try {
-    // console.log({ username });
-
-    const fetcheduser = await prisma.accounts.findUnique({
-      where: {
-        username,
-      },
-      select: {
-        uuid: true,
-        username: true,
-        passwordHash: true,
-        role: true,
-        employee: {
-          select: {
-            firstName: true,
-            lastName: true,
-            middleName: true,
-            employeeId: true,
+    const fetchedRoles = await prisma.roles.findMany({
+      include: {
+        accounts: {
+          include: {
+            employee: {
+              select: {
+                id: true,
+                firstName: true,
+                lastName: true,
+              },
+            },
           },
+        },
+        accountLogs: {
+          include: {
+            involvedUser: {
+              include: {
+                employee: { select: { firstName: true, lastName: true } },
+              },
+            },
+          },
+          orderBy: [{ updatedAt: "desc" }],
+          take: 1,
         },
       },
     });
 
-    return fetcheduser;
+    return fetchedRoles;
   } catch (error) {
-    console.error("Error Authentication", error);
+    console.error("Error fetching roles", error);
     throw error;
   }
 }
 
-async function getUserByRefreshToken(hashedRefreshToken) {
+async function getrolesByRefreshToken(hashedRefreshToken) {
   try {
     const refreshTokenResult = await prisma.refreshToken.findFirst({
       where: {
@@ -42,17 +45,17 @@ async function getUserByRefreshToken(hashedRefreshToken) {
       },
     });
 
-    const fetcheduser = await prisma.accounts.findUnique({
+    const fetchedroles = await prisma.accounts.findUnique({
       where: {
-        uuid: refreshTokenResult.userId,
+        uuid: refreshTokenResult.rolesId,
       },
       select: {
-        username: true,
+        rolesname: true,
         role: true,
       },
     });
 
-    return fetcheduser;
+    return fetchedroles;
   } catch (error) {
     console.error("Error Authentication", error);
     throw error;
@@ -66,7 +69,7 @@ async function saveRefreshToken(uuid, hashedToken) {
     // Save to database
     await prisma.refreshToken.create({
       data: {
-        userId: uuid,
+        rolesId: uuid,
         tokenHash: hashedToken,
         expiresAt,
       },
@@ -97,8 +100,8 @@ async function revokeRefreshToken(hashedRefreshToken) {
 }
 
 export default {
-  getUserByUsername,
-  getUserByRefreshToken,
+  getAllRoles,
+  getrolesByRefreshToken,
   saveRefreshToken,
   revokeRefreshToken,
 };

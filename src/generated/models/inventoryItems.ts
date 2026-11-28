@@ -34,7 +34,7 @@ export type InventoryItemsAvgAggregateOutputType = {
   assignedTo: number | null
   officeId: number | null
   deployedById: number | null
-  price: number | null
+  purchasePrice: number | null
   supplierId: number | null
 }
 
@@ -46,7 +46,7 @@ export type InventoryItemsSumAggregateOutputType = {
   assignedTo: number | null
   officeId: number | null
   deployedById: number | null
-  price: number | null
+  purchasePrice: number | null
   supplierId: number | null
 }
 
@@ -68,7 +68,8 @@ export type InventoryItemsMinAggregateOutputType = {
   invoiceNo: string | null
   dateDeployed: Date | null
   datePurchased: Date | null
-  price: number | null
+  warrantyExpiry: Date | null
+  purchasePrice: number | null
   assetCondition: string | null
   isNew: boolean | null
   remarks: string | null
@@ -94,7 +95,8 @@ export type InventoryItemsMaxAggregateOutputType = {
   invoiceNo: string | null
   dateDeployed: Date | null
   datePurchased: Date | null
-  price: number | null
+  warrantyExpiry: Date | null
+  purchasePrice: number | null
   assetCondition: string | null
   isNew: boolean | null
   remarks: string | null
@@ -120,7 +122,8 @@ export type InventoryItemsCountAggregateOutputType = {
   invoiceNo: number
   dateDeployed: number
   datePurchased: number
-  price: number
+  warrantyExpiry: number
+  purchasePrice: number
   assetCondition: number
   isNew: number
   remarks: number
@@ -138,7 +141,7 @@ export type InventoryItemsAvgAggregateInputType = {
   assignedTo?: true
   officeId?: true
   deployedById?: true
-  price?: true
+  purchasePrice?: true
   supplierId?: true
 }
 
@@ -150,7 +153,7 @@ export type InventoryItemsSumAggregateInputType = {
   assignedTo?: true
   officeId?: true
   deployedById?: true
-  price?: true
+  purchasePrice?: true
   supplierId?: true
 }
 
@@ -172,7 +175,8 @@ export type InventoryItemsMinAggregateInputType = {
   invoiceNo?: true
   dateDeployed?: true
   datePurchased?: true
-  price?: true
+  warrantyExpiry?: true
+  purchasePrice?: true
   assetCondition?: true
   isNew?: true
   remarks?: true
@@ -198,7 +202,8 @@ export type InventoryItemsMaxAggregateInputType = {
   invoiceNo?: true
   dateDeployed?: true
   datePurchased?: true
-  price?: true
+  warrantyExpiry?: true
+  purchasePrice?: true
   assetCondition?: true
   isNew?: true
   remarks?: true
@@ -224,7 +229,8 @@ export type InventoryItemsCountAggregateInputType = {
   invoiceNo?: true
   dateDeployed?: true
   datePurchased?: true
-  price?: true
+  warrantyExpiry?: true
+  purchasePrice?: true
   assetCondition?: true
   isNew?: true
   remarks?: true
@@ -337,7 +343,8 @@ export type InventoryItemsGroupByOutputType = {
   invoiceNo: string | null
   dateDeployed: Date | null
   datePurchased: Date | null
-  price: number
+  warrantyExpiry: Date | null
+  purchasePrice: number
   assetCondition: string | null
   isNew: boolean
   remarks: string
@@ -386,7 +393,8 @@ export type inventoryItemsWhereInput = {
   invoiceNo?: Prisma.StringNullableFilter<"inventoryItems"> | string | null
   dateDeployed?: Prisma.DateTimeNullableFilter<"inventoryItems"> | Date | string | null
   datePurchased?: Prisma.DateTimeNullableFilter<"inventoryItems"> | Date | string | null
-  price?: Prisma.FloatFilter<"inventoryItems"> | number
+  warrantyExpiry?: Prisma.DateTimeNullableFilter<"inventoryItems"> | Date | string | null
+  purchasePrice?: Prisma.FloatFilter<"inventoryItems"> | number
   assetCondition?: Prisma.StringNullableFilter<"inventoryItems"> | string | null
   isNew?: Prisma.BoolFilter<"inventoryItems"> | boolean
   remarks?: Prisma.StringFilter<"inventoryItems"> | string
@@ -420,7 +428,8 @@ export type inventoryItemsOrderByWithRelationInput = {
   invoiceNo?: Prisma.SortOrderInput | Prisma.SortOrder
   dateDeployed?: Prisma.SortOrderInput | Prisma.SortOrder
   datePurchased?: Prisma.SortOrderInput | Prisma.SortOrder
-  price?: Prisma.SortOrder
+  warrantyExpiry?: Prisma.SortOrderInput | Prisma.SortOrder
+  purchasePrice?: Prisma.SortOrder
   assetCondition?: Prisma.SortOrderInput | Prisma.SortOrder
   isNew?: Prisma.SortOrder
   remarks?: Prisma.SortOrder
@@ -458,7 +467,8 @@ export type inventoryItemsWhereUniqueInput = Prisma.AtLeast<{
   invoiceNo?: Prisma.StringNullableFilter<"inventoryItems"> | string | null
   dateDeployed?: Prisma.DateTimeNullableFilter<"inventoryItems"> | Date | string | null
   datePurchased?: Prisma.DateTimeNullableFilter<"inventoryItems"> | Date | string | null
-  price?: Prisma.FloatFilter<"inventoryItems"> | number
+  warrantyExpiry?: Prisma.DateTimeNullableFilter<"inventoryItems"> | Date | string | null
+  purchasePrice?: Prisma.FloatFilter<"inventoryItems"> | number
   assetCondition?: Prisma.StringNullableFilter<"inventoryItems"> | string | null
   isNew?: Prisma.BoolFilter<"inventoryItems"> | boolean
   remarks?: Prisma.StringFilter<"inventoryItems"> | string
@@ -492,7 +502,8 @@ export type inventoryItemsOrderByWithAggregationInput = {
   invoiceNo?: Prisma.SortOrderInput | Prisma.SortOrder
   dateDeployed?: Prisma.SortOrderInput | Prisma.SortOrder
   datePurchased?: Prisma.SortOrderInput | Prisma.SortOrder
-  price?: Prisma.SortOrder
+  warrantyExpiry?: Prisma.SortOrderInput | Prisma.SortOrder
+  purchasePrice?: Prisma.SortOrder
   assetCondition?: Prisma.SortOrderInput | Prisma.SortOrder
   isNew?: Prisma.SortOrder
   remarks?: Prisma.SortOrder
@@ -526,7 +537,8 @@ export type inventoryItemsScalarWhereWithAggregatesInput = {
   invoiceNo?: Prisma.StringNullableWithAggregatesFilter<"inventoryItems"> | string | null
   dateDeployed?: Prisma.DateTimeNullableWithAggregatesFilter<"inventoryItems"> | Date | string | null
   datePurchased?: Prisma.DateTimeNullableWithAggregatesFilter<"inventoryItems"> | Date | string | null
-  price?: Prisma.FloatWithAggregatesFilter<"inventoryItems"> | number
+  warrantyExpiry?: Prisma.DateTimeNullableWithAggregatesFilter<"inventoryItems"> | Date | string | null
+  purchasePrice?: Prisma.FloatWithAggregatesFilter<"inventoryItems"> | number
   assetCondition?: Prisma.StringNullableWithAggregatesFilter<"inventoryItems"> | string | null
   isNew?: Prisma.BoolWithAggregatesFilter<"inventoryItems"> | boolean
   remarks?: Prisma.StringWithAggregatesFilter<"inventoryItems"> | string
@@ -545,7 +557,8 @@ export type inventoryItemsCreateInput = {
   invoiceNo?: string | null
   dateDeployed?: Date | string | null
   datePurchased?: Date | string | null
-  price: number
+  warrantyExpiry?: Date | string | null
+  purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
   remarks: string
@@ -578,7 +591,8 @@ export type inventoryItemsUncheckedCreateInput = {
   invoiceNo?: string | null
   dateDeployed?: Date | string | null
   datePurchased?: Date | string | null
-  price: number
+  warrantyExpiry?: Date | string | null
+  purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
   remarks: string
@@ -598,7 +612,8 @@ export type inventoryItemsUpdateInput = {
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateDeployed?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   datePurchased?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  price?: Prisma.FloatFieldUpdateOperationsInput | number
+  warrantyExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
   remarks?: Prisma.StringFieldUpdateOperationsInput | string
@@ -631,7 +646,8 @@ export type inventoryItemsUncheckedUpdateInput = {
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateDeployed?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   datePurchased?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  price?: Prisma.FloatFieldUpdateOperationsInput | number
+  warrantyExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
   remarks?: Prisma.StringFieldUpdateOperationsInput | string
@@ -658,7 +674,8 @@ export type inventoryItemsCreateManyInput = {
   invoiceNo?: string | null
   dateDeployed?: Date | string | null
   datePurchased?: Date | string | null
-  price: number
+  warrantyExpiry?: Date | string | null
+  purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
   remarks: string
@@ -677,7 +694,8 @@ export type inventoryItemsUpdateManyMutationInput = {
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateDeployed?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   datePurchased?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  price?: Prisma.FloatFieldUpdateOperationsInput | number
+  warrantyExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
   remarks?: Prisma.StringFieldUpdateOperationsInput | string
@@ -702,7 +720,8 @@ export type inventoryItemsUncheckedUpdateManyInput = {
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateDeployed?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   datePurchased?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  price?: Prisma.FloatFieldUpdateOperationsInput | number
+  warrantyExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
   remarks?: Prisma.StringFieldUpdateOperationsInput | string
@@ -744,7 +763,8 @@ export type inventoryItemsCountOrderByAggregateInput = {
   invoiceNo?: Prisma.SortOrder
   dateDeployed?: Prisma.SortOrder
   datePurchased?: Prisma.SortOrder
-  price?: Prisma.SortOrder
+  warrantyExpiry?: Prisma.SortOrder
+  purchasePrice?: Prisma.SortOrder
   assetCondition?: Prisma.SortOrder
   isNew?: Prisma.SortOrder
   remarks?: Prisma.SortOrder
@@ -760,7 +780,7 @@ export type inventoryItemsAvgOrderByAggregateInput = {
   assignedTo?: Prisma.SortOrder
   officeId?: Prisma.SortOrder
   deployedById?: Prisma.SortOrder
-  price?: Prisma.SortOrder
+  purchasePrice?: Prisma.SortOrder
   supplierId?: Prisma.SortOrder
 }
 
@@ -782,7 +802,8 @@ export type inventoryItemsMaxOrderByAggregateInput = {
   invoiceNo?: Prisma.SortOrder
   dateDeployed?: Prisma.SortOrder
   datePurchased?: Prisma.SortOrder
-  price?: Prisma.SortOrder
+  warrantyExpiry?: Prisma.SortOrder
+  purchasePrice?: Prisma.SortOrder
   assetCondition?: Prisma.SortOrder
   isNew?: Prisma.SortOrder
   remarks?: Prisma.SortOrder
@@ -808,7 +829,8 @@ export type inventoryItemsMinOrderByAggregateInput = {
   invoiceNo?: Prisma.SortOrder
   dateDeployed?: Prisma.SortOrder
   datePurchased?: Prisma.SortOrder
-  price?: Prisma.SortOrder
+  warrantyExpiry?: Prisma.SortOrder
+  purchasePrice?: Prisma.SortOrder
   assetCondition?: Prisma.SortOrder
   isNew?: Prisma.SortOrder
   remarks?: Prisma.SortOrder
@@ -824,7 +846,7 @@ export type inventoryItemsSumOrderByAggregateInput = {
   assignedTo?: Prisma.SortOrder
   officeId?: Prisma.SortOrder
   deployedById?: Prisma.SortOrder
-  price?: Prisma.SortOrder
+  purchasePrice?: Prisma.SortOrder
   supplierId?: Prisma.SortOrder
 }
 
@@ -1166,7 +1188,8 @@ export type inventoryItemsCreateWithoutCategoryInput = {
   invoiceNo?: string | null
   dateDeployed?: Date | string | null
   datePurchased?: Date | string | null
-  price: number
+  warrantyExpiry?: Date | string | null
+  purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
   remarks: string
@@ -1197,7 +1220,8 @@ export type inventoryItemsUncheckedCreateWithoutCategoryInput = {
   invoiceNo?: string | null
   dateDeployed?: Date | string | null
   datePurchased?: Date | string | null
-  price: number
+  warrantyExpiry?: Date | string | null
+  purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
   remarks: string
@@ -1253,7 +1277,8 @@ export type inventoryItemsScalarWhereInput = {
   invoiceNo?: Prisma.StringNullableFilter<"inventoryItems"> | string | null
   dateDeployed?: Prisma.DateTimeNullableFilter<"inventoryItems"> | Date | string | null
   datePurchased?: Prisma.DateTimeNullableFilter<"inventoryItems"> | Date | string | null
-  price?: Prisma.FloatFilter<"inventoryItems"> | number
+  warrantyExpiry?: Prisma.DateTimeNullableFilter<"inventoryItems"> | Date | string | null
+  purchasePrice?: Prisma.FloatFilter<"inventoryItems"> | number
   assetCondition?: Prisma.StringNullableFilter<"inventoryItems"> | string | null
   isNew?: Prisma.BoolFilter<"inventoryItems"> | boolean
   remarks?: Prisma.StringFilter<"inventoryItems"> | string
@@ -1272,7 +1297,8 @@ export type inventoryItemsCreateWithoutBrandInput = {
   invoiceNo?: string | null
   dateDeployed?: Date | string | null
   datePurchased?: Date | string | null
-  price: number
+  warrantyExpiry?: Date | string | null
+  purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
   remarks: string
@@ -1303,7 +1329,8 @@ export type inventoryItemsUncheckedCreateWithoutBrandInput = {
   invoiceNo?: string | null
   dateDeployed?: Date | string | null
   datePurchased?: Date | string | null
-  price: number
+  warrantyExpiry?: Date | string | null
+  purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
   remarks: string
@@ -1349,7 +1376,8 @@ export type inventoryItemsCreateWithoutSupplierInput = {
   invoiceNo?: string | null
   dateDeployed?: Date | string | null
   datePurchased?: Date | string | null
-  price: number
+  warrantyExpiry?: Date | string | null
+  purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
   remarks: string
@@ -1381,7 +1409,8 @@ export type inventoryItemsUncheckedCreateWithoutSupplierInput = {
   invoiceNo?: string | null
   dateDeployed?: Date | string | null
   datePurchased?: Date | string | null
-  price: number
+  warrantyExpiry?: Date | string | null
+  purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
   remarks: string
@@ -1426,7 +1455,8 @@ export type inventoryItemsCreateWithoutLocationInput = {
   invoiceNo?: string | null
   dateDeployed?: Date | string | null
   datePurchased?: Date | string | null
-  price: number
+  warrantyExpiry?: Date | string | null
+  purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
   remarks: string
@@ -1457,7 +1487,8 @@ export type inventoryItemsUncheckedCreateWithoutLocationInput = {
   invoiceNo?: string | null
   dateDeployed?: Date | string | null
   datePurchased?: Date | string | null
-  price: number
+  warrantyExpiry?: Date | string | null
+  purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
   remarks: string
@@ -1503,7 +1534,8 @@ export type inventoryItemsCreateWithoutOfficeInput = {
   invoiceNo?: string | null
   dateDeployed?: Date | string | null
   datePurchased?: Date | string | null
-  price: number
+  warrantyExpiry?: Date | string | null
+  purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
   remarks: string
@@ -1534,7 +1566,8 @@ export type inventoryItemsUncheckedCreateWithoutOfficeInput = {
   invoiceNo?: string | null
   dateDeployed?: Date | string | null
   datePurchased?: Date | string | null
-  price: number
+  warrantyExpiry?: Date | string | null
+  purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
   remarks: string
@@ -1580,7 +1613,8 @@ export type inventoryItemsCreateWithoutAssignedEmpInput = {
   invoiceNo?: string | null
   dateDeployed?: Date | string | null
   datePurchased?: Date | string | null
-  price: number
+  warrantyExpiry?: Date | string | null
+  purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
   remarks: string
@@ -1611,7 +1645,8 @@ export type inventoryItemsUncheckedCreateWithoutAssignedEmpInput = {
   invoiceNo?: string | null
   dateDeployed?: Date | string | null
   datePurchased?: Date | string | null
-  price: number
+  warrantyExpiry?: Date | string | null
+  purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
   remarks: string
@@ -1641,7 +1676,8 @@ export type inventoryItemsCreateWithoutDeployedByInput = {
   invoiceNo?: string | null
   dateDeployed?: Date | string | null
   datePurchased?: Date | string | null
-  price: number
+  warrantyExpiry?: Date | string | null
+  purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
   remarks: string
@@ -1672,7 +1708,8 @@ export type inventoryItemsUncheckedCreateWithoutDeployedByInput = {
   invoiceNo?: string | null
   dateDeployed?: Date | string | null
   datePurchased?: Date | string | null
-  price: number
+  warrantyExpiry?: Date | string | null
+  purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
   remarks: string
@@ -1734,7 +1771,8 @@ export type inventoryItemsCreateWithoutInventoryLogsInput = {
   invoiceNo?: string | null
   dateDeployed?: Date | string | null
   datePurchased?: Date | string | null
-  price: number
+  warrantyExpiry?: Date | string | null
+  purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
   remarks: string
@@ -1766,7 +1804,8 @@ export type inventoryItemsUncheckedCreateWithoutInventoryLogsInput = {
   invoiceNo?: string | null
   dateDeployed?: Date | string | null
   datePurchased?: Date | string | null
-  price: number
+  warrantyExpiry?: Date | string | null
+  purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
   remarks: string
@@ -1801,7 +1840,8 @@ export type inventoryItemsUpdateWithoutInventoryLogsInput = {
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateDeployed?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   datePurchased?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  price?: Prisma.FloatFieldUpdateOperationsInput | number
+  warrantyExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
   remarks?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1833,7 +1873,8 @@ export type inventoryItemsUncheckedUpdateWithoutInventoryLogsInput = {
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateDeployed?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   datePurchased?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  price?: Prisma.FloatFieldUpdateOperationsInput | number
+  warrantyExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
   remarks?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1858,7 +1899,8 @@ export type inventoryItemsCreateManyCategoryInput = {
   invoiceNo?: string | null
   dateDeployed?: Date | string | null
   datePurchased?: Date | string | null
-  price: number
+  warrantyExpiry?: Date | string | null
+  purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
   remarks: string
@@ -1877,7 +1919,8 @@ export type inventoryItemsUpdateWithoutCategoryInput = {
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateDeployed?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   datePurchased?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  price?: Prisma.FloatFieldUpdateOperationsInput | number
+  warrantyExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
   remarks?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1908,7 +1951,8 @@ export type inventoryItemsUncheckedUpdateWithoutCategoryInput = {
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateDeployed?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   datePurchased?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  price?: Prisma.FloatFieldUpdateOperationsInput | number
+  warrantyExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
   remarks?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1934,7 +1978,8 @@ export type inventoryItemsUncheckedUpdateManyWithoutCategoryInput = {
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateDeployed?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   datePurchased?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  price?: Prisma.FloatFieldUpdateOperationsInput | number
+  warrantyExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
   remarks?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1959,7 +2004,8 @@ export type inventoryItemsCreateManyBrandInput = {
   invoiceNo?: string | null
   dateDeployed?: Date | string | null
   datePurchased?: Date | string | null
-  price: number
+  warrantyExpiry?: Date | string | null
+  purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
   remarks: string
@@ -1978,7 +2024,8 @@ export type inventoryItemsUpdateWithoutBrandInput = {
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateDeployed?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   datePurchased?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  price?: Prisma.FloatFieldUpdateOperationsInput | number
+  warrantyExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
   remarks?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2009,7 +2056,8 @@ export type inventoryItemsUncheckedUpdateWithoutBrandInput = {
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateDeployed?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   datePurchased?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  price?: Prisma.FloatFieldUpdateOperationsInput | number
+  warrantyExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
   remarks?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2035,7 +2083,8 @@ export type inventoryItemsUncheckedUpdateManyWithoutBrandInput = {
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateDeployed?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   datePurchased?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  price?: Prisma.FloatFieldUpdateOperationsInput | number
+  warrantyExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
   remarks?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2061,7 +2110,8 @@ export type inventoryItemsCreateManySupplierInput = {
   invoiceNo?: string | null
   dateDeployed?: Date | string | null
   datePurchased?: Date | string | null
-  price: number
+  warrantyExpiry?: Date | string | null
+  purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
   remarks: string
@@ -2079,7 +2129,8 @@ export type inventoryItemsUpdateWithoutSupplierInput = {
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateDeployed?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   datePurchased?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  price?: Prisma.FloatFieldUpdateOperationsInput | number
+  warrantyExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
   remarks?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2111,7 +2162,8 @@ export type inventoryItemsUncheckedUpdateWithoutSupplierInput = {
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateDeployed?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   datePurchased?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  price?: Prisma.FloatFieldUpdateOperationsInput | number
+  warrantyExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
   remarks?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2137,7 +2189,8 @@ export type inventoryItemsUncheckedUpdateManyWithoutSupplierInput = {
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateDeployed?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   datePurchased?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  price?: Prisma.FloatFieldUpdateOperationsInput | number
+  warrantyExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
   remarks?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2161,7 +2214,8 @@ export type inventoryItemsCreateManyLocationInput = {
   invoiceNo?: string | null
   dateDeployed?: Date | string | null
   datePurchased?: Date | string | null
-  price: number
+  warrantyExpiry?: Date | string | null
+  purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
   remarks: string
@@ -2180,7 +2234,8 @@ export type inventoryItemsUpdateWithoutLocationInput = {
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateDeployed?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   datePurchased?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  price?: Prisma.FloatFieldUpdateOperationsInput | number
+  warrantyExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
   remarks?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2211,7 +2266,8 @@ export type inventoryItemsUncheckedUpdateWithoutLocationInput = {
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateDeployed?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   datePurchased?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  price?: Prisma.FloatFieldUpdateOperationsInput | number
+  warrantyExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
   remarks?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2237,7 +2293,8 @@ export type inventoryItemsUncheckedUpdateManyWithoutLocationInput = {
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateDeployed?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   datePurchased?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  price?: Prisma.FloatFieldUpdateOperationsInput | number
+  warrantyExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
   remarks?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2262,7 +2319,8 @@ export type inventoryItemsCreateManyOfficeInput = {
   invoiceNo?: string | null
   dateDeployed?: Date | string | null
   datePurchased?: Date | string | null
-  price: number
+  warrantyExpiry?: Date | string | null
+  purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
   remarks: string
@@ -2281,7 +2339,8 @@ export type inventoryItemsUpdateWithoutOfficeInput = {
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateDeployed?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   datePurchased?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  price?: Prisma.FloatFieldUpdateOperationsInput | number
+  warrantyExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
   remarks?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2312,7 +2371,8 @@ export type inventoryItemsUncheckedUpdateWithoutOfficeInput = {
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateDeployed?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   datePurchased?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  price?: Prisma.FloatFieldUpdateOperationsInput | number
+  warrantyExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
   remarks?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2338,7 +2398,8 @@ export type inventoryItemsUncheckedUpdateManyWithoutOfficeInput = {
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateDeployed?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   datePurchased?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  price?: Prisma.FloatFieldUpdateOperationsInput | number
+  warrantyExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
   remarks?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2363,7 +2424,8 @@ export type inventoryItemsCreateManyAssignedEmpInput = {
   invoiceNo?: string | null
   dateDeployed?: Date | string | null
   datePurchased?: Date | string | null
-  price: number
+  warrantyExpiry?: Date | string | null
+  purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
   remarks: string
@@ -2388,7 +2450,8 @@ export type inventoryItemsCreateManyDeployedByInput = {
   invoiceNo?: string | null
   dateDeployed?: Date | string | null
   datePurchased?: Date | string | null
-  price: number
+  warrantyExpiry?: Date | string | null
+  purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
   remarks: string
@@ -2407,7 +2470,8 @@ export type inventoryItemsUpdateWithoutAssignedEmpInput = {
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateDeployed?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   datePurchased?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  price?: Prisma.FloatFieldUpdateOperationsInput | number
+  warrantyExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
   remarks?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2438,7 +2502,8 @@ export type inventoryItemsUncheckedUpdateWithoutAssignedEmpInput = {
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateDeployed?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   datePurchased?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  price?: Prisma.FloatFieldUpdateOperationsInput | number
+  warrantyExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
   remarks?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2464,7 +2529,8 @@ export type inventoryItemsUncheckedUpdateManyWithoutAssignedEmpInput = {
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateDeployed?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   datePurchased?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  price?: Prisma.FloatFieldUpdateOperationsInput | number
+  warrantyExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
   remarks?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2483,7 +2549,8 @@ export type inventoryItemsUpdateWithoutDeployedByInput = {
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateDeployed?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   datePurchased?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  price?: Prisma.FloatFieldUpdateOperationsInput | number
+  warrantyExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
   remarks?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2514,7 +2581,8 @@ export type inventoryItemsUncheckedUpdateWithoutDeployedByInput = {
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateDeployed?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   datePurchased?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  price?: Prisma.FloatFieldUpdateOperationsInput | number
+  warrantyExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
   remarks?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2540,7 +2608,8 @@ export type inventoryItemsUncheckedUpdateManyWithoutDeployedByInput = {
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateDeployed?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   datePurchased?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  price?: Prisma.FloatFieldUpdateOperationsInput | number
+  warrantyExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
   remarks?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2597,7 +2666,8 @@ export type inventoryItemsSelect<ExtArgs extends runtime.Types.Extensions.Intern
   invoiceNo?: boolean
   dateDeployed?: boolean
   datePurchased?: boolean
-  price?: boolean
+  warrantyExpiry?: boolean
+  purchasePrice?: boolean
   assetCondition?: boolean
   isNew?: boolean
   remarks?: boolean
@@ -2634,7 +2704,8 @@ export type inventoryItemsSelectScalar = {
   invoiceNo?: boolean
   dateDeployed?: boolean
   datePurchased?: boolean
-  price?: boolean
+  warrantyExpiry?: boolean
+  purchasePrice?: boolean
   assetCondition?: boolean
   isNew?: boolean
   remarks?: boolean
@@ -2642,7 +2713,7 @@ export type inventoryItemsSelectScalar = {
   supplierId?: boolean
 }
 
-export type inventoryItemsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "oldAssetTag" | "newAssetTag" | "serialNumber" | "description" | "hostname" | "status" | "categoryId" | "locationId" | "brandId" | "assignedTo" | "officeId" | "deployedById" | "invoiceNo" | "dateDeployed" | "datePurchased" | "price" | "assetCondition" | "isNew" | "remarks" | "createdAt" | "supplierId", ExtArgs["result"]["inventoryItems"]>
+export type inventoryItemsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "oldAssetTag" | "newAssetTag" | "serialNumber" | "description" | "hostname" | "status" | "categoryId" | "locationId" | "brandId" | "assignedTo" | "officeId" | "deployedById" | "invoiceNo" | "dateDeployed" | "datePurchased" | "warrantyExpiry" | "purchasePrice" | "assetCondition" | "isNew" | "remarks" | "createdAt" | "supplierId", ExtArgs["result"]["inventoryItems"]>
 export type inventoryItemsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   category?: boolean | Prisma.categoriesDefaultArgs<ExtArgs>
   location?: boolean | Prisma.locationsDefaultArgs<ExtArgs>
@@ -2685,7 +2756,8 @@ export type $inventoryItemsPayload<ExtArgs extends runtime.Types.Extensions.Inte
     invoiceNo: string | null
     dateDeployed: Date | null
     datePurchased: Date | null
-    price: number
+    warrantyExpiry: Date | null
+    purchasePrice: number
     assetCondition: string | null
     isNew: boolean
     remarks: string
@@ -3085,7 +3157,8 @@ export interface inventoryItemsFieldRefs {
   readonly invoiceNo: Prisma.FieldRef<"inventoryItems", 'String'>
   readonly dateDeployed: Prisma.FieldRef<"inventoryItems", 'DateTime'>
   readonly datePurchased: Prisma.FieldRef<"inventoryItems", 'DateTime'>
-  readonly price: Prisma.FieldRef<"inventoryItems", 'Float'>
+  readonly warrantyExpiry: Prisma.FieldRef<"inventoryItems", 'DateTime'>
+  readonly purchasePrice: Prisma.FieldRef<"inventoryItems", 'Float'>
   readonly assetCondition: Prisma.FieldRef<"inventoryItems", 'String'>
   readonly isNew: Prisma.FieldRef<"inventoryItems", 'Boolean'>
   readonly remarks: Prisma.FieldRef<"inventoryItems", 'String'>

@@ -1,4 +1,4 @@
-import authDao from "./roles-dao.js";
+import rolesDao from "./roles-dao.js";
 import {
   comparePassword,
   generateAccessToken,
@@ -12,42 +12,11 @@ import "dotenv/config";
 
 // =====================================================
 
-async function authenticateUser(username, password) {
+async function getAllRoles() {
   try {
-    const user = await authDao.getUserByUsername(username);
+    const roles = await rolesDao.getAllRoles();
 
-    if (!user) {
-      const error = new Error("Username or Password is incorrect"); // Username not found
-      error.statusCode = 401;
-      throw error;
-    }
-
-    // const decryptedPassword = decrypt(user.password, keyHex);
-
-    // console.log({ password, decryptedPassword });
-
-    // const validPassword = password === decryptedPassword;
-    // const validPassword = password === user.password;
-    const validPassword = await comparePassword(password, user.passwordHash);
-
-    if (!validPassword) {
-      const error = new Error("Username or Password is incorrect"); // Invalid password
-      error.statusCode = 401;
-      throw error;
-    }
-
-    const accessToken = generateAccessToken({
-      username: user.username,
-      role: user.role,
-    });
-    const refreshToken = generateRefreshToken();
-    const hashedRefreshToken = hashRefreshToken(refreshToken);
-
-    await authDao.saveRefreshToken(user.uuid, hashedRefreshToken);
-
-    return { ...user, accessToken, refreshToken };
-
-    // return user;
+    return roles;
   } catch (error) {
     throw error;
   }
@@ -59,7 +28,7 @@ async function logout(refreshToken) {
       return res.sendStatus(204);
     }
 
-    const users = await authDao.getAllUsers();
+    const users = await rolesDao.getAllUsers();
     const foundUser = users.find((user) => user.refreshToken === refreshToken);
 
     return foundUser;
@@ -78,7 +47,7 @@ async function refresh(refreshToken) {
 
     const hashedRefreshToken = await hashRefreshToken(refreshToken);
 
-    const foundUser = await authDao.getUserByRefreshToken(hashedRefreshToken);
+    const foundUser = await rolesDao.getUserByRefreshToken(hashedRefreshToken);
 
     if (!foundUser) {
       const error = new Error("Forbidden");
@@ -102,7 +71,7 @@ async function revokeRefreshToken(refreshToken) {
   try {
     const hashedRefreshToken = hashRefreshToken(refreshToken);
 
-    const revoked = await authDao.revokeRefreshToken(hashedRefreshToken);
+    const revoked = await rolesDao.revokeRefreshToken(hashedRefreshToken);
 
     return revoked;
   } catch (err) {
@@ -112,7 +81,7 @@ async function revokeRefreshToken(refreshToken) {
 }
 
 export default {
-  authenticateUser,
+  getAllRoles,
   logout,
   refresh,
   revokeRefreshToken,
