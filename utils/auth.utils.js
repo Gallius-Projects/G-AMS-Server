@@ -7,7 +7,7 @@ const ACCESS_JWT_SECRET =
 
 // Generate JWT token
 export function generateAccessToken(payload) {
-  return jwt.sign(payload, ACCESS_JWT_SECRET, { expiresIn: "30s" });
+  return jwt.sign(payload, ACCESS_JWT_SECRET, { expiresIn: "1h" });
 }
 
 export function generateRefreshToken() {
@@ -39,8 +39,6 @@ export function getAuthUser(req) {
     return null;
   }
   const token = authHeader.split(" ")[1];
-
-  // console.log(token);
 
   // return token;
   return verifyToken(token);

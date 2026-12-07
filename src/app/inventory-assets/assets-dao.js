@@ -1,28 +1,54 @@
 import phtimezone from "../../middlewares/phtimezone.js";
 
 import { prisma } from "../../config/prisma.js";
-import { getAuthUser } from "../../../utils/auth.utils.js";
 
-async function getAllAssets(requestedPage = 1, limit = 10, search = "") {
+async function getAllAssets(
+  requestedPage = 0,
+  limit = 0,
+  search = "",
+  status,
+  categoryId,
+) {
   try {
-    // Validate pagination parameters
-    requestedPage = Math.max(1, parseInt(requestedPage, 10) || 1);
-    limit = Math.min(100, Math.max(1, parseInt(limit, 10) || 10));
+    // Convert pagination parameters to integers
+    requestedPage = parseInt(requestedPage, 10) || 0;
+    limit = parseInt(limit, 10) || 0;
+
+    // Disable pagination when both parameters are 0
+    const isUnpaginated = requestedPage === 0 && limit === 0;
+
+    // Validate pagination parameters only when enabled
+    if (!isUnpaginated) {
+      requestedPage = Math.max(1, requestedPage);
+      limit = Math.min(100, Math.max(1, limit || 10));
+    }
 
     // Search conditions
-    const where = search?.trim()
-      ? {
-          OR: [
-            { name: { contains: search.trim() } },
-            { serialNumber: { contains: search.trim() } },
-            { oldAssetTag: { contains: search.trim() } },
-            { newAssetTag: { contains: search.trim() } },
-            { hostname: { contains: search.trim() } },
-            { description: { contains: search.trim() } },
-            { remarks: { contains: search.trim() } },
-          ],
-        }
-      : {};
+    const searchTerm = search?.trim();
+
+    const where = {
+      ...(searchTerm
+        ? {
+            OR: [
+              { name: { contains: searchTerm } },
+              { serialNumber: { contains: searchTerm } },
+              { oldAssetTag: { contains: searchTerm } },
+              { newAssetTag: { contains: searchTerm } },
+              { hostname: { contains: searchTerm } },
+              { description: { contains: searchTerm } },
+              { remarks: { contains: searchTerm } },
+            ],
+          }
+        : {}),
+
+      ...(categoryId && String(categoryId).toLowerCase() !== "all"
+        ? { categoryId: parseInt(categoryId, 10) }
+        : {}),
+
+      ...(status && status.toLowerCase() !== "all"
+        ? { status: status.toUpperCase() }
+        : {}),
+    };
 
     // Fetch total matching records
     const totalRecords = await prisma.inventoryItems.count({
@@ -77,8 +103,12 @@ async function getAllAssets(requestedPage = 1, limit = 10, search = "") {
         },
       },
 
-      skip: (page - 1) * limit,
-      take: limit,
+      ...(!isUnpaginated
+        ? {
+            skip: (page - 1) * limit,
+            take: limit,
+          }
+        : {}),
 
       orderBy: {
         id: "desc",
@@ -99,6 +129,7 @@ async function getAllAssets(requestedPage = 1, limit = 10, search = "") {
       };
     });
 
+    // console.log({ itemsWithLatestLog });
     return {
       data: itemsWithLatestLog,
       pagination: {
@@ -122,6 +153,45 @@ async function getAssetById(id) {
       where: {
         id,
       },
+      include: {
+        category: true,
+        brand: true,
+        location: true,
+        office: true,
+        supplier: true,
+
+        assignedEmp: {
+          include: {
+            department: true,
+          },
+        },
+
+        inventoryLogs: {
+          include: {
+            involvedUser: {
+              include: {
+                employee: {
+                  select: {
+                    firstName: true,
+                    lastName: true,
+                  },
+                },
+              },
+            },
+          },
+          orderBy: {
+            updatedAt: "desc",
+          },
+          take: 5,
+        },
+
+        deployedBy: {
+          select: {
+            firstName: true,
+            lastName: true,
+          },
+        },
+      },
     });
 
     return fetchedAsset;
@@ -133,21 +203,14 @@ async function getAssetById(id) {
 
 async function generateAssetTag(officeId, categoryId, locationId) {
   try {
-    const lastLog = await prisma.inventoryLogs.findFirst({
+    const lastRelatedItem = await prisma.inventoryItems.findFirst({
       where: {
-        updatedItem: {
-          categoryId: parseInt(categoryId),
-          officeId: parseInt(officeId),
-          locationId: parseInt(locationId),
-        },
+        categoryId: parseInt(categoryId),
+        officeId: parseInt(officeId),
+        locationId: parseInt(locationId),
       },
-      orderBy: [{ updatedAt: "desc" }],
-      include: {
-        updatedItem: true,
-      },
+      orderBy: [{ createdAt: "desc" }],
     });
-
-    const lastRelatedItem = lastLog?.updatedItem;
 
     const office = await prisma.offices.findUnique({
       where: { id: parseInt(officeId) },
@@ -182,12 +245,19 @@ async function generateAssetTag(officeId, categoryId, locationId) {
     if (location?.name === "PEZA") {
       generatedAssetTag = `${officeCode}-OA-${locationCode}${slicedYear}-${categoryCode}${nextItemNumber}`;
     } else {
-      generatedAssetTag = `${officeCode}-${locationCode}${slicedYear}-${categoryCode}${nextItemNumber}`;
+      generatedAssetTag = `${officeCode}-${locationCode}-${slicedYear}-${categoryCode}${nextItemNumber}`;
     }
+
+    // const sameAssetTag = await prisma.inventoryItems.findUnique({
+    //   where: { newAssetTag: generatedAssetTag },
+    // });
+
+    // if (sameAssetTag) {
+    // }
 
     return generatedAssetTag;
   } catch (error) {
-    console.error("Error Updating Refresh Token", error);
+    console.error("Error Generating Asset tag", error);
     throw error;
   }
 }
@@ -226,7 +296,9 @@ async function addAsset(assetDetails) {
       });
 
       if (duplicatedHostname) {
-        throw new Error({ error: "Hostname already exists" }, { status: 400 });
+        throw Object.assign(new Error("Hostname already exists"), {
+          statusCode: 409,
+        });
       }
     }
 
@@ -236,10 +308,9 @@ async function addAsset(assetDetails) {
       });
 
       if (duplicatedOldAssetTag) {
-        throw new Error(
-          { error: "Old Asset Tag already exists" },
-          { status: 400 },
-        );
+        throw Object.assign(new Error("Old Asset Tag already exists"), {
+          statusCode: 409,
+        });
       }
     }
 
@@ -248,21 +319,19 @@ async function addAsset(assetDetails) {
         name,
         oldAssetTag: oldAssetTag || null,
         newAssetTag: newAssetTag || null,
-        serialNumber: serialNumber || "",
-        description: description || "",
-        hostname: hostname || "",
-        remarks: remarks || "",
+        serialNumber: serialNumber || null,
+        description: description || null,
+        hostname: hostname || null,
+        remarks: remarks || null,
         status: status || "SPARE",
         datePurchased: datePurchased || null,
         dateDeployed: dateDeployed || null,
-        invoiceNo: invoiceNo || "",
+        invoiceNo: invoiceNo || null,
         assetCondition: assetCondition || "GOOD",
         isNew: isNew ? isNew : false,
         purchasePrice: Number(parseFloat(purchasePrice).toFixed(2)),
         warrantyExpiry,
-        brand: {
-          connect: { id: parseInt(brandId) },
-        },
+        ...(brandId ? { brand: { connect: { id: parseInt(brandId) } } } : {}),
         category: {
           connect: { id: parseInt(categoryId) },
         },

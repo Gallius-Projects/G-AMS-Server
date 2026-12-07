@@ -30,7 +30,11 @@ const host = process.env.HOST || "localhost";
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-const allowedOrigins = ["http://localhost:5173"];
+const allowedOrigins = [
+  "http://localhost:5173",
+  "http://localhost:3000",
+  "http://192.168.130.64:3000",
+];
 
 // Log middleware execution
 // Handle options credentials check - before CORS!
@@ -161,10 +165,32 @@ io.on("connection", (socket) => {
 // Attach the Socket.IO instance to the app for later use
 app.set("socketio", io);
 
+async function testDatabaseConnection() {
+  try {
+    console.log("[DB] Connecting to MySQL...");
+
+    console.time("Database connection");
+    await prisma.$connect();
+    console.timeEnd("Database connection");
+
+    console.log("[DB] Executing test query...");
+
+    console.time("Test query");
+    const result = await prisma.$queryRaw`SELECT 1`;
+    console.timeEnd("Test query");
+
+    console.log("[DB] Connection successful:", result);
+  } catch (error) {
+    console.error("[DB] Connection failed:", error);
+  }
+}
+
 server.listen(port, () => {
   clear(); // Clear the terminal when the server starts
   console.log(`Server running on port ${port}`);
   console.log(`Environment: ${process.env.NODE_ENV}`);
+
+  // testDatabaseConnection();
 });
 
 export default { prisma };

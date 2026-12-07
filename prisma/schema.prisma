@@ -153,7 +153,7 @@ model inventoryItems {
   id             Int             @id @default(autoincrement())
   name           String
   oldAssetTag    String?         @unique
-  newAssetTag    String?
+  newAssetTag    String?         @unique
   serialNumber   String?
   description    String?         @db.Text
   hostname       String?         @unique
@@ -162,8 +162,8 @@ model inventoryItems {
   category       categories      @relation(fields: [categoryId], references: [id])
   locationId     Int
   location       locations       @relation(fields: [locationId], references: [id])
-  brandId        Int
-  brand          brands          @relation(fields: [brandId], references: [id])
+  brandId        Int?
+  brand          brands?         @relation(fields: [brandId], references: [id])
   assignedTo     Int?
   assignedEmp    employees?      @relation("assignedEmp", fields: [assignedTo], references: [id])
   officeId       Int
@@ -177,7 +177,7 @@ model inventoryItems {
   purchasePrice  Float
   assetCondition String?
   isNew          Boolean         @default(true)
-  remarks        String          @db.Text
+  remarks        String?         @db.Text
   createdAt      DateTime        @default(now())
   supplier       suppliers?      @relation(fields: [supplierId], references: [id])
   supplierId     Int?

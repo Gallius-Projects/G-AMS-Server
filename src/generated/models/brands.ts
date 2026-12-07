@@ -323,11 +323,6 @@ export type brandsSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
 }
 
-export type BrandsScalarRelationFilter = {
-  is?: Prisma.brandsWhereInput
-  isNot?: Prisma.brandsWhereInput
-}
-
 export type BrandsNullableScalarRelationFilter = {
   is?: Prisma.brandsWhereInput | null
   isNot?: Prisma.brandsWhereInput | null
@@ -339,10 +334,12 @@ export type brandsCreateNestedOneWithoutInventoryItemsInput = {
   connect?: Prisma.brandsWhereUniqueInput
 }
 
-export type brandsUpdateOneRequiredWithoutInventoryItemsNestedInput = {
+export type brandsUpdateOneWithoutInventoryItemsNestedInput = {
   create?: Prisma.XOR<Prisma.brandsCreateWithoutInventoryItemsInput, Prisma.brandsUncheckedCreateWithoutInventoryItemsInput>
   connectOrCreate?: Prisma.brandsCreateOrConnectWithoutInventoryItemsInput
   upsert?: Prisma.brandsUpsertWithoutInventoryItemsInput
+  disconnect?: Prisma.brandsWhereInput | boolean
+  delete?: Prisma.brandsWhereInput | boolean
   connect?: Prisma.brandsWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.brandsUpdateToOneWithWhereWithoutInventoryItemsInput, Prisma.brandsUpdateWithoutInventoryItemsInput>, Prisma.brandsUncheckedUpdateWithoutInventoryItemsInput>
 }

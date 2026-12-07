@@ -5,22 +5,26 @@ import { getAuthUser } from "../../../utils/auth.utils.js";
 
 assetRouter.get("/getAllAssets", async (req, res, next) => {
   try {
-    const requestedPage = Math.max(1, parseInt(req.query.page, 10) || 1);
+    const user = getAuthUser(req);
+    if (!user) {
+      throw Object.assign(new Error("Unauthorized access"), {
+        statusCode: 401,
+      });
+    }
 
-    const limit = Math.min(
-      100,
-      Math.max(1, parseInt(req.query.limit, 10) || 10),
-    );
-
+    const requestedPage = req.query.requestedPage?.trim() || "";
+    const limit = req.query.limit?.trim() || "";
     const search = req.query.search?.trim() || "";
+    const status = req.query.status?.trim() || "";
+    const categoryId = parseInt(req.query.categoryId, 10) || null;
 
     const fetchedAssets = await assetsService.getAllAssets(
       requestedPage,
       limit,
       search,
+      status,
+      categoryId,
     );
-
-    console.log(fetchedAssets);
 
     res.status(200).json({
       success: true,
@@ -36,6 +40,13 @@ assetRouter.get("/getAllAssets", async (req, res, next) => {
 
 assetRouter.get("/getAsset/:id", async (req, res, next) => {
   try {
+    const user = getAuthUser(req);
+    if (!user) {
+      throw Object.assign(new Error("Unauthorized access"), {
+        statusCode: 401,
+      });
+    }
+
     const id = parseInt(req.params.id, 10);
     const fetchedAsset = await assetsService.getAssetById(id);
 
@@ -47,6 +58,13 @@ assetRouter.get("/getAsset/:id", async (req, res, next) => {
 
 assetRouter.get("/generateAssetTag", async (req, res, next) => {
   try {
+    const user = getAuthUser(req);
+    if (!user) {
+      throw Object.assign(new Error("Unauthorized access"), {
+        statusCode: 401,
+      });
+    }
+
     const { officeId, categoryId, locationId } = req.query;
 
     if (!officeId || !categoryId || !locationId) {
@@ -76,7 +94,7 @@ assetRouter.post("/addAsset", async (req, res, next) => {
       throw new Error({ error: "Item name is required" }, { status: 400 });
     }
 
-    const result = await assetsService.addAsset(req.body);
+    const result = await assetsService.addAsset(req.body, updatedBy);
 
     const assetData = { ...result };
 

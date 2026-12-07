@@ -4,6 +4,7 @@ import {
   generateAccessToken,
   generateRefreshToken,
   hashRefreshToken,
+  verifyToken,
 } from "../../../utils/auth.utils.js";
 
 import jwt from "jsonwebtoken";
@@ -12,9 +13,15 @@ import "dotenv/config";
 
 // =====================================================
 
-async function getAllAssets(search) {
+async function getAllAssets(requestedPage, limit, search, status, categoryId) {
   try {
-    const fetchedAssets = await assetsDao.getAllAssets(search);
+    const fetchedAssets = await assetsDao.getAllAssets(
+      requestedPage,
+      limit,
+      search,
+      status,
+      categoryId,
+    );
 
     return fetchedAssets;
   } catch (error) {
@@ -56,54 +63,9 @@ async function addAsset(assetDetails) {
   }
 }
 
-async function refresh(refreshToken) {
-  try {
-    if (!refreshToken) {
-      const error = new Error("Unauthorized");
-      error.statusCode = 401;
-      throw error;
-    }
-
-    const hashedRefreshToken = await hashRefreshToken(refreshToken);
-
-    const foundUser = await assetsDao.getUserByRefreshToken(hashedRefreshToken);
-
-    if (!foundUser) {
-      const error = new Error("Forbidden");
-      error.statusCode = 403;
-      throw error;
-    }
-
-    const accessToken = generateAccessToken({
-      username: foundUser.username,
-      role: foundUser.role,
-    });
-
-    return { accessToken };
-  } catch (err) {
-    console.error("Error with refresh", err);
-    throw err;
-  }
-}
-
-async function revokeRefreshToken(refreshToken) {
-  try {
-    const hashedRefreshToken = hashRefreshToken(refreshToken);
-
-    const revoked = await assetsDao.revokeRefreshToken(hashedRefreshToken);
-
-    return revoked;
-  } catch (err) {
-    console.error("Error with refresh", err);
-    throw err;
-  }
-}
-
 export default {
   getAllAssets,
   getAssetById,
   generateAssetTag,
   addAsset,
-  refresh,
-  revokeRefreshToken,
 };

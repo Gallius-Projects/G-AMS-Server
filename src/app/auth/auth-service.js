@@ -4,6 +4,7 @@ import {
   generateAccessToken,
   generateRefreshToken,
   hashRefreshToken,
+  verifyToken,
 } from "../../../utils/auth.utils.js";
 
 import jwt from "jsonwebtoken";
@@ -79,6 +80,8 @@ async function refresh(refreshToken) {
     const hashedRefreshToken = await hashRefreshToken(refreshToken);
 
     const foundUser = await authDao.getUserByRefreshToken(hashedRefreshToken);
+
+    console.log(foundUser);
 
     if (!foundUser) {
       const error = new Error("Forbidden");

@@ -108,6 +108,8 @@ authRouter.post("/refresh", async (req, res, next) => {
 
     const newAccessToken = await authService.refresh(refreshToken);
 
+    console.log(newAccessToken);
+
     res.json(newAccessToken);
   } catch (error) {
     next(error);

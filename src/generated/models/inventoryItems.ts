@@ -336,7 +336,7 @@ export type InventoryItemsGroupByOutputType = {
   status: $Enums.status
   categoryId: number
   locationId: number
-  brandId: number
+  brandId: number | null
   assignedTo: number | null
   officeId: number
   deployedById: number | null
@@ -347,7 +347,7 @@ export type InventoryItemsGroupByOutputType = {
   purchasePrice: number
   assetCondition: string | null
   isNew: boolean
-  remarks: string
+  remarks: string | null
   createdAt: Date
   supplierId: number | null
   _count: InventoryItemsCountAggregateOutputType | null
@@ -386,7 +386,7 @@ export type inventoryItemsWhereInput = {
   status?: Prisma.EnumstatusFilter<"inventoryItems"> | $Enums.status
   categoryId?: Prisma.IntFilter<"inventoryItems"> | number
   locationId?: Prisma.IntFilter<"inventoryItems"> | number
-  brandId?: Prisma.IntFilter<"inventoryItems"> | number
+  brandId?: Prisma.IntNullableFilter<"inventoryItems"> | number | null
   assignedTo?: Prisma.IntNullableFilter<"inventoryItems"> | number | null
   officeId?: Prisma.IntFilter<"inventoryItems"> | number
   deployedById?: Prisma.IntNullableFilter<"inventoryItems"> | number | null
@@ -397,12 +397,12 @@ export type inventoryItemsWhereInput = {
   purchasePrice?: Prisma.FloatFilter<"inventoryItems"> | number
   assetCondition?: Prisma.StringNullableFilter<"inventoryItems"> | string | null
   isNew?: Prisma.BoolFilter<"inventoryItems"> | boolean
-  remarks?: Prisma.StringFilter<"inventoryItems"> | string
+  remarks?: Prisma.StringNullableFilter<"inventoryItems"> | string | null
   createdAt?: Prisma.DateTimeFilter<"inventoryItems"> | Date | string
   supplierId?: Prisma.IntNullableFilter<"inventoryItems"> | number | null
   category?: Prisma.XOR<Prisma.CategoriesScalarRelationFilter, Prisma.categoriesWhereInput>
   location?: Prisma.XOR<Prisma.LocationsScalarRelationFilter, Prisma.locationsWhereInput>
-  brand?: Prisma.XOR<Prisma.BrandsScalarRelationFilter, Prisma.brandsWhereInput>
+  brand?: Prisma.XOR<Prisma.BrandsNullableScalarRelationFilter, Prisma.brandsWhereInput> | null
   assignedEmp?: Prisma.XOR<Prisma.EmployeesNullableScalarRelationFilter, Prisma.employeesWhereInput> | null
   office?: Prisma.XOR<Prisma.OfficesScalarRelationFilter, Prisma.officesWhereInput>
   deployedBy?: Prisma.XOR<Prisma.EmployeesNullableScalarRelationFilter, Prisma.employeesWhereInput> | null
@@ -421,7 +421,7 @@ export type inventoryItemsOrderByWithRelationInput = {
   status?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
   locationId?: Prisma.SortOrder
-  brandId?: Prisma.SortOrder
+  brandId?: Prisma.SortOrderInput | Prisma.SortOrder
   assignedTo?: Prisma.SortOrderInput | Prisma.SortOrder
   officeId?: Prisma.SortOrder
   deployedById?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -432,7 +432,7 @@ export type inventoryItemsOrderByWithRelationInput = {
   purchasePrice?: Prisma.SortOrder
   assetCondition?: Prisma.SortOrderInput | Prisma.SortOrder
   isNew?: Prisma.SortOrder
-  remarks?: Prisma.SortOrder
+  remarks?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   supplierId?: Prisma.SortOrderInput | Prisma.SortOrder
   category?: Prisma.categoriesOrderByWithRelationInput
@@ -449,18 +449,18 @@ export type inventoryItemsOrderByWithRelationInput = {
 export type inventoryItemsWhereUniqueInput = Prisma.AtLeast<{
   id?: number
   oldAssetTag?: string
+  newAssetTag?: string
   hostname?: string
   AND?: Prisma.inventoryItemsWhereInput | Prisma.inventoryItemsWhereInput[]
   OR?: Prisma.inventoryItemsWhereInput[]
   NOT?: Prisma.inventoryItemsWhereInput | Prisma.inventoryItemsWhereInput[]
   name?: Prisma.StringFilter<"inventoryItems"> | string
-  newAssetTag?: Prisma.StringNullableFilter<"inventoryItems"> | string | null
   serialNumber?: Prisma.StringNullableFilter<"inventoryItems"> | string | null
   description?: Prisma.StringNullableFilter<"inventoryItems"> | string | null
   status?: Prisma.EnumstatusFilter<"inventoryItems"> | $Enums.status
   categoryId?: Prisma.IntFilter<"inventoryItems"> | number
   locationId?: Prisma.IntFilter<"inventoryItems"> | number
-  brandId?: Prisma.IntFilter<"inventoryItems"> | number
+  brandId?: Prisma.IntNullableFilter<"inventoryItems"> | number | null
   assignedTo?: Prisma.IntNullableFilter<"inventoryItems"> | number | null
   officeId?: Prisma.IntFilter<"inventoryItems"> | number
   deployedById?: Prisma.IntNullableFilter<"inventoryItems"> | number | null
@@ -471,18 +471,18 @@ export type inventoryItemsWhereUniqueInput = Prisma.AtLeast<{
   purchasePrice?: Prisma.FloatFilter<"inventoryItems"> | number
   assetCondition?: Prisma.StringNullableFilter<"inventoryItems"> | string | null
   isNew?: Prisma.BoolFilter<"inventoryItems"> | boolean
-  remarks?: Prisma.StringFilter<"inventoryItems"> | string
+  remarks?: Prisma.StringNullableFilter<"inventoryItems"> | string | null
   createdAt?: Prisma.DateTimeFilter<"inventoryItems"> | Date | string
   supplierId?: Prisma.IntNullableFilter<"inventoryItems"> | number | null
   category?: Prisma.XOR<Prisma.CategoriesScalarRelationFilter, Prisma.categoriesWhereInput>
   location?: Prisma.XOR<Prisma.LocationsScalarRelationFilter, Prisma.locationsWhereInput>
-  brand?: Prisma.XOR<Prisma.BrandsScalarRelationFilter, Prisma.brandsWhereInput>
+  brand?: Prisma.XOR<Prisma.BrandsNullableScalarRelationFilter, Prisma.brandsWhereInput> | null
   assignedEmp?: Prisma.XOR<Prisma.EmployeesNullableScalarRelationFilter, Prisma.employeesWhereInput> | null
   office?: Prisma.XOR<Prisma.OfficesScalarRelationFilter, Prisma.officesWhereInput>
   deployedBy?: Prisma.XOR<Prisma.EmployeesNullableScalarRelationFilter, Prisma.employeesWhereInput> | null
   supplier?: Prisma.XOR<Prisma.SuppliersNullableScalarRelationFilter, Prisma.suppliersWhereInput> | null
   inventoryLogs?: Prisma.InventoryLogsListRelationFilter
-}, "id" | "oldAssetTag" | "hostname">
+}, "id" | "oldAssetTag" | "newAssetTag" | "hostname">
 
 export type inventoryItemsOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -495,7 +495,7 @@ export type inventoryItemsOrderByWithAggregationInput = {
   status?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
   locationId?: Prisma.SortOrder
-  brandId?: Prisma.SortOrder
+  brandId?: Prisma.SortOrderInput | Prisma.SortOrder
   assignedTo?: Prisma.SortOrderInput | Prisma.SortOrder
   officeId?: Prisma.SortOrder
   deployedById?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -506,7 +506,7 @@ export type inventoryItemsOrderByWithAggregationInput = {
   purchasePrice?: Prisma.SortOrder
   assetCondition?: Prisma.SortOrderInput | Prisma.SortOrder
   isNew?: Prisma.SortOrder
-  remarks?: Prisma.SortOrder
+  remarks?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   supplierId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.inventoryItemsCountOrderByAggregateInput
@@ -530,7 +530,7 @@ export type inventoryItemsScalarWhereWithAggregatesInput = {
   status?: Prisma.EnumstatusWithAggregatesFilter<"inventoryItems"> | $Enums.status
   categoryId?: Prisma.IntWithAggregatesFilter<"inventoryItems"> | number
   locationId?: Prisma.IntWithAggregatesFilter<"inventoryItems"> | number
-  brandId?: Prisma.IntWithAggregatesFilter<"inventoryItems"> | number
+  brandId?: Prisma.IntNullableWithAggregatesFilter<"inventoryItems"> | number | null
   assignedTo?: Prisma.IntNullableWithAggregatesFilter<"inventoryItems"> | number | null
   officeId?: Prisma.IntWithAggregatesFilter<"inventoryItems"> | number
   deployedById?: Prisma.IntNullableWithAggregatesFilter<"inventoryItems"> | number | null
@@ -541,7 +541,7 @@ export type inventoryItemsScalarWhereWithAggregatesInput = {
   purchasePrice?: Prisma.FloatWithAggregatesFilter<"inventoryItems"> | number
   assetCondition?: Prisma.StringNullableWithAggregatesFilter<"inventoryItems"> | string | null
   isNew?: Prisma.BoolWithAggregatesFilter<"inventoryItems"> | boolean
-  remarks?: Prisma.StringWithAggregatesFilter<"inventoryItems"> | string
+  remarks?: Prisma.StringNullableWithAggregatesFilter<"inventoryItems"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"inventoryItems"> | Date | string
   supplierId?: Prisma.IntNullableWithAggregatesFilter<"inventoryItems"> | number | null
 }
@@ -561,11 +561,11 @@ export type inventoryItemsCreateInput = {
   purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
-  remarks: string
+  remarks?: string | null
   createdAt?: Date | string
   category: Prisma.categoriesCreateNestedOneWithoutInventoryItemsInput
   location: Prisma.locationsCreateNestedOneWithoutInventoryItemsInput
-  brand: Prisma.brandsCreateNestedOneWithoutInventoryItemsInput
+  brand?: Prisma.brandsCreateNestedOneWithoutInventoryItemsInput
   assignedEmp?: Prisma.employeesCreateNestedOneWithoutAssignedItemsInput
   office: Prisma.officesCreateNestedOneWithoutInventoryItemsInput
   deployedBy?: Prisma.employeesCreateNestedOneWithoutItemsDeployedInput
@@ -584,7 +584,7 @@ export type inventoryItemsUncheckedCreateInput = {
   status: $Enums.status
   categoryId: number
   locationId: number
-  brandId: number
+  brandId?: number | null
   assignedTo?: number | null
   officeId: number
   deployedById?: number | null
@@ -595,7 +595,7 @@ export type inventoryItemsUncheckedCreateInput = {
   purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
-  remarks: string
+  remarks?: string | null
   createdAt?: Date | string
   supplierId?: number | null
   inventoryLogs?: Prisma.inventoryLogsUncheckedCreateNestedManyWithoutUpdatedItemInput
@@ -616,11 +616,11 @@ export type inventoryItemsUpdateInput = {
   purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  remarks?: Prisma.StringFieldUpdateOperationsInput | string
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   category?: Prisma.categoriesUpdateOneRequiredWithoutInventoryItemsNestedInput
   location?: Prisma.locationsUpdateOneRequiredWithoutInventoryItemsNestedInput
-  brand?: Prisma.brandsUpdateOneRequiredWithoutInventoryItemsNestedInput
+  brand?: Prisma.brandsUpdateOneWithoutInventoryItemsNestedInput
   assignedEmp?: Prisma.employeesUpdateOneWithoutAssignedItemsNestedInput
   office?: Prisma.officesUpdateOneRequiredWithoutInventoryItemsNestedInput
   deployedBy?: Prisma.employeesUpdateOneWithoutItemsDeployedNestedInput
@@ -639,7 +639,7 @@ export type inventoryItemsUncheckedUpdateInput = {
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   categoryId?: Prisma.IntFieldUpdateOperationsInput | number
   locationId?: Prisma.IntFieldUpdateOperationsInput | number
-  brandId?: Prisma.IntFieldUpdateOperationsInput | number
+  brandId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   assignedTo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   officeId?: Prisma.IntFieldUpdateOperationsInput | number
   deployedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -650,7 +650,7 @@ export type inventoryItemsUncheckedUpdateInput = {
   purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  remarks?: Prisma.StringFieldUpdateOperationsInput | string
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   supplierId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   inventoryLogs?: Prisma.inventoryLogsUncheckedUpdateManyWithoutUpdatedItemNestedInput
@@ -667,7 +667,7 @@ export type inventoryItemsCreateManyInput = {
   status: $Enums.status
   categoryId: number
   locationId: number
-  brandId: number
+  brandId?: number | null
   assignedTo?: number | null
   officeId: number
   deployedById?: number | null
@@ -678,7 +678,7 @@ export type inventoryItemsCreateManyInput = {
   purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
-  remarks: string
+  remarks?: string | null
   createdAt?: Date | string
   supplierId?: number | null
 }
@@ -698,7 +698,7 @@ export type inventoryItemsUpdateManyMutationInput = {
   purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  remarks?: Prisma.StringFieldUpdateOperationsInput | string
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -713,7 +713,7 @@ export type inventoryItemsUncheckedUpdateManyInput = {
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   categoryId?: Prisma.IntFieldUpdateOperationsInput | number
   locationId?: Prisma.IntFieldUpdateOperationsInput | number
-  brandId?: Prisma.IntFieldUpdateOperationsInput | number
+  brandId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   assignedTo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   officeId?: Prisma.IntFieldUpdateOperationsInput | number
   deployedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -724,7 +724,7 @@ export type inventoryItemsUncheckedUpdateManyInput = {
   purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  remarks?: Prisma.StringFieldUpdateOperationsInput | string
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   supplierId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
@@ -1192,10 +1192,10 @@ export type inventoryItemsCreateWithoutCategoryInput = {
   purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
-  remarks: string
+  remarks?: string | null
   createdAt?: Date | string
   location: Prisma.locationsCreateNestedOneWithoutInventoryItemsInput
-  brand: Prisma.brandsCreateNestedOneWithoutInventoryItemsInput
+  brand?: Prisma.brandsCreateNestedOneWithoutInventoryItemsInput
   assignedEmp?: Prisma.employeesCreateNestedOneWithoutAssignedItemsInput
   office: Prisma.officesCreateNestedOneWithoutInventoryItemsInput
   deployedBy?: Prisma.employeesCreateNestedOneWithoutItemsDeployedInput
@@ -1213,7 +1213,7 @@ export type inventoryItemsUncheckedCreateWithoutCategoryInput = {
   hostname?: string | null
   status: $Enums.status
   locationId: number
-  brandId: number
+  brandId?: number | null
   assignedTo?: number | null
   officeId: number
   deployedById?: number | null
@@ -1224,7 +1224,7 @@ export type inventoryItemsUncheckedCreateWithoutCategoryInput = {
   purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
-  remarks: string
+  remarks?: string | null
   createdAt?: Date | string
   supplierId?: number | null
   inventoryLogs?: Prisma.inventoryLogsUncheckedCreateNestedManyWithoutUpdatedItemInput
@@ -1270,7 +1270,7 @@ export type inventoryItemsScalarWhereInput = {
   status?: Prisma.EnumstatusFilter<"inventoryItems"> | $Enums.status
   categoryId?: Prisma.IntFilter<"inventoryItems"> | number
   locationId?: Prisma.IntFilter<"inventoryItems"> | number
-  brandId?: Prisma.IntFilter<"inventoryItems"> | number
+  brandId?: Prisma.IntNullableFilter<"inventoryItems"> | number | null
   assignedTo?: Prisma.IntNullableFilter<"inventoryItems"> | number | null
   officeId?: Prisma.IntFilter<"inventoryItems"> | number
   deployedById?: Prisma.IntNullableFilter<"inventoryItems"> | number | null
@@ -1281,7 +1281,7 @@ export type inventoryItemsScalarWhereInput = {
   purchasePrice?: Prisma.FloatFilter<"inventoryItems"> | number
   assetCondition?: Prisma.StringNullableFilter<"inventoryItems"> | string | null
   isNew?: Prisma.BoolFilter<"inventoryItems"> | boolean
-  remarks?: Prisma.StringFilter<"inventoryItems"> | string
+  remarks?: Prisma.StringNullableFilter<"inventoryItems"> | string | null
   createdAt?: Prisma.DateTimeFilter<"inventoryItems"> | Date | string
   supplierId?: Prisma.IntNullableFilter<"inventoryItems"> | number | null
 }
@@ -1301,7 +1301,7 @@ export type inventoryItemsCreateWithoutBrandInput = {
   purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
-  remarks: string
+  remarks?: string | null
   createdAt?: Date | string
   category: Prisma.categoriesCreateNestedOneWithoutInventoryItemsInput
   location: Prisma.locationsCreateNestedOneWithoutInventoryItemsInput
@@ -1333,7 +1333,7 @@ export type inventoryItemsUncheckedCreateWithoutBrandInput = {
   purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
-  remarks: string
+  remarks?: string | null
   createdAt?: Date | string
   supplierId?: number | null
   inventoryLogs?: Prisma.inventoryLogsUncheckedCreateNestedManyWithoutUpdatedItemInput
@@ -1380,11 +1380,11 @@ export type inventoryItemsCreateWithoutSupplierInput = {
   purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
-  remarks: string
+  remarks?: string | null
   createdAt?: Date | string
   category: Prisma.categoriesCreateNestedOneWithoutInventoryItemsInput
   location: Prisma.locationsCreateNestedOneWithoutInventoryItemsInput
-  brand: Prisma.brandsCreateNestedOneWithoutInventoryItemsInput
+  brand?: Prisma.brandsCreateNestedOneWithoutInventoryItemsInput
   assignedEmp?: Prisma.employeesCreateNestedOneWithoutAssignedItemsInput
   office: Prisma.officesCreateNestedOneWithoutInventoryItemsInput
   deployedBy?: Prisma.employeesCreateNestedOneWithoutItemsDeployedInput
@@ -1402,7 +1402,7 @@ export type inventoryItemsUncheckedCreateWithoutSupplierInput = {
   status: $Enums.status
   categoryId: number
   locationId: number
-  brandId: number
+  brandId?: number | null
   assignedTo?: number | null
   officeId: number
   deployedById?: number | null
@@ -1413,7 +1413,7 @@ export type inventoryItemsUncheckedCreateWithoutSupplierInput = {
   purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
-  remarks: string
+  remarks?: string | null
   createdAt?: Date | string
   inventoryLogs?: Prisma.inventoryLogsUncheckedCreateNestedManyWithoutUpdatedItemInput
 }
@@ -1459,10 +1459,10 @@ export type inventoryItemsCreateWithoutLocationInput = {
   purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
-  remarks: string
+  remarks?: string | null
   createdAt?: Date | string
   category: Prisma.categoriesCreateNestedOneWithoutInventoryItemsInput
-  brand: Prisma.brandsCreateNestedOneWithoutInventoryItemsInput
+  brand?: Prisma.brandsCreateNestedOneWithoutInventoryItemsInput
   assignedEmp?: Prisma.employeesCreateNestedOneWithoutAssignedItemsInput
   office: Prisma.officesCreateNestedOneWithoutInventoryItemsInput
   deployedBy?: Prisma.employeesCreateNestedOneWithoutItemsDeployedInput
@@ -1480,7 +1480,7 @@ export type inventoryItemsUncheckedCreateWithoutLocationInput = {
   hostname?: string | null
   status: $Enums.status
   categoryId: number
-  brandId: number
+  brandId?: number | null
   assignedTo?: number | null
   officeId: number
   deployedById?: number | null
@@ -1491,7 +1491,7 @@ export type inventoryItemsUncheckedCreateWithoutLocationInput = {
   purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
-  remarks: string
+  remarks?: string | null
   createdAt?: Date | string
   supplierId?: number | null
   inventoryLogs?: Prisma.inventoryLogsUncheckedCreateNestedManyWithoutUpdatedItemInput
@@ -1538,11 +1538,11 @@ export type inventoryItemsCreateWithoutOfficeInput = {
   purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
-  remarks: string
+  remarks?: string | null
   createdAt?: Date | string
   category: Prisma.categoriesCreateNestedOneWithoutInventoryItemsInput
   location: Prisma.locationsCreateNestedOneWithoutInventoryItemsInput
-  brand: Prisma.brandsCreateNestedOneWithoutInventoryItemsInput
+  brand?: Prisma.brandsCreateNestedOneWithoutInventoryItemsInput
   assignedEmp?: Prisma.employeesCreateNestedOneWithoutAssignedItemsInput
   deployedBy?: Prisma.employeesCreateNestedOneWithoutItemsDeployedInput
   supplier?: Prisma.suppliersCreateNestedOneWithoutInventoryItemsInput
@@ -1560,7 +1560,7 @@ export type inventoryItemsUncheckedCreateWithoutOfficeInput = {
   status: $Enums.status
   categoryId: number
   locationId: number
-  brandId: number
+  brandId?: number | null
   assignedTo?: number | null
   deployedById?: number | null
   invoiceNo?: string | null
@@ -1570,7 +1570,7 @@ export type inventoryItemsUncheckedCreateWithoutOfficeInput = {
   purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
-  remarks: string
+  remarks?: string | null
   createdAt?: Date | string
   supplierId?: number | null
   inventoryLogs?: Prisma.inventoryLogsUncheckedCreateNestedManyWithoutUpdatedItemInput
@@ -1617,11 +1617,11 @@ export type inventoryItemsCreateWithoutAssignedEmpInput = {
   purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
-  remarks: string
+  remarks?: string | null
   createdAt?: Date | string
   category: Prisma.categoriesCreateNestedOneWithoutInventoryItemsInput
   location: Prisma.locationsCreateNestedOneWithoutInventoryItemsInput
-  brand: Prisma.brandsCreateNestedOneWithoutInventoryItemsInput
+  brand?: Prisma.brandsCreateNestedOneWithoutInventoryItemsInput
   office: Prisma.officesCreateNestedOneWithoutInventoryItemsInput
   deployedBy?: Prisma.employeesCreateNestedOneWithoutItemsDeployedInput
   supplier?: Prisma.suppliersCreateNestedOneWithoutInventoryItemsInput
@@ -1639,7 +1639,7 @@ export type inventoryItemsUncheckedCreateWithoutAssignedEmpInput = {
   status: $Enums.status
   categoryId: number
   locationId: number
-  brandId: number
+  brandId?: number | null
   officeId: number
   deployedById?: number | null
   invoiceNo?: string | null
@@ -1649,7 +1649,7 @@ export type inventoryItemsUncheckedCreateWithoutAssignedEmpInput = {
   purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
-  remarks: string
+  remarks?: string | null
   createdAt?: Date | string
   supplierId?: number | null
   inventoryLogs?: Prisma.inventoryLogsUncheckedCreateNestedManyWithoutUpdatedItemInput
@@ -1680,11 +1680,11 @@ export type inventoryItemsCreateWithoutDeployedByInput = {
   purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
-  remarks: string
+  remarks?: string | null
   createdAt?: Date | string
   category: Prisma.categoriesCreateNestedOneWithoutInventoryItemsInput
   location: Prisma.locationsCreateNestedOneWithoutInventoryItemsInput
-  brand: Prisma.brandsCreateNestedOneWithoutInventoryItemsInput
+  brand?: Prisma.brandsCreateNestedOneWithoutInventoryItemsInput
   assignedEmp?: Prisma.employeesCreateNestedOneWithoutAssignedItemsInput
   office: Prisma.officesCreateNestedOneWithoutInventoryItemsInput
   supplier?: Prisma.suppliersCreateNestedOneWithoutInventoryItemsInput
@@ -1702,7 +1702,7 @@ export type inventoryItemsUncheckedCreateWithoutDeployedByInput = {
   status: $Enums.status
   categoryId: number
   locationId: number
-  brandId: number
+  brandId?: number | null
   assignedTo?: number | null
   officeId: number
   invoiceNo?: string | null
@@ -1712,7 +1712,7 @@ export type inventoryItemsUncheckedCreateWithoutDeployedByInput = {
   purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
-  remarks: string
+  remarks?: string | null
   createdAt?: Date | string
   supplierId?: number | null
   inventoryLogs?: Prisma.inventoryLogsUncheckedCreateNestedManyWithoutUpdatedItemInput
@@ -1775,11 +1775,11 @@ export type inventoryItemsCreateWithoutInventoryLogsInput = {
   purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
-  remarks: string
+  remarks?: string | null
   createdAt?: Date | string
   category: Prisma.categoriesCreateNestedOneWithoutInventoryItemsInput
   location: Prisma.locationsCreateNestedOneWithoutInventoryItemsInput
-  brand: Prisma.brandsCreateNestedOneWithoutInventoryItemsInput
+  brand?: Prisma.brandsCreateNestedOneWithoutInventoryItemsInput
   assignedEmp?: Prisma.employeesCreateNestedOneWithoutAssignedItemsInput
   office: Prisma.officesCreateNestedOneWithoutInventoryItemsInput
   deployedBy?: Prisma.employeesCreateNestedOneWithoutItemsDeployedInput
@@ -1797,7 +1797,7 @@ export type inventoryItemsUncheckedCreateWithoutInventoryLogsInput = {
   status: $Enums.status
   categoryId: number
   locationId: number
-  brandId: number
+  brandId?: number | null
   assignedTo?: number | null
   officeId: number
   deployedById?: number | null
@@ -1808,7 +1808,7 @@ export type inventoryItemsUncheckedCreateWithoutInventoryLogsInput = {
   purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
-  remarks: string
+  remarks?: string | null
   createdAt?: Date | string
   supplierId?: number | null
 }
@@ -1844,11 +1844,11 @@ export type inventoryItemsUpdateWithoutInventoryLogsInput = {
   purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  remarks?: Prisma.StringFieldUpdateOperationsInput | string
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   category?: Prisma.categoriesUpdateOneRequiredWithoutInventoryItemsNestedInput
   location?: Prisma.locationsUpdateOneRequiredWithoutInventoryItemsNestedInput
-  brand?: Prisma.brandsUpdateOneRequiredWithoutInventoryItemsNestedInput
+  brand?: Prisma.brandsUpdateOneWithoutInventoryItemsNestedInput
   assignedEmp?: Prisma.employeesUpdateOneWithoutAssignedItemsNestedInput
   office?: Prisma.officesUpdateOneRequiredWithoutInventoryItemsNestedInput
   deployedBy?: Prisma.employeesUpdateOneWithoutItemsDeployedNestedInput
@@ -1866,7 +1866,7 @@ export type inventoryItemsUncheckedUpdateWithoutInventoryLogsInput = {
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   categoryId?: Prisma.IntFieldUpdateOperationsInput | number
   locationId?: Prisma.IntFieldUpdateOperationsInput | number
-  brandId?: Prisma.IntFieldUpdateOperationsInput | number
+  brandId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   assignedTo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   officeId?: Prisma.IntFieldUpdateOperationsInput | number
   deployedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1877,7 +1877,7 @@ export type inventoryItemsUncheckedUpdateWithoutInventoryLogsInput = {
   purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  remarks?: Prisma.StringFieldUpdateOperationsInput | string
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   supplierId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
@@ -1892,7 +1892,7 @@ export type inventoryItemsCreateManyCategoryInput = {
   hostname?: string | null
   status: $Enums.status
   locationId: number
-  brandId: number
+  brandId?: number | null
   assignedTo?: number | null
   officeId: number
   deployedById?: number | null
@@ -1903,7 +1903,7 @@ export type inventoryItemsCreateManyCategoryInput = {
   purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
-  remarks: string
+  remarks?: string | null
   createdAt?: Date | string
   supplierId?: number | null
 }
@@ -1923,10 +1923,10 @@ export type inventoryItemsUpdateWithoutCategoryInput = {
   purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  remarks?: Prisma.StringFieldUpdateOperationsInput | string
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   location?: Prisma.locationsUpdateOneRequiredWithoutInventoryItemsNestedInput
-  brand?: Prisma.brandsUpdateOneRequiredWithoutInventoryItemsNestedInput
+  brand?: Prisma.brandsUpdateOneWithoutInventoryItemsNestedInput
   assignedEmp?: Prisma.employeesUpdateOneWithoutAssignedItemsNestedInput
   office?: Prisma.officesUpdateOneRequiredWithoutInventoryItemsNestedInput
   deployedBy?: Prisma.employeesUpdateOneWithoutItemsDeployedNestedInput
@@ -1944,7 +1944,7 @@ export type inventoryItemsUncheckedUpdateWithoutCategoryInput = {
   hostname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   locationId?: Prisma.IntFieldUpdateOperationsInput | number
-  brandId?: Prisma.IntFieldUpdateOperationsInput | number
+  brandId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   assignedTo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   officeId?: Prisma.IntFieldUpdateOperationsInput | number
   deployedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1955,7 +1955,7 @@ export type inventoryItemsUncheckedUpdateWithoutCategoryInput = {
   purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  remarks?: Prisma.StringFieldUpdateOperationsInput | string
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   supplierId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   inventoryLogs?: Prisma.inventoryLogsUncheckedUpdateManyWithoutUpdatedItemNestedInput
@@ -1971,7 +1971,7 @@ export type inventoryItemsUncheckedUpdateManyWithoutCategoryInput = {
   hostname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   locationId?: Prisma.IntFieldUpdateOperationsInput | number
-  brandId?: Prisma.IntFieldUpdateOperationsInput | number
+  brandId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   assignedTo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   officeId?: Prisma.IntFieldUpdateOperationsInput | number
   deployedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1982,7 +1982,7 @@ export type inventoryItemsUncheckedUpdateManyWithoutCategoryInput = {
   purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  remarks?: Prisma.StringFieldUpdateOperationsInput | string
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   supplierId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
@@ -2008,7 +2008,7 @@ export type inventoryItemsCreateManyBrandInput = {
   purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
-  remarks: string
+  remarks?: string | null
   createdAt?: Date | string
   supplierId?: number | null
 }
@@ -2028,7 +2028,7 @@ export type inventoryItemsUpdateWithoutBrandInput = {
   purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  remarks?: Prisma.StringFieldUpdateOperationsInput | string
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   category?: Prisma.categoriesUpdateOneRequiredWithoutInventoryItemsNestedInput
   location?: Prisma.locationsUpdateOneRequiredWithoutInventoryItemsNestedInput
@@ -2060,7 +2060,7 @@ export type inventoryItemsUncheckedUpdateWithoutBrandInput = {
   purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  remarks?: Prisma.StringFieldUpdateOperationsInput | string
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   supplierId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   inventoryLogs?: Prisma.inventoryLogsUncheckedUpdateManyWithoutUpdatedItemNestedInput
@@ -2087,7 +2087,7 @@ export type inventoryItemsUncheckedUpdateManyWithoutBrandInput = {
   purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  remarks?: Prisma.StringFieldUpdateOperationsInput | string
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   supplierId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
@@ -2103,7 +2103,7 @@ export type inventoryItemsCreateManySupplierInput = {
   status: $Enums.status
   categoryId: number
   locationId: number
-  brandId: number
+  brandId?: number | null
   assignedTo?: number | null
   officeId: number
   deployedById?: number | null
@@ -2114,7 +2114,7 @@ export type inventoryItemsCreateManySupplierInput = {
   purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
-  remarks: string
+  remarks?: string | null
   createdAt?: Date | string
 }
 
@@ -2133,11 +2133,11 @@ export type inventoryItemsUpdateWithoutSupplierInput = {
   purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  remarks?: Prisma.StringFieldUpdateOperationsInput | string
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   category?: Prisma.categoriesUpdateOneRequiredWithoutInventoryItemsNestedInput
   location?: Prisma.locationsUpdateOneRequiredWithoutInventoryItemsNestedInput
-  brand?: Prisma.brandsUpdateOneRequiredWithoutInventoryItemsNestedInput
+  brand?: Prisma.brandsUpdateOneWithoutInventoryItemsNestedInput
   assignedEmp?: Prisma.employeesUpdateOneWithoutAssignedItemsNestedInput
   office?: Prisma.officesUpdateOneRequiredWithoutInventoryItemsNestedInput
   deployedBy?: Prisma.employeesUpdateOneWithoutItemsDeployedNestedInput
@@ -2155,7 +2155,7 @@ export type inventoryItemsUncheckedUpdateWithoutSupplierInput = {
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   categoryId?: Prisma.IntFieldUpdateOperationsInput | number
   locationId?: Prisma.IntFieldUpdateOperationsInput | number
-  brandId?: Prisma.IntFieldUpdateOperationsInput | number
+  brandId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   assignedTo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   officeId?: Prisma.IntFieldUpdateOperationsInput | number
   deployedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2166,7 +2166,7 @@ export type inventoryItemsUncheckedUpdateWithoutSupplierInput = {
   purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  remarks?: Prisma.StringFieldUpdateOperationsInput | string
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   inventoryLogs?: Prisma.inventoryLogsUncheckedUpdateManyWithoutUpdatedItemNestedInput
 }
@@ -2182,7 +2182,7 @@ export type inventoryItemsUncheckedUpdateManyWithoutSupplierInput = {
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   categoryId?: Prisma.IntFieldUpdateOperationsInput | number
   locationId?: Prisma.IntFieldUpdateOperationsInput | number
-  brandId?: Prisma.IntFieldUpdateOperationsInput | number
+  brandId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   assignedTo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   officeId?: Prisma.IntFieldUpdateOperationsInput | number
   deployedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2193,7 +2193,7 @@ export type inventoryItemsUncheckedUpdateManyWithoutSupplierInput = {
   purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  remarks?: Prisma.StringFieldUpdateOperationsInput | string
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -2207,7 +2207,7 @@ export type inventoryItemsCreateManyLocationInput = {
   hostname?: string | null
   status: $Enums.status
   categoryId: number
-  brandId: number
+  brandId?: number | null
   assignedTo?: number | null
   officeId: number
   deployedById?: number | null
@@ -2218,7 +2218,7 @@ export type inventoryItemsCreateManyLocationInput = {
   purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
-  remarks: string
+  remarks?: string | null
   createdAt?: Date | string
   supplierId?: number | null
 }
@@ -2238,10 +2238,10 @@ export type inventoryItemsUpdateWithoutLocationInput = {
   purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  remarks?: Prisma.StringFieldUpdateOperationsInput | string
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   category?: Prisma.categoriesUpdateOneRequiredWithoutInventoryItemsNestedInput
-  brand?: Prisma.brandsUpdateOneRequiredWithoutInventoryItemsNestedInput
+  brand?: Prisma.brandsUpdateOneWithoutInventoryItemsNestedInput
   assignedEmp?: Prisma.employeesUpdateOneWithoutAssignedItemsNestedInput
   office?: Prisma.officesUpdateOneRequiredWithoutInventoryItemsNestedInput
   deployedBy?: Prisma.employeesUpdateOneWithoutItemsDeployedNestedInput
@@ -2259,7 +2259,7 @@ export type inventoryItemsUncheckedUpdateWithoutLocationInput = {
   hostname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   categoryId?: Prisma.IntFieldUpdateOperationsInput | number
-  brandId?: Prisma.IntFieldUpdateOperationsInput | number
+  brandId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   assignedTo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   officeId?: Prisma.IntFieldUpdateOperationsInput | number
   deployedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2270,7 +2270,7 @@ export type inventoryItemsUncheckedUpdateWithoutLocationInput = {
   purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  remarks?: Prisma.StringFieldUpdateOperationsInput | string
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   supplierId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   inventoryLogs?: Prisma.inventoryLogsUncheckedUpdateManyWithoutUpdatedItemNestedInput
@@ -2286,7 +2286,7 @@ export type inventoryItemsUncheckedUpdateManyWithoutLocationInput = {
   hostname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   categoryId?: Prisma.IntFieldUpdateOperationsInput | number
-  brandId?: Prisma.IntFieldUpdateOperationsInput | number
+  brandId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   assignedTo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   officeId?: Prisma.IntFieldUpdateOperationsInput | number
   deployedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2297,7 +2297,7 @@ export type inventoryItemsUncheckedUpdateManyWithoutLocationInput = {
   purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  remarks?: Prisma.StringFieldUpdateOperationsInput | string
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   supplierId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
@@ -2313,7 +2313,7 @@ export type inventoryItemsCreateManyOfficeInput = {
   status: $Enums.status
   categoryId: number
   locationId: number
-  brandId: number
+  brandId?: number | null
   assignedTo?: number | null
   deployedById?: number | null
   invoiceNo?: string | null
@@ -2323,7 +2323,7 @@ export type inventoryItemsCreateManyOfficeInput = {
   purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
-  remarks: string
+  remarks?: string | null
   createdAt?: Date | string
   supplierId?: number | null
 }
@@ -2343,11 +2343,11 @@ export type inventoryItemsUpdateWithoutOfficeInput = {
   purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  remarks?: Prisma.StringFieldUpdateOperationsInput | string
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   category?: Prisma.categoriesUpdateOneRequiredWithoutInventoryItemsNestedInput
   location?: Prisma.locationsUpdateOneRequiredWithoutInventoryItemsNestedInput
-  brand?: Prisma.brandsUpdateOneRequiredWithoutInventoryItemsNestedInput
+  brand?: Prisma.brandsUpdateOneWithoutInventoryItemsNestedInput
   assignedEmp?: Prisma.employeesUpdateOneWithoutAssignedItemsNestedInput
   deployedBy?: Prisma.employeesUpdateOneWithoutItemsDeployedNestedInput
   supplier?: Prisma.suppliersUpdateOneWithoutInventoryItemsNestedInput
@@ -2365,7 +2365,7 @@ export type inventoryItemsUncheckedUpdateWithoutOfficeInput = {
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   categoryId?: Prisma.IntFieldUpdateOperationsInput | number
   locationId?: Prisma.IntFieldUpdateOperationsInput | number
-  brandId?: Prisma.IntFieldUpdateOperationsInput | number
+  brandId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   assignedTo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   deployedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2375,7 +2375,7 @@ export type inventoryItemsUncheckedUpdateWithoutOfficeInput = {
   purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  remarks?: Prisma.StringFieldUpdateOperationsInput | string
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   supplierId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   inventoryLogs?: Prisma.inventoryLogsUncheckedUpdateManyWithoutUpdatedItemNestedInput
@@ -2392,7 +2392,7 @@ export type inventoryItemsUncheckedUpdateManyWithoutOfficeInput = {
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   categoryId?: Prisma.IntFieldUpdateOperationsInput | number
   locationId?: Prisma.IntFieldUpdateOperationsInput | number
-  brandId?: Prisma.IntFieldUpdateOperationsInput | number
+  brandId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   assignedTo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   deployedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2402,7 +2402,7 @@ export type inventoryItemsUncheckedUpdateManyWithoutOfficeInput = {
   purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  remarks?: Prisma.StringFieldUpdateOperationsInput | string
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   supplierId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
@@ -2418,7 +2418,7 @@ export type inventoryItemsCreateManyAssignedEmpInput = {
   status: $Enums.status
   categoryId: number
   locationId: number
-  brandId: number
+  brandId?: number | null
   officeId: number
   deployedById?: number | null
   invoiceNo?: string | null
@@ -2428,7 +2428,7 @@ export type inventoryItemsCreateManyAssignedEmpInput = {
   purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
-  remarks: string
+  remarks?: string | null
   createdAt?: Date | string
   supplierId?: number | null
 }
@@ -2444,7 +2444,7 @@ export type inventoryItemsCreateManyDeployedByInput = {
   status: $Enums.status
   categoryId: number
   locationId: number
-  brandId: number
+  brandId?: number | null
   assignedTo?: number | null
   officeId: number
   invoiceNo?: string | null
@@ -2454,7 +2454,7 @@ export type inventoryItemsCreateManyDeployedByInput = {
   purchasePrice: number
   assetCondition?: string | null
   isNew?: boolean
-  remarks: string
+  remarks?: string | null
   createdAt?: Date | string
   supplierId?: number | null
 }
@@ -2474,11 +2474,11 @@ export type inventoryItemsUpdateWithoutAssignedEmpInput = {
   purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  remarks?: Prisma.StringFieldUpdateOperationsInput | string
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   category?: Prisma.categoriesUpdateOneRequiredWithoutInventoryItemsNestedInput
   location?: Prisma.locationsUpdateOneRequiredWithoutInventoryItemsNestedInput
-  brand?: Prisma.brandsUpdateOneRequiredWithoutInventoryItemsNestedInput
+  brand?: Prisma.brandsUpdateOneWithoutInventoryItemsNestedInput
   office?: Prisma.officesUpdateOneRequiredWithoutInventoryItemsNestedInput
   deployedBy?: Prisma.employeesUpdateOneWithoutItemsDeployedNestedInput
   supplier?: Prisma.suppliersUpdateOneWithoutInventoryItemsNestedInput
@@ -2496,7 +2496,7 @@ export type inventoryItemsUncheckedUpdateWithoutAssignedEmpInput = {
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   categoryId?: Prisma.IntFieldUpdateOperationsInput | number
   locationId?: Prisma.IntFieldUpdateOperationsInput | number
-  brandId?: Prisma.IntFieldUpdateOperationsInput | number
+  brandId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   officeId?: Prisma.IntFieldUpdateOperationsInput | number
   deployedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2506,7 +2506,7 @@ export type inventoryItemsUncheckedUpdateWithoutAssignedEmpInput = {
   purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  remarks?: Prisma.StringFieldUpdateOperationsInput | string
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   supplierId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   inventoryLogs?: Prisma.inventoryLogsUncheckedUpdateManyWithoutUpdatedItemNestedInput
@@ -2523,7 +2523,7 @@ export type inventoryItemsUncheckedUpdateManyWithoutAssignedEmpInput = {
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   categoryId?: Prisma.IntFieldUpdateOperationsInput | number
   locationId?: Prisma.IntFieldUpdateOperationsInput | number
-  brandId?: Prisma.IntFieldUpdateOperationsInput | number
+  brandId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   officeId?: Prisma.IntFieldUpdateOperationsInput | number
   deployedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2533,7 +2533,7 @@ export type inventoryItemsUncheckedUpdateManyWithoutAssignedEmpInput = {
   purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  remarks?: Prisma.StringFieldUpdateOperationsInput | string
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   supplierId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
@@ -2553,11 +2553,11 @@ export type inventoryItemsUpdateWithoutDeployedByInput = {
   purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  remarks?: Prisma.StringFieldUpdateOperationsInput | string
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   category?: Prisma.categoriesUpdateOneRequiredWithoutInventoryItemsNestedInput
   location?: Prisma.locationsUpdateOneRequiredWithoutInventoryItemsNestedInput
-  brand?: Prisma.brandsUpdateOneRequiredWithoutInventoryItemsNestedInput
+  brand?: Prisma.brandsUpdateOneWithoutInventoryItemsNestedInput
   assignedEmp?: Prisma.employeesUpdateOneWithoutAssignedItemsNestedInput
   office?: Prisma.officesUpdateOneRequiredWithoutInventoryItemsNestedInput
   supplier?: Prisma.suppliersUpdateOneWithoutInventoryItemsNestedInput
@@ -2575,7 +2575,7 @@ export type inventoryItemsUncheckedUpdateWithoutDeployedByInput = {
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   categoryId?: Prisma.IntFieldUpdateOperationsInput | number
   locationId?: Prisma.IntFieldUpdateOperationsInput | number
-  brandId?: Prisma.IntFieldUpdateOperationsInput | number
+  brandId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   assignedTo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   officeId?: Prisma.IntFieldUpdateOperationsInput | number
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2585,7 +2585,7 @@ export type inventoryItemsUncheckedUpdateWithoutDeployedByInput = {
   purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  remarks?: Prisma.StringFieldUpdateOperationsInput | string
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   supplierId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   inventoryLogs?: Prisma.inventoryLogsUncheckedUpdateManyWithoutUpdatedItemNestedInput
@@ -2602,7 +2602,7 @@ export type inventoryItemsUncheckedUpdateManyWithoutDeployedByInput = {
   status?: Prisma.EnumstatusFieldUpdateOperationsInput | $Enums.status
   categoryId?: Prisma.IntFieldUpdateOperationsInput | number
   locationId?: Prisma.IntFieldUpdateOperationsInput | number
-  brandId?: Prisma.IntFieldUpdateOperationsInput | number
+  brandId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   assignedTo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   officeId?: Prisma.IntFieldUpdateOperationsInput | number
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2612,7 +2612,7 @@ export type inventoryItemsUncheckedUpdateManyWithoutDeployedByInput = {
   purchasePrice?: Prisma.FloatFieldUpdateOperationsInput | number
   assetCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  remarks?: Prisma.StringFieldUpdateOperationsInput | string
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   supplierId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
@@ -2675,7 +2675,7 @@ export type inventoryItemsSelect<ExtArgs extends runtime.Types.Extensions.Intern
   supplierId?: boolean
   category?: boolean | Prisma.categoriesDefaultArgs<ExtArgs>
   location?: boolean | Prisma.locationsDefaultArgs<ExtArgs>
-  brand?: boolean | Prisma.brandsDefaultArgs<ExtArgs>
+  brand?: boolean | Prisma.inventoryItems$brandArgs<ExtArgs>
   assignedEmp?: boolean | Prisma.inventoryItems$assignedEmpArgs<ExtArgs>
   office?: boolean | Prisma.officesDefaultArgs<ExtArgs>
   deployedBy?: boolean | Prisma.inventoryItems$deployedByArgs<ExtArgs>
@@ -2717,7 +2717,7 @@ export type inventoryItemsOmit<ExtArgs extends runtime.Types.Extensions.Internal
 export type inventoryItemsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   category?: boolean | Prisma.categoriesDefaultArgs<ExtArgs>
   location?: boolean | Prisma.locationsDefaultArgs<ExtArgs>
-  brand?: boolean | Prisma.brandsDefaultArgs<ExtArgs>
+  brand?: boolean | Prisma.inventoryItems$brandArgs<ExtArgs>
   assignedEmp?: boolean | Prisma.inventoryItems$assignedEmpArgs<ExtArgs>
   office?: boolean | Prisma.officesDefaultArgs<ExtArgs>
   deployedBy?: boolean | Prisma.inventoryItems$deployedByArgs<ExtArgs>
@@ -2731,7 +2731,7 @@ export type $inventoryItemsPayload<ExtArgs extends runtime.Types.Extensions.Inte
   objects: {
     category: Prisma.$categoriesPayload<ExtArgs>
     location: Prisma.$locationsPayload<ExtArgs>
-    brand: Prisma.$brandsPayload<ExtArgs>
+    brand: Prisma.$brandsPayload<ExtArgs> | null
     assignedEmp: Prisma.$employeesPayload<ExtArgs> | null
     office: Prisma.$officesPayload<ExtArgs>
     deployedBy: Prisma.$employeesPayload<ExtArgs> | null
@@ -2749,7 +2749,7 @@ export type $inventoryItemsPayload<ExtArgs extends runtime.Types.Extensions.Inte
     status: $Enums.status
     categoryId: number
     locationId: number
-    brandId: number
+    brandId: number | null
     assignedTo: number | null
     officeId: number
     deployedById: number | null
@@ -2760,7 +2760,7 @@ export type $inventoryItemsPayload<ExtArgs extends runtime.Types.Extensions.Inte
     purchasePrice: number
     assetCondition: string | null
     isNew: boolean
-    remarks: string
+    remarks: string | null
     createdAt: Date
     supplierId: number | null
   }, ExtArgs["result"]["inventoryItems"]>
@@ -3105,7 +3105,7 @@ export interface Prisma__inventoryItemsClient<T, Null = never, ExtArgs extends r
   readonly [Symbol.toStringTag]: "PrismaPromise"
   category<T extends Prisma.categoriesDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.categoriesDefaultArgs<ExtArgs>>): Prisma.Prisma__categoriesClient<runtime.Types.Result.GetResult<Prisma.$categoriesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   location<T extends Prisma.locationsDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.locationsDefaultArgs<ExtArgs>>): Prisma.Prisma__locationsClient<runtime.Types.Result.GetResult<Prisma.$locationsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  brand<T extends Prisma.brandsDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.brandsDefaultArgs<ExtArgs>>): Prisma.Prisma__brandsClient<runtime.Types.Result.GetResult<Prisma.$brandsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  brand<T extends Prisma.inventoryItems$brandArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.inventoryItems$brandArgs<ExtArgs>>): Prisma.Prisma__brandsClient<runtime.Types.Result.GetResult<Prisma.$brandsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   assignedEmp<T extends Prisma.inventoryItems$assignedEmpArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.inventoryItems$assignedEmpArgs<ExtArgs>>): Prisma.Prisma__employeesClient<runtime.Types.Result.GetResult<Prisma.$employeesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   office<T extends Prisma.officesDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.officesDefaultArgs<ExtArgs>>): Prisma.Prisma__officesClient<runtime.Types.Result.GetResult<Prisma.$officesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   deployedBy<T extends Prisma.inventoryItems$deployedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.inventoryItems$deployedByArgs<ExtArgs>>): Prisma.Prisma__employeesClient<runtime.Types.Result.GetResult<Prisma.$employeesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -3509,6 +3509,25 @@ export type inventoryItemsDeleteManyArgs<ExtArgs extends runtime.Types.Extension
    * Limit how many inventoryItems to delete.
    */
   limit?: number
+}
+
+/**
+ * inventoryItems.brand
+ */
+export type inventoryItems$brandArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the brands
+   */
+  select?: Prisma.brandsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the brands
+   */
+  omit?: Prisma.brandsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.brandsInclude<ExtArgs> | null
+  where?: Prisma.brandsWhereInput
 }
 
 /**
