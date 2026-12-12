@@ -8,9 +8,21 @@ import "dotenv/config";
 
 // =====================================================
 
-async function getAllEmployees() {
+async function getAllEmployees(
+  search,
+  departmentId,
+  positionId,
+  officeId,
+  status,
+) {
   try {
-    const fetchedEmployees = await authDao.getAllEmployees();
+    const fetchedEmployees = await authDao.getAllEmployees(
+      search,
+      departmentId,
+      positionId,
+      officeId,
+      status,
+    );
 
     return fetchedEmployees;
   } catch (error) {

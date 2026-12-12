@@ -12,9 +12,9 @@ import "dotenv/config";
 
 // =====================================================
 
-async function getAllRoles() {
+async function getAllRoles(search) {
   try {
-    const roles = await rolesDao.getAllRoles();
+    const roles = await rolesDao.getAllRoles(search);
 
     return roles;
   } catch (error) {

@@ -2,13 +2,48 @@ import express from "express";
 const accountsRouter = express.Router();
 import accountsService from "./accounts-service.js";
 import sendEmail from "../../middlewares/emailSender.js";
+import { getAuthUser } from "../../../utils/auth.utils.js";
+
+accountsRouter.get("/getAllAccounts", async (req, res, next) => {
+  try {
+    const user = getAuthUser(req);
+    if (!user) {
+      throw Object.assign(new Error("Unauthorized access"), {
+        statusCode: 401,
+      });
+    }
+
+    const search = req.query.search?.trim() || "";
+    const status = req.query.status?.trim() || "";
+
+    const fetchedAccounts = await accountsService.getAllAccounts(
+      search,
+      status,
+    );
+
+    res.json(fetchedAccounts);
+  } catch (error) {
+    next(error);
+  }
+});
+
+accountsRouter.get("/getAccount/:uid", async (req, res, next) => {
+  try {
+    const uid = parseInt(req.params.uid, 10);
+    const fetchedAccount = await accountsService.getAccountById(uid);
+
+    res.json(fetchedAccount);
+  } catch (error) {
+    next(error);
+  }
+});
 
 accountsRouter.post("/register", async (req, res, next) => {
   try {
     const data = {};
 
-    // Register user
-    const result = await accountsService.registerUser(data);
+    // Register Account
+    const result = await accountsService.registerAccount(data);
 
     // if (result) {
     //   const html = `
@@ -16,7 +51,7 @@ accountsRouter.post("/register", async (req, res, next) => {
     //         <h2 style="color: #0056b3;">
     //           Gallius Asset Management System - New Account Created
     //         </h2>
-    //         <p>Dear User,</p>
+    //         <p>Dear Account,</p>
     //         <p>
     //           Your account for the Gallius Asset Management System has been created by our
     //           administrative personnel. Please use the new account details provided
@@ -58,10 +93,10 @@ accountsRouter.post("/register", async (req, res, next) => {
     //           <table style="width: 100%; border-collapse: collapse;">
     //             <tr>
     //               <td style="padding: 8px 12px; font-weight: bold; color: #333; border-bottom: 1px solid #ddd;">
-    //                 Username:
+    //                 Accountname:
     //               </td>
     //               <td style="padding: 8px 12px; color: #666; border-bottom: 1px solid #ddd;">
-    //                 ${result?.username || "N/A"}
+    //                 ${result?.Accountname || "N/A"}
     //               </td>
     //             </tr>
     //             <tr>
@@ -163,8 +198,8 @@ accountsRouter.put("/update/:uid", async (req, res, next) => {
         if (
           key === "unitId" ||
           key === "schoolId" ||
-          key === "userHRHeadId" ||
-          key === "userHRAssociateId" ||
+          key === "AccountHRHeadId" ||
+          key === "AccountHRAssociateId" ||
           key === "supervisorId" ||
           key === "subUnitHeadId" ||
           key === "approvingAuthorityId"
@@ -214,16 +249,21 @@ accountsRouter.put("/update/:uid", async (req, res, next) => {
 
     // console.log("Processed data for update:", data);
 
-    const result = await accountsService.updateUser(uid, data, sign, initial);
+    const result = await accountsService.updateAccount(
+      uid,
+      data,
+      sign,
+      initial,
+    );
 
     if (result === 0) {
-      throw new NotFoundError("User not found");
+      throw new NotFoundError("Account not found");
     }
 
     // console.log("Update result:", !!result);
 
     // Create a new object without the "password" property
-    const userData = { ...result };
+    const AccountData = { ...result };
 
     if (data?.newPassword) {
       const html = `        
@@ -231,7 +271,7 @@ accountsRouter.put("/update/:uid", async (req, res, next) => {
             <h2 style="color: #0056b3;">
               Gallius Asset Management System - New Password Assignment
             </h2>
-            <p>Dear User,</p>
+            <p>Dear Account,</p>
             <p>
               Your password for the Gallius Asset Management System has been reset by our
               administrative personnel. Please use the new password provided
@@ -276,7 +316,7 @@ accountsRouter.put("/update/:uid", async (req, res, next) => {
                     Email:
                   </td>
                   <td style="padding: 8px 12px; color: #666; border-bottom: 1px solid #ddd;">
-                    ${userData?.email || "N/A"}
+                    ${AccountData?.email || "N/A"}
                   </td>
                 </tr>
                 <tr>
@@ -346,18 +386,18 @@ accountsRouter.put("/update/:uid", async (req, res, next) => {
 
       // Email, subject, and HTML content
       await sendEmail(
-        userData?.email,
+        AccountData?.email,
         "Gallius Asset Management System - New Password Assignment",
         html,
       );
     }
 
-    delete userData.password;
+    delete AccountData.password;
 
     res.status(201).json({
-      message: "User updated successfully",
+      message: "Account updated successfully",
       data: {
-        ...userData,
+        ...AccountData,
       },
     });
   } catch (error) {
@@ -369,20 +409,20 @@ accountsRouter.put("/updateStatus/:uid", async (req, res) => {
   try {
     const uid = parseInt(req.params.uid, 10);
 
-    const result = await accountsService.updateUserStatus(uid);
+    const result = await accountsService.updateAccountStatus(uid);
 
     if (result === 0) {
-      throw new NotFoundError("User not found");
+      throw new NotFoundError("Account not found");
     }
 
     // Create a new object without the "password" property
-    const userData = { ...result };
-    delete userData.password;
+    const AccountData = { ...result };
+    delete AccountData.password;
 
     res.status(201).json({
-      message: "User Status Updated Successfully",
+      message: "Account Status Updated Successfully",
       data: {
-        ...userData,
+        ...AccountData,
       },
     });
   } catch (error) {
@@ -414,40 +454,19 @@ accountsRouter.put("/changePassword/:uid", async (req, res, next) => {
 
     const result = await accountsService.changePassword(uid, data);
     if (result === 0) {
-      throw new NotFoundError("User not found");
+      throw new NotFoundError("Account not found");
     }
 
     // Create a new object without the "password" property
-    const userData = { ...result };
-    delete userData.password;
+    const AccountData = { ...result };
+    delete AccountData.password;
 
     res.status(201).json({
-      message: "User updated successfully",
+      message: "Account updated successfully",
       data: {
-        ...userData,
+        ...AccountData,
       },
     });
-  } catch (error) {
-    next(error);
-  }
-});
-
-accountsRouter.get("/getAllAccounts", async (req, res, next) => {
-  try {
-    const fetchedAccounts = await accountsService.getAllAccounts();
-
-    res.json(fetchedAccounts);
-  } catch (error) {
-    next(error);
-  }
-});
-
-accountsRouter.get("/getUser/:uid", async (req, res, next) => {
-  try {
-    const uid = parseInt(req.params.uid, 10);
-    const fetchedUser = await accountsService.getUserById(uid);
-
-    res.json(fetchedUser);
   } catch (error) {
     next(error);
   }
@@ -474,7 +493,7 @@ accountsRouter.get("/send-otp", async (req, res, next) => {
     const html = `
       <div style="font-family: Arial, sans-serif; color: #222;">
         <h2 style="color: #0056b3;">Gallius Asset Management System - One-Time Password (OTP)</h2>
-        <p>Dear User,</p>
+        <p>Dear Account,</p>
         <p>You are attempting to access Asset Inventory Management System of Gallius. For your security, please use the One-Time Password (OTP) below to proceed:</p>
         
         <div

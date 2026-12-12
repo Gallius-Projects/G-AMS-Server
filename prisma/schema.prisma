@@ -208,6 +208,7 @@ model employees {
 
 model inventoryLogs {
   id               Int             @id @default(autoincrement())
+  actionCode       String
   activity         String          @db.Text
   updatedItem      inventoryItems? @relation(fields: [inventoryId], references: [id])
   inventoryId      Int?

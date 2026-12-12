@@ -38,6 +38,7 @@ export type InventoryLogsSumAggregateOutputType = {
 
 export type InventoryLogsMinAggregateOutputType = {
   id: number | null
+  actionCode: string | null
   activity: string | null
   inventoryId: number | null
   involvedUserUUID: string | null
@@ -46,6 +47,7 @@ export type InventoryLogsMinAggregateOutputType = {
 
 export type InventoryLogsMaxAggregateOutputType = {
   id: number | null
+  actionCode: string | null
   activity: string | null
   inventoryId: number | null
   involvedUserUUID: string | null
@@ -54,6 +56,7 @@ export type InventoryLogsMaxAggregateOutputType = {
 
 export type InventoryLogsCountAggregateOutputType = {
   id: number
+  actionCode: number
   activity: number
   inventoryId: number
   involvedUserUUID: number
@@ -74,6 +77,7 @@ export type InventoryLogsSumAggregateInputType = {
 
 export type InventoryLogsMinAggregateInputType = {
   id?: true
+  actionCode?: true
   activity?: true
   inventoryId?: true
   involvedUserUUID?: true
@@ -82,6 +86,7 @@ export type InventoryLogsMinAggregateInputType = {
 
 export type InventoryLogsMaxAggregateInputType = {
   id?: true
+  actionCode?: true
   activity?: true
   inventoryId?: true
   involvedUserUUID?: true
@@ -90,6 +95,7 @@ export type InventoryLogsMaxAggregateInputType = {
 
 export type InventoryLogsCountAggregateInputType = {
   id?: true
+  actionCode?: true
   activity?: true
   inventoryId?: true
   involvedUserUUID?: true
@@ -185,6 +191,7 @@ export type inventoryLogsGroupByArgs<ExtArgs extends runtime.Types.Extensions.In
 
 export type InventoryLogsGroupByOutputType = {
   id: number
+  actionCode: string
   activity: string
   inventoryId: number | null
   involvedUserUUID: string | null
@@ -216,6 +223,7 @@ export type inventoryLogsWhereInput = {
   OR?: Prisma.inventoryLogsWhereInput[]
   NOT?: Prisma.inventoryLogsWhereInput | Prisma.inventoryLogsWhereInput[]
   id?: Prisma.IntFilter<"inventoryLogs"> | number
+  actionCode?: Prisma.StringFilter<"inventoryLogs"> | string
   activity?: Prisma.StringFilter<"inventoryLogs"> | string
   inventoryId?: Prisma.IntNullableFilter<"inventoryLogs"> | number | null
   involvedUserUUID?: Prisma.StringNullableFilter<"inventoryLogs"> | string | null
@@ -226,6 +234,7 @@ export type inventoryLogsWhereInput = {
 
 export type inventoryLogsOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  actionCode?: Prisma.SortOrder
   activity?: Prisma.SortOrder
   inventoryId?: Prisma.SortOrderInput | Prisma.SortOrder
   involvedUserUUID?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -240,6 +249,7 @@ export type inventoryLogsWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.inventoryLogsWhereInput | Prisma.inventoryLogsWhereInput[]
   OR?: Prisma.inventoryLogsWhereInput[]
   NOT?: Prisma.inventoryLogsWhereInput | Prisma.inventoryLogsWhereInput[]
+  actionCode?: Prisma.StringFilter<"inventoryLogs"> | string
   activity?: Prisma.StringFilter<"inventoryLogs"> | string
   inventoryId?: Prisma.IntNullableFilter<"inventoryLogs"> | number | null
   involvedUserUUID?: Prisma.StringNullableFilter<"inventoryLogs"> | string | null
@@ -250,6 +260,7 @@ export type inventoryLogsWhereUniqueInput = Prisma.AtLeast<{
 
 export type inventoryLogsOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  actionCode?: Prisma.SortOrder
   activity?: Prisma.SortOrder
   inventoryId?: Prisma.SortOrderInput | Prisma.SortOrder
   involvedUserUUID?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -266,6 +277,7 @@ export type inventoryLogsScalarWhereWithAggregatesInput = {
   OR?: Prisma.inventoryLogsScalarWhereWithAggregatesInput[]
   NOT?: Prisma.inventoryLogsScalarWhereWithAggregatesInput | Prisma.inventoryLogsScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"inventoryLogs"> | number
+  actionCode?: Prisma.StringWithAggregatesFilter<"inventoryLogs"> | string
   activity?: Prisma.StringWithAggregatesFilter<"inventoryLogs"> | string
   inventoryId?: Prisma.IntNullableWithAggregatesFilter<"inventoryLogs"> | number | null
   involvedUserUUID?: Prisma.StringNullableWithAggregatesFilter<"inventoryLogs"> | string | null
@@ -273,6 +285,7 @@ export type inventoryLogsScalarWhereWithAggregatesInput = {
 }
 
 export type inventoryLogsCreateInput = {
+  actionCode: string
   activity: string
   updatedAt?: Date | string
   updatedItem?: Prisma.inventoryItemsCreateNestedOneWithoutInventoryLogsInput
@@ -281,6 +294,7 @@ export type inventoryLogsCreateInput = {
 
 export type inventoryLogsUncheckedCreateInput = {
   id?: number
+  actionCode: string
   activity: string
   inventoryId?: number | null
   involvedUserUUID?: string | null
@@ -288,6 +302,7 @@ export type inventoryLogsUncheckedCreateInput = {
 }
 
 export type inventoryLogsUpdateInput = {
+  actionCode?: Prisma.StringFieldUpdateOperationsInput | string
   activity?: Prisma.StringFieldUpdateOperationsInput | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedItem?: Prisma.inventoryItemsUpdateOneWithoutInventoryLogsNestedInput
@@ -296,6 +311,7 @@ export type inventoryLogsUpdateInput = {
 
 export type inventoryLogsUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  actionCode?: Prisma.StringFieldUpdateOperationsInput | string
   activity?: Prisma.StringFieldUpdateOperationsInput | string
   inventoryId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   involvedUserUUID?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -304,6 +320,7 @@ export type inventoryLogsUncheckedUpdateInput = {
 
 export type inventoryLogsCreateManyInput = {
   id?: number
+  actionCode: string
   activity: string
   inventoryId?: number | null
   involvedUserUUID?: string | null
@@ -311,12 +328,14 @@ export type inventoryLogsCreateManyInput = {
 }
 
 export type inventoryLogsUpdateManyMutationInput = {
+  actionCode?: Prisma.StringFieldUpdateOperationsInput | string
   activity?: Prisma.StringFieldUpdateOperationsInput | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type inventoryLogsUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  actionCode?: Prisma.StringFieldUpdateOperationsInput | string
   activity?: Prisma.StringFieldUpdateOperationsInput | string
   inventoryId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   involvedUserUUID?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -341,6 +360,7 @@ export type inventoryLogsOrderByRelevanceInput = {
 
 export type inventoryLogsCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  actionCode?: Prisma.SortOrder
   activity?: Prisma.SortOrder
   inventoryId?: Prisma.SortOrder
   involvedUserUUID?: Prisma.SortOrder
@@ -354,6 +374,7 @@ export type inventoryLogsAvgOrderByAggregateInput = {
 
 export type inventoryLogsMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  actionCode?: Prisma.SortOrder
   activity?: Prisma.SortOrder
   inventoryId?: Prisma.SortOrder
   involvedUserUUID?: Prisma.SortOrder
@@ -362,6 +383,7 @@ export type inventoryLogsMaxOrderByAggregateInput = {
 
 export type inventoryLogsMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  actionCode?: Prisma.SortOrder
   activity?: Prisma.SortOrder
   inventoryId?: Prisma.SortOrder
   involvedUserUUID?: Prisma.SortOrder
@@ -458,6 +480,7 @@ export type inventoryLogsUncheckedUpdateManyWithoutUpdatedItemNestedInput = {
 }
 
 export type inventoryLogsCreateWithoutInvolvedUserInput = {
+  actionCode: string
   activity: string
   updatedAt?: Date | string
   updatedItem?: Prisma.inventoryItemsCreateNestedOneWithoutInventoryLogsInput
@@ -465,6 +488,7 @@ export type inventoryLogsCreateWithoutInvolvedUserInput = {
 
 export type inventoryLogsUncheckedCreateWithoutInvolvedUserInput = {
   id?: number
+  actionCode: string
   activity: string
   inventoryId?: number | null
   updatedAt?: Date | string
@@ -501,6 +525,7 @@ export type inventoryLogsScalarWhereInput = {
   OR?: Prisma.inventoryLogsScalarWhereInput[]
   NOT?: Prisma.inventoryLogsScalarWhereInput | Prisma.inventoryLogsScalarWhereInput[]
   id?: Prisma.IntFilter<"inventoryLogs"> | number
+  actionCode?: Prisma.StringFilter<"inventoryLogs"> | string
   activity?: Prisma.StringFilter<"inventoryLogs"> | string
   inventoryId?: Prisma.IntNullableFilter<"inventoryLogs"> | number | null
   involvedUserUUID?: Prisma.StringNullableFilter<"inventoryLogs"> | string | null
@@ -508,6 +533,7 @@ export type inventoryLogsScalarWhereInput = {
 }
 
 export type inventoryLogsCreateWithoutUpdatedItemInput = {
+  actionCode: string
   activity: string
   updatedAt?: Date | string
   involvedUser?: Prisma.accountsCreateNestedOneWithoutInventoryLogsInput
@@ -515,6 +541,7 @@ export type inventoryLogsCreateWithoutUpdatedItemInput = {
 
 export type inventoryLogsUncheckedCreateWithoutUpdatedItemInput = {
   id?: number
+  actionCode: string
   activity: string
   involvedUserUUID?: string | null
   updatedAt?: Date | string
@@ -548,12 +575,14 @@ export type inventoryLogsUpdateManyWithWhereWithoutUpdatedItemInput = {
 
 export type inventoryLogsCreateManyInvolvedUserInput = {
   id?: number
+  actionCode: string
   activity: string
   inventoryId?: number | null
   updatedAt?: Date | string
 }
 
 export type inventoryLogsUpdateWithoutInvolvedUserInput = {
+  actionCode?: Prisma.StringFieldUpdateOperationsInput | string
   activity?: Prisma.StringFieldUpdateOperationsInput | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedItem?: Prisma.inventoryItemsUpdateOneWithoutInventoryLogsNestedInput
@@ -561,6 +590,7 @@ export type inventoryLogsUpdateWithoutInvolvedUserInput = {
 
 export type inventoryLogsUncheckedUpdateWithoutInvolvedUserInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  actionCode?: Prisma.StringFieldUpdateOperationsInput | string
   activity?: Prisma.StringFieldUpdateOperationsInput | string
   inventoryId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -568,6 +598,7 @@ export type inventoryLogsUncheckedUpdateWithoutInvolvedUserInput = {
 
 export type inventoryLogsUncheckedUpdateManyWithoutInvolvedUserInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  actionCode?: Prisma.StringFieldUpdateOperationsInput | string
   activity?: Prisma.StringFieldUpdateOperationsInput | string
   inventoryId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -575,12 +606,14 @@ export type inventoryLogsUncheckedUpdateManyWithoutInvolvedUserInput = {
 
 export type inventoryLogsCreateManyUpdatedItemInput = {
   id?: number
+  actionCode: string
   activity: string
   involvedUserUUID?: string | null
   updatedAt?: Date | string
 }
 
 export type inventoryLogsUpdateWithoutUpdatedItemInput = {
+  actionCode?: Prisma.StringFieldUpdateOperationsInput | string
   activity?: Prisma.StringFieldUpdateOperationsInput | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   involvedUser?: Prisma.accountsUpdateOneWithoutInventoryLogsNestedInput
@@ -588,6 +621,7 @@ export type inventoryLogsUpdateWithoutUpdatedItemInput = {
 
 export type inventoryLogsUncheckedUpdateWithoutUpdatedItemInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  actionCode?: Prisma.StringFieldUpdateOperationsInput | string
   activity?: Prisma.StringFieldUpdateOperationsInput | string
   involvedUserUUID?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -595,6 +629,7 @@ export type inventoryLogsUncheckedUpdateWithoutUpdatedItemInput = {
 
 export type inventoryLogsUncheckedUpdateManyWithoutUpdatedItemInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  actionCode?: Prisma.StringFieldUpdateOperationsInput | string
   activity?: Prisma.StringFieldUpdateOperationsInput | string
   involvedUserUUID?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -604,6 +639,7 @@ export type inventoryLogsUncheckedUpdateManyWithoutUpdatedItemInput = {
 
 export type inventoryLogsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  actionCode?: boolean
   activity?: boolean
   inventoryId?: boolean
   involvedUserUUID?: boolean
@@ -616,13 +652,14 @@ export type inventoryLogsSelect<ExtArgs extends runtime.Types.Extensions.Interna
 
 export type inventoryLogsSelectScalar = {
   id?: boolean
+  actionCode?: boolean
   activity?: boolean
   inventoryId?: boolean
   involvedUserUUID?: boolean
   updatedAt?: boolean
 }
 
-export type inventoryLogsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "activity" | "inventoryId" | "involvedUserUUID" | "updatedAt", ExtArgs["result"]["inventoryLogs"]>
+export type inventoryLogsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "actionCode" | "activity" | "inventoryId" | "involvedUserUUID" | "updatedAt", ExtArgs["result"]["inventoryLogs"]>
 export type inventoryLogsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   updatedItem?: boolean | Prisma.inventoryLogs$updatedItemArgs<ExtArgs>
   involvedUser?: boolean | Prisma.inventoryLogs$involvedUserArgs<ExtArgs>
@@ -636,6 +673,7 @@ export type $inventoryLogsPayload<ExtArgs extends runtime.Types.Extensions.Inter
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
+    actionCode: string
     activity: string
     inventoryId: number | null
     involvedUserUUID: string | null
@@ -1012,6 +1050,7 @@ export interface Prisma__inventoryLogsClient<T, Null = never, ExtArgs extends ru
  */
 export interface inventoryLogsFieldRefs {
   readonly id: Prisma.FieldRef<"inventoryLogs", 'Int'>
+  readonly actionCode: Prisma.FieldRef<"inventoryLogs", 'String'>
   readonly activity: Prisma.FieldRef<"inventoryLogs", 'String'>
   readonly inventoryId: Prisma.FieldRef<"inventoryLogs", 'Int'>
   readonly involvedUserUUID: Prisma.FieldRef<"inventoryLogs", 'String'>

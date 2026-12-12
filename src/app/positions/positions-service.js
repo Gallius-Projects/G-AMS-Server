@@ -10,9 +10,12 @@ import "dotenv/config";
 
 // =====================================================
 
-async function getAllPositions() {
+async function getAllPositions(search, departmentId) {
   try {
-    const fetchedPositions = await positionsDao.getAllPositions();
+    const fetchedPositions = await positionsDao.getAllPositions(
+      search,
+      departmentId,
+    );
 
     return fetchedPositions;
   } catch (error) {

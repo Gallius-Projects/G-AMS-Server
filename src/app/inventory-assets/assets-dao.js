@@ -8,6 +8,7 @@ async function getAllAssets(
   search = "",
   status,
   categoryId,
+  officeId,
 ) {
   try {
     // Convert pagination parameters to integers
@@ -43,6 +44,10 @@ async function getAllAssets(
 
       ...(categoryId && String(categoryId).toLowerCase() !== "all"
         ? { categoryId: parseInt(categoryId, 10) }
+        : {}),
+
+      ...(officeId && String(officeId).toLowerCase() !== "all"
+        ? { officeId: parseInt(officeId, 10) }
         : {}),
 
       ...(status && status.toLowerCase() !== "all"
@@ -355,6 +360,7 @@ async function addAsset(assetDetails) {
 
     await prisma.inventoryLogs.create({
       data: {
+        actionCode: status,
         activity: `Item ${name} created`,
         updatedItem: { connect: { id: newItem?.id } },
         involvedUser: {
@@ -370,9 +376,211 @@ async function addAsset(assetDetails) {
   }
 }
 
+async function updateAsset(id, assetDetails) {
+  try {
+    const {
+      name,
+      oldAssetTag,
+      newAssetTag,
+      serialNumber,
+      hostname,
+      status,
+      categoryId,
+      brandId,
+      locationId,
+      officeId,
+      supplierId,
+      deployedById,
+      datePurchased,
+      dateDeployed,
+      invoiceNo,
+      assetCondition,
+      isNew,
+      assignedTo,
+      purchasePrice,
+      warrantyExpiry,
+      updatedBy,
+      description,
+      remarks,
+    } = assetDetails;
+
+    if (hostname) {
+      const duplicatedHostname = await prisma.inventoryItems.findFirst({
+        where: { hostname: hostname || "" },
+      });
+
+      if (duplicatedHostname) {
+        throw Object.assign(new Error("Hostname already exists"), {
+          statusCode: 409,
+        });
+      }
+    }
+
+    if (oldAssetTag) {
+      const duplicatedOldAssetTag = await prisma.inventoryItems.findFirst({
+        where: { oldAssetTag },
+      });
+
+      if (duplicatedOldAssetTag) {
+        throw Object.assign(new Error("Old Asset Tag already exists"), {
+          statusCode: 409,
+        });
+      }
+    }
+
+    const newItem = await prisma.inventoryItems.update({
+      where: { id },
+      data: {
+        name,
+        oldAssetTag: oldAssetTag || null,
+        newAssetTag: newAssetTag || null,
+        serialNumber: serialNumber || null,
+        description: description || null,
+        hostname: hostname || null,
+        remarks: remarks || null,
+        status: status || "SPARE",
+        datePurchased: datePurchased || null,
+        dateDeployed: dateDeployed || null,
+        invoiceNo: invoiceNo || null,
+        assetCondition: assetCondition || "GOOD",
+        isNew: isNew ? isNew : false,
+        purchasePrice: Number(parseFloat(purchasePrice).toFixed(2)),
+        warrantyExpiry,
+        ...(brandId ? { brand: { connect: { id: parseInt(brandId) } } } : {}),
+        category: {
+          connect: { id: parseInt(categoryId) },
+        },
+        location: {
+          connect: { id: parseInt(locationId) },
+        },
+        office: {
+          connect: { id: parseInt(officeId) },
+        },
+        supplier: {
+          connect: { id: parseInt(supplierId) },
+        },
+        ...(assignedTo
+          ? { assignedEmp: { connect: { id: parseInt(assignedTo) } } }
+          : {}),
+        ...(deployedById
+          ? { deployedBy: { connect: { id: parseInt(deployedById) } } }
+          : {}),
+      },
+    });
+
+    await prisma.inventoryLogs.create({
+      data: {
+        actionCode: status,
+        activity: `Item ${name} updated`,
+        updatedItem: { connect: { id: newItem?.id } },
+        involvedUser: {
+          connect: { uuid: updatedBy },
+        },
+      },
+    });
+
+    return newItem;
+  } catch (error) {
+    console.error("Error adding asset", error);
+    throw error;
+  }
+}
+
+async function getAllTransactions(
+  requestedPage = 0,
+  limit = 0,
+  search = "",
+  actionCode,
+) {
+  try {
+    // Convert pagination parameters to integers
+    requestedPage = parseInt(requestedPage, 10) || 0;
+    limit = parseInt(limit, 10) || 0;
+
+    // Disable pagination when both parameters are 0
+    const isUnpaginated = requestedPage === 0 && limit === 0;
+
+    // Validate pagination parameters only when enabled
+    if (!isUnpaginated) {
+      requestedPage = Math.max(1, requestedPage);
+      limit = Math.min(100, Math.max(1, limit || 10));
+    }
+
+    // Search conditions
+    const searchTerm = search?.trim();
+
+    const where = {
+      ...(searchTerm
+        ? {
+            OR: [
+              { actionCode: { contains: searchTerm } },
+              { activity: { contains: searchTerm } },
+            ],
+          }
+        : {}),
+
+      ...(actionCode && actionCode.toLowerCase() !== "all"
+        ? { actionCode: actionCode.toUpperCase() }
+        : {}),
+    };
+
+    // Fetch total matching records
+    const totalRecords = await prisma.inventoryLogs.count({
+      where,
+    });
+
+    const totalPages = Math.ceil(totalRecords / limit);
+
+    // Prevent requesting a page beyond available records
+    const page = Math.min(requestedPage, Math.max(1, totalPages));
+
+    // Fetch paginated inventory records
+    const inventoryLogs = await prisma.inventoryLogs.findMany({
+      where,
+      include: {
+        updatedItem: true,
+        involvedUser: {
+          select: {
+            employee: true,
+          },
+        },
+      },
+
+      ...(!isUnpaginated
+        ? {
+            skip: (page - 1) * limit,
+            take: limit,
+          }
+        : {}),
+
+      orderBy: {
+        id: "desc",
+      },
+    });
+
+    // console.log({ inventoryLogs });
+    return {
+      data: inventoryLogs,
+      pagination: {
+        page,
+        limit,
+        totalRecords,
+        totalPages,
+        hasNextPage: page < totalPages,
+        hasPreviousPage: page > 1,
+      },
+    };
+  } catch (error) {
+    console.error("Error fetching inventory assets:", error);
+    throw error;
+  }
+}
+
 export default {
   getAllAssets,
   getAssetById,
   generateAssetTag,
   addAsset,
+  updateAsset,
+  getAllTransactions,
 };

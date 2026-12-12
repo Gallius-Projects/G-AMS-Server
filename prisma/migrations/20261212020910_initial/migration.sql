@@ -194,6 +194,7 @@ CREATE TABLE `employees` (
 -- CreateTable
 CREATE TABLE `inventoryLogs` (
     `id` INTEGER NOT NULL AUTO_INCREMENT,
+    `actionCode` VARCHAR(191) NOT NULL,
     `activity` TEXT NOT NULL,
     `inventoryId` INTEGER NULL,
     `involvedUserUUID` VARCHAR(191) NULL,

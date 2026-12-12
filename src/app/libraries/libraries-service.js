@@ -2,9 +2,44 @@ import librariesDao from "./libraries-dao.js";
 // const fs = require("fs");
 import "dotenv/config";
 
-async function getAllCategories() {
+async function getAllDepartments(search) {
   try {
-    const fetchedCategories = await librariesDao.getAllCategories();
+    const fetchedDepartments = await librariesDao.getAllDepartments(search);
+
+    return fetchedDepartments;
+  } catch (error) {
+    throw error;
+  }
+}
+
+async function addDepartment(data, user) {
+  try {
+    const createdDepartment = await librariesDao.addDepartment(data, user);
+
+    return createdDepartment;
+  } catch (error) {
+    console.error("Error updating user", error);
+    throw error;
+  }
+}
+async function updateDepartment(id, data, user) {
+  try {
+    const updateDepartment = await librariesDao.updateDepartment(
+      id,
+      data,
+      user,
+    );
+
+    return updateDepartment;
+  } catch (error) {
+    console.error("Error updating user", error);
+    throw error;
+  }
+}
+
+async function getAllCategories(search) {
+  try {
+    const fetchedCategories = await librariesDao.getAllCategories(search);
 
     return fetchedCategories;
   } catch (error) {
@@ -12,103 +47,21 @@ async function getAllCategories() {
   }
 }
 
-async function update(uid, data) {
+async function addCategory(data, user) {
   try {
-    const userDetails = await librariesDao.getUserById(uid);
+    const createdCategory = await librariesDao.addCategory(data, user);
 
-    const prevUserSignPaths = {
-      signature: userDetails?.signaturePath,
-      initial: userDetails?.initialsPath,
-    };
+    return createdCategory;
+  } catch (error) {
+    console.error("Error updating user", error);
+    throw error;
+  }
+}
+async function updateCategory(id, data, user) {
+  try {
+    const updateCategory = await librariesDao.updateCategory(id, data, user);
 
-    // Change Password - (admin side)
-    if (data.newPassword) {
-      data.password = await bcrypt.hash(data.newPassword, 10);
-    }
-
-    // Handle face data if provided
-    let faceDataFields = {};
-
-    // Clear existing face data if requested
-    if (data.clearExistingFaceData === "true") {
-      faceDataFields = {
-        faceData: null,
-        faceDescriptor: null,
-        faceDataFront: null,
-        faceDataLeft: null,
-        faceDataRight: null,
-        faceDataTilt: null,
-        faceDescriptorFront: null,
-        faceDescriptorLeft: null,
-        faceDescriptorRight: null,
-        faceDescriptorTilt: null,
-      };
-    }
-
-    if (data.faceData) {
-      try {
-        const parsedFaceData = JSON.parse(data.faceData);
-
-        // Extract face data for each angle (this will override the cleared data above)
-        if (parsedFaceData.front) {
-          faceDataFields.faceData = parsedFaceData.front.image;
-          faceDataFields.faceDescriptor = JSON.stringify(
-            parsedFaceData.front.descriptor,
-          );
-          faceDataFields.faceDataFront = parsedFaceData.front.image;
-          faceDataFields.faceDescriptorFront = JSON.stringify(
-            parsedFaceData.front.descriptor,
-          );
-        }
-
-        if (parsedFaceData.left) {
-          faceDataFields.faceDataLeft = parsedFaceData.left.image;
-          faceDataFields.faceDescriptorLeft = JSON.stringify(
-            parsedFaceData.left.descriptor,
-          );
-        }
-
-        if (parsedFaceData.right) {
-          faceDataFields.faceDataRight = parsedFaceData.right.image;
-          faceDataFields.faceDescriptorRight = JSON.stringify(
-            parsedFaceData.right.descriptor,
-          );
-        }
-
-        if (parsedFaceData.tilt) {
-          faceDataFields.faceDataTilt = parsedFaceData.tilt.image;
-          faceDataFields.faceDescriptorTilt = JSON.stringify(
-            parsedFaceData.tilt.descriptor,
-          );
-        }
-      } catch (error) {
-        console.error("Error parsing face data:", error);
-        // Continue without face data if parsing fails
-      }
-    }
-
-    const updatedUser = await accountsDao.updateUser(uid, {
-      ...data,
-      ...faceDataFields,
-      ...((sign || data.sign) && {
-        signaturePath:
-          data.sign === "delete"
-            ? null
-            : data.sign
-              ? data.sign
-              : `/eSignatures/signatures/${sign.filename}`,
-      }),
-      ...((initial || data.initial) && {
-        initialsPath:
-          data.initial === "delete"
-            ? null
-            : data.initial
-              ? data.initial
-              : `/eSignatures/initials/${initial.filename}`,
-      }),
-    });
-
-    return updatedUser;
+    return updateCategory;
   } catch (error) {
     console.error("Error updating user", error);
     throw error;
@@ -137,16 +90,6 @@ async function getUserById(uid) {
   }
 }
 
-async function getAllDepartments() {
-  try {
-    const fetchedDepartments = await librariesDao.getAllDepartments();
-
-    return fetchedDepartments;
-  } catch (error) {
-    throw error;
-  }
-}
-
 async function deleteUserById(uid) {
   try {
     const deletedUser = await librariesDao.deleteUserById(uid);
@@ -168,9 +111,9 @@ async function getAllBrands() {
   }
 }
 
-async function getAllLocations() {
+async function getAllLocations(search) {
   try {
-    const fetchedLocations = await librariesDao.getAllLocations();
+    const fetchedLocations = await librariesDao.getAllLocations(search);
 
     return fetchedLocations;
   } catch (error) {
@@ -178,9 +121,9 @@ async function getAllLocations() {
   }
 }
 
-async function getAllOffices() {
+async function getAllOffices(search) {
   try {
-    const fetchedOffices = await librariesDao.getAllOffices();
+    const fetchedOffices = await librariesDao.getAllOffices(search);
 
     return fetchedOffices;
   } catch (error) {
@@ -188,9 +131,9 @@ async function getAllOffices() {
   }
 }
 
-async function getAllSuppliers() {
+async function getAllSuppliers(search) {
   try {
-    const fetchedSuppliers = await librariesDao.getAllSuppliers();
+    const fetchedSuppliers = await librariesDao.getAllSuppliers(search);
 
     return fetchedSuppliers;
   } catch (error) {
@@ -199,11 +142,14 @@ async function getAllSuppliers() {
 }
 
 export default {
+  getAllDepartments,
+  addDepartment,
+  updateDepartment,
   getAllCategories,
-  update,
+  addCategory,
+  updateCategory,
   getAll,
   getUserById,
-  getAllDepartments,
   deleteUserById,
   getAllBrands,
   getAllLocations,

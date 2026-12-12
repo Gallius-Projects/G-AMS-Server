@@ -613,30 +613,52 @@ async function main() {
 
     if (brandsCount === 0) {
       const brands = [
-        {
-          name: "Acer",
-        },
-        {
-          name: "Lenovo",
-        },
-        {
-          name: "Dell",
-        },
-        {
-          name: "HP",
-        },
-        {
-          name: "Rakk",
-        },
-        {
-          name: "Viewtech",
-        },
+        "A1Tech",
+        "A4Tech",
+        "Acer",
+        "AeroCool",
+        "AFOX",
+        "AMD",
+        "AOC",
+        "ASUS",
+        "Colorful",
+        "Cooler Master",
+        "Corsair",
+        "DeepCool",
+        "Dell",
+        "GALAX",
+        "Gigabyte",
+        "GMKtec",
+        "Hikvision",
+        "HP",
+        "Huawei",
+        "Intel",
+        "Kingston",
+        "Lenovo",
+        "LG",
+        "Logitech",
+        "Microsoft",
+        "MSI",
+        "NVIDIA",
+        "Palit",
+        "Rakk",
+        "Rapoo",
+        "Samsung",
+        "Seagate",
+        "SK hynix",
+        "SpecterPro",
+        "TEAMGROUP",
+        "Toshiba",
+        "UMIS",
+        "ViewSonic",
+        "Viewtech",
+        "Western Digital",
       ];
 
       try {
         for (const brandData of brands) {
           const brand = await prisma.brands.create({
-            data: brandData,
+            data: { name: brandData },
           });
 
           await prisma.adminLogs.create({

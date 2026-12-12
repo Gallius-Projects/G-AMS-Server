@@ -1,8 +1,17 @@
 import { prisma } from "../../config/prisma.js";
 
-async function getAllRoles() {
+async function getAllRoles(search) {
   try {
+    const where = {
+      ...(search
+        ? {
+            OR: [{ role: { contains: search } }],
+          }
+        : {}),
+    };
+
     const fetchedRoles = await prisma.roles.findMany({
+      where,
       include: {
         accounts: {
           include: {

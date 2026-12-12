@@ -1,10 +1,21 @@
-import phtimezone from "../../middlewares/phtimezone.js";
-
 import { prisma } from "../../config/prisma.js";
 
-async function getAllPositions() {
+async function getAllPositions(search, departmentId) {
+  const where = {
+    ...(search
+      ? {
+          OR: [{ name: { contains: search } }],
+        }
+      : {}),
+
+    ...(departmentId && String(departmentId).toLowerCase() !== "all"
+      ? { departmentId: parseInt(departmentId, 10) }
+      : {}),
+  };
+
   try {
     const fetchedPositions = await prisma.positions.findMany({
+      where,
       include: {
         department: true,
         accountLogs: {

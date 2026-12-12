@@ -6,7 +6,20 @@ import { getAuthUser } from "../../../utils/auth.utils.js";
 
 positionRouter.get("/getAllPositions", async (req, res, next) => {
   try {
-    const fetchedPositions = await positionService.getAllPositions();
+    const user = getAuthUser(req);
+    if (!user) {
+      throw Object.assign(new Error("Unauthorized access"), {
+        statusCode: 401,
+      });
+    }
+
+    const search = req.query.search?.trim() || "";
+    const departmentId = parseInt(req.query.departmentId, 10) || null;
+
+    const fetchedPositions = await positionService.getAllPositions(
+      search,
+      departmentId,
+    );
 
     res.json(fetchedPositions);
   } catch (error) {

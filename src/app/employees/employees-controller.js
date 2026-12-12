@@ -1,10 +1,30 @@
 import express from "express";
 const employeeRouter = express.Router();
 import employeeService from "./employees-service.js";
+import { getAuthUser } from "../../../utils/auth.utils.js";
 
 employeeRouter.get("/getAllEmployees", async (req, res, next) => {
   try {
-    const fetchedEmployees = await employeeService.getAllEmployees();
+    const user = getAuthUser(req);
+    if (!user) {
+      throw Object.assign(new Error("Unauthorized access"), {
+        statusCode: 401,
+      });
+    }
+
+    const search = req.query.search?.trim() || "";
+    const departmentId = parseInt(req.query.departmentId, 10) || null;
+    const positionId = parseInt(req.query.positionId, 10) || null;
+    const officeId = parseInt(req.query.officeId, 10) || null;
+    const status = req.query.status?.trim() || "";
+
+    const fetchedEmployees = await employeeService.getAllEmployees(
+      search,
+      departmentId,
+      positionId,
+      officeId,
+      status,
+    );
 
     res.json(fetchedEmployees);
   } catch (error) {

@@ -267,6 +267,7 @@ export type EmployeesScalarFieldEnum = (typeof EmployeesScalarFieldEnum)[keyof t
 
 export const InventoryLogsScalarFieldEnum = {
   id: 'id',
+  actionCode: 'actionCode',
   activity: 'activity',
   inventoryId: 'inventoryId',
   involvedUserUUID: 'involvedUserUUID',
@@ -432,6 +433,7 @@ export type employeesOrderByRelevanceFieldEnum = (typeof employeesOrderByRelevan
 
 
 export const inventoryLogsOrderByRelevanceFieldEnum = {
+  actionCode: 'actionCode',
   activity: 'activity',
   involvedUserUUID: 'involvedUserUUID'
 } as const

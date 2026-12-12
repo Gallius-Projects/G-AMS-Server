@@ -272,9 +272,9 @@ async function changePassword(uid, data) {
   }
 }
 
-async function getAllAccounts() {
+async function getAllAccounts(search, status) {
   try {
-    const fetchedAccounts = await accountsDao.getAllAccounts();
+    const fetchedAccounts = await accountsDao.getAllAccounts(search, status);
 
     return fetchedAccounts;
   } catch (error) {

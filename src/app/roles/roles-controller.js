@@ -4,7 +4,9 @@ import rolesService from "./roles-service.js";
 
 rolesRouter.get("/getAllRoles", async (req, res, next) => {
   try {
-    const fetchedRoles = await rolesService.getAllRoles();
+    const search = req.query.search?.trim() || "";
+
+    const fetchedRoles = await rolesService.getAllRoles(search);
 
     res.json(fetchedRoles);
   } catch (error) {

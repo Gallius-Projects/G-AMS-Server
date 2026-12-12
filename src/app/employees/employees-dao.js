@@ -2,12 +2,47 @@ import phtimezone from "../../middlewares/phtimezone.js";
 
 import { prisma } from "../../config/prisma.js";
 
-async function getAllEmployees() {
+async function getAllEmployees(
+  search,
+  departmentId,
+  positionId,
+  officeId,
+  status,
+) {
   try {
+    const where = {
+      ...(search
+        ? {
+            OR: [
+              { employeeId: { contains: search } },
+              { firstName: { contains: search } },
+              { lastName: { contains: search } },
+              { middleName: { contains: search } },
+              { suffix: { contains: search } },
+            ],
+          }
+        : {}),
+
+      ...(departmentId && String(departmentId).toLowerCase() !== "all"
+        ? { departmentId: parseInt(departmentId, 10) }
+        : {}),
+      ...(positionId && String(positionId).toLowerCase() !== "all"
+        ? { positionId: parseInt(positionId, 10) }
+        : {}),
+      ...(officeId && String(officeId).toLowerCase() !== "all"
+        ? { officeId: parseInt(officeId, 10) }
+        : {}),
+      ...(status && String(status).toLowerCase() !== "all"
+        ? { status: status === "ACTIVE" ? true : false }
+        : {}),
+    };
+
     const fetchedEmployees = await prisma.employees.findMany({
+      where,
       include: {
         position: true,
         department: true,
+        office: true,
         accounts: true,
         accountLogs: {
           include: {

@@ -3,9 +3,77 @@ import phtimezone from "../../middlewares/phtimezone.js";
 import { prisma } from "../../config/prisma.js";
 const { formatToPHTime } = phtimezone;
 
-async function getAllCategories() {
+async function addDepartment(data, user) {
   try {
-    const fetchedCategories = await prisma.categories.findMany();
+    const { name, abbreviation } = data;
+
+    const createdDepartment = await prisma.departments.create({
+      data: {
+        name,
+        abbreviation,
+      },
+    });
+
+    await prisma.accountLogs.create({
+      data: {
+        activity: `Department ${name} created`,
+        updatedDepartment: {
+          connect: { id: createdDepartment?.id },
+        },
+        involvedUser: {
+          connect: { uuid: user?.uuid },
+        },
+      },
+    });
+
+    return createdDepartment;
+  } catch (error) {
+    throw error;
+  }
+}
+
+async function updateDepartment(id, data, user) {
+  try {
+    const { name, abbreviation } = data;
+
+    const updatedDepartment = await prisma.departments.update({
+      where: { id },
+      data: { name, abbreviation },
+    });
+
+    await prisma.accountLogs.create({
+      data: {
+        activity: `Department ${name} updated`,
+        updatedDepartment: {
+          connect: { id: updatedDepartment?.id },
+        },
+        involvedUser: {
+          connect: { uuid: user?.uuid },
+        },
+      },
+    });
+
+    return updatedDepartment;
+  } catch (error) {
+    console.error("Error updating department", error);
+    throw error;
+  }
+}
+
+async function getAllCategories(search) {
+  try {
+    const where = {
+      ...(search
+        ? {
+            OR: [
+              { name: { contains: search } },
+              { abbreviation: { contains: search } },
+            ],
+          }
+        : {}),
+    };
+
+    const fetchedCategories = await prisma.categories.findMany({ where });
 
     return fetchedCategories;
   } catch (error) {
@@ -14,268 +82,60 @@ async function getAllCategories() {
   }
 }
 
-async function createUser(data) {
+async function addCategory(data, user) {
   try {
-    const {
-      roles,
-      positions,
-      dateHired,
-      sign,
-      initial,
-      faceData,
-      faceDescriptor,
-      faceDataFront,
-      faceDataLeft,
-      faceDataRight,
-      faceDataTilt,
-      faceDescriptorFront,
-      faceDescriptorLeft,
-      faceDescriptorRight,
-      faceDescriptorTilt,
-      ...otherUserDetails
-    } = data;
+    const { name, abbreviation, quantity } = data;
 
-    const result = await prisma.$transaction(async (trans) => {
-      const createdUser = await trans.users.create({
-        data: {
-          ...otherUserDetails,
-          dateHired: formatToPHTime(dateHired),
-        },
-      });
-
-      await trans.userroles.createMany({
-        data: roles.map((roleId) => ({
-          userId: createdUser.uid,
-          roleId,
-        })),
-      });
-
-      await trans.userpositions.createMany({
-        data: positions.map((position) => ({
-          userId: createdUser.uid,
-          position,
-        })),
-      });
-
-      // Create face recognition record if face data is provided
-      if (
-        faceData ||
-        faceDescriptor ||
-        faceDataFront ||
-        faceDataLeft ||
-        faceDataRight ||
-        faceDataTilt ||
-        faceDescriptorFront ||
-        faceDescriptorLeft ||
-        faceDescriptorRight ||
-        faceDescriptorTilt
-      ) {
-        await trans.facedata.create({
-          data: {
-            userId: createdUser.uid,
-            faceData,
-            faceDescriptor,
-            faceDataFront,
-            faceDataLeft,
-            faceDataRight,
-            faceDataTilt,
-            faceDescriptorFront,
-            faceDescriptorLeft,
-            faceDescriptorRight,
-            faceDescriptorTilt,
-          },
-        });
-      }
-
-      return createdUser;
+    const createdCategory = await prisma.categories.create({
+      data: {
+        name,
+        abbreviation,
+        quantity,
+      },
     });
 
-    return result;
+    await prisma.adminLogs.create({
+      data: {
+        activity: `Category ${name} created`,
+        updatedCategory: {
+          connect: { id: createdCategory?.id },
+        },
+        involvedUser: {
+          connect: { uuid: user?.uuid },
+        },
+      },
+    });
+
+    return createdCategory;
   } catch (error) {
     throw error;
   }
 }
 
-async function updateUser(uid, data) {
+async function updateCategory(id, data, user) {
   try {
-    const {
-      editor,
-      newPassword,
-      roles,
-      positions,
-      dateHired,
-      sign,
-      initial,
-      changePass,
-      clearExistingFaceData,
-      faceData,
-      faceDescriptor,
-      faceDataFront,
-      faceDataLeft,
-      faceDataRight,
-      faceDataTilt,
-      faceDescriptorFront,
-      faceDescriptorLeft,
-      faceDescriptorRight,
-      faceDescriptorTilt,
-      ...otherUserDetails
-    } = data;
+    const { name, abbreviation, quantity } = data;
 
-    // console.log(data);
-
-    const usersRoles = await prisma.userroles.findMany({
-      where: {
-        userId: uid,
-      },
+    const updatedCategory = await prisma.categories.update({
+      where: { id },
+      data: { name, abbreviation, quantity },
     });
 
-    const usersPositions = await prisma.userpositions.findMany({
-      where: {
-        userId: uid,
-      },
-    });
-
-    const updatedUser = await prisma.$transaction(async (trans) => {
-      // 1. Update the user's main data
-      const updated = await trans.users.update({
-        where: { uid: uid },
-        data: {
-          ...otherUserDetails,
-          dateHired: formatToPHTime(dateHired),
-          ...(changePass !== undefined && { changePass: parseInt(changePass) }),
+    await prisma.adminLogs.create({
+      data: {
+        activity: `Category ${name} updated`,
+        updatedCategory: {
+          connect: { id: updatedCategory?.id },
         },
-      });
-
-      const existingRolesCount = usersRoles.length;
-      const newRolesCount = roles.length;
-
-      // 2. Update existing roles
-      const minCount = Math.min(existingRolesCount, newRolesCount);
-      for (let i = 0; i < minCount; i++) {
-        if (usersRoles[i].userId === uid && usersRoles[i].roleId !== roles[i]) {
-          await trans.userroles.update({
-            where: { id: usersRoles[i].id },
-            data: { roleId: roles[i] },
-          });
-        }
-      }
-
-      // 3. Delete extra old roles if there are more existing than new
-      if (existingRolesCount > newRolesCount) {
-        for (let i = newRolesCount; i < existingRolesCount; i++) {
-          await trans.userroles.delete({
-            where: { id: usersRoles[i].id },
-          });
-        }
-      }
-
-      // 4. Add new roles if there are more new than existing
-      if (newRolesCount > existingRolesCount) {
-        for (let i = existingRolesCount; i < newRolesCount; i++) {
-          await trans.userroles.create({
-            data: {
-              roleId: roles[i],
-              userId: uid, // Make sure to associate with the user
-            },
-          });
-        }
-      }
-
-      // 5. Do the same for positions
-      const existingPositionsCount = usersPositions.length;
-      const newPositionsCount = positions.length;
-
-      const minPositionCount = Math.min(
-        existingPositionsCount,
-        newPositionsCount,
-      );
-
-      for (let i = 0; i < minPositionCount; i++) {
-        if (
-          usersPositions[i].userId === uid &&
-          usersPositions[i].position !== positions[i]
-        ) {
-          await trans.userpositions.update({
-            where: { id: usersPositions[i].id },
-            data: { position: positions[i] },
-          });
-        }
-      }
-
-      if (existingPositionsCount > newPositionsCount) {
-        for (let i = newPositionsCount; i < existingPositionsCount; i++) {
-          await trans.userpositions.delete({
-            where: { id: usersPositions[i].id },
-          });
-        }
-      }
-
-      if (newPositionsCount > existingPositionsCount) {
-        for (let i = existingPositionsCount; i < newPositionsCount; i++) {
-          await trans.userpositions.create({
-            data: {
-              userId: uid, // Make sure to associate with the user
-              position: positions[i],
-            },
-          });
-        }
-      }
-
-      // 6. Handle face recognition data
-      if (clearExistingFaceData === "true") {
-        // Delete existing face recognition data
-        await trans.facedata.deleteMany({
-          where: { userId: uid },
-        });
-      } else if (
-        faceData ||
-        faceDescriptor ||
-        faceDataFront ||
-        faceDataLeft ||
-        faceDataRight ||
-        faceDataTilt ||
-        faceDescriptorFront ||
-        faceDescriptorLeft ||
-        faceDescriptorRight ||
-        faceDescriptorTilt
-      ) {
-        // Update or create face recognition data
-        await trans.facedata.upsert({
-          where: { userId: uid },
-          update: {
-            faceData,
-            faceDescriptor,
-            faceDataFront,
-            faceDataLeft,
-            faceDataRight,
-            faceDataTilt,
-            faceDescriptorFront,
-            faceDescriptorLeft,
-            faceDescriptorRight,
-            faceDescriptorTilt,
-          },
-          create: {
-            userId: uid,
-            faceData,
-            faceDescriptor,
-            faceDataFront,
-            faceDataLeft,
-            faceDataRight,
-            faceDataTilt,
-            faceDescriptorFront,
-            faceDescriptorLeft,
-            faceDescriptorRight,
-            faceDescriptorTilt,
-          },
-        });
-      }
-
-      return updated;
+        involvedUser: {
+          connect: { uuid: user?.uuid },
+        },
+      },
     });
 
-    return updatedUser;
+    return updatedCategory;
   } catch (error) {
-    console.error("Error updating user", error);
+    console.error("Error updating Category", error);
     throw error;
   }
 }
@@ -307,9 +167,20 @@ async function getAllUsers() {
   }
 }
 
-async function getAllDepartments() {
+async function getAllDepartments(search) {
   try {
-    const fetchedDepartments = await prisma.departments.findMany();
+    const where = {
+      ...(search
+        ? {
+            OR: [
+              { name: { contains: search } },
+              { abbreviation: { contains: search } },
+            ],
+          }
+        : {}),
+    };
+
+    const fetchedDepartments = await prisma.departments.findMany({ where });
 
     return fetchedDepartments;
   } catch (error) {
@@ -348,9 +219,17 @@ async function deleteUserById(uid) {
   }
 }
 
-async function getAllBrands() {
+async function getAllBrands(search) {
   try {
-    const fetchedBrands = await prisma.brands.findMany();
+    const where = {
+      ...(search
+        ? {
+            OR: [{ name: { contains: search } }],
+          }
+        : {}),
+    };
+
+    const fetchedBrands = await prisma.brands.findMany({ where });
 
     return fetchedBrands;
   } catch (error) {
@@ -359,9 +238,20 @@ async function getAllBrands() {
   }
 }
 
-async function getAllLocations() {
+async function getAllLocations(search) {
   try {
-    const fetchedLocations = await prisma.locations.findMany();
+    const where = {
+      ...(search
+        ? {
+            OR: [
+              { name: { contains: search } },
+              { abbreviation: { contains: search } },
+            ],
+          }
+        : {}),
+    };
+
+    const fetchedLocations = await prisma.locations.findMany({ where });
 
     return fetchedLocations;
   } catch (error) {
@@ -370,9 +260,19 @@ async function getAllLocations() {
   }
 }
 
-async function getAllOffices() {
+async function getAllOffices(search) {
   try {
-    const fetchedOffices = await prisma.offices.findMany();
+    const where = {
+      ...(search
+        ? {
+            OR: [
+              { name: { contains: search } },
+              { abbreviation: { contains: search } },
+            ],
+          }
+        : {}),
+    };
+    const fetchedOffices = await prisma.offices.findMany({ where });
 
     return fetchedOffices;
   } catch (error) {
@@ -381,11 +281,25 @@ async function getAllOffices() {
   }
 }
 
-async function getAllSuppliers() {
+async function getAllSuppliers(search) {
   try {
-    const fetchedSupplierss = await prisma.suppliers.findMany();
+    const where = {
+      ...(search
+        ? {
+            OR: [
+              { name: { contains: search } },
+              { contactPerson: { contains: search } },
+              { contactNumber: { contains: search } },
+              { email: { contains: search } },
+              { address: { contains: search } },
+            ],
+          }
+        : {}),
+    };
 
-    return fetchedSupplierss;
+    const fetchedSuppliers = await prisma.suppliers.findMany({ where });
+
+    return fetchedSuppliers;
   } catch (error) {
     console.error("Error fetching suppliers", error);
     throw error;
@@ -393,11 +307,13 @@ async function getAllSuppliers() {
 }
 
 export default {
-  getAllCategories,
-  createUser,
-  updateUser,
+  addDepartment,
+  updateDepartment,
   getAllUsers,
   getAllDepartments,
+  getAllCategories,
+  addCategory,
+  updateCategory,
   getUserById,
   deleteUserById,
   getAllBrands,

@@ -335,9 +335,22 @@ async function changePassword(id, data) {
   }
 }
 
-async function getAllAccounts() {
+async function getAllAccounts(search, status) {
   try {
+    const where = {
+      ...(search
+        ? {
+            OR: [{ username: { contains: search } }],
+          }
+        : {}),
+
+      ...(status && String(status).toLowerCase() !== "all"
+        ? { status: status === "ACTIVE" ? true : false }
+        : {}),
+    };
+
     const allAccounts = await prisma.accounts.findMany({
+      where,
       include: {
         employee: {
           select: {

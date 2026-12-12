@@ -83,8 +83,6 @@ authRouter.get("/authCheck", async (req, res, next) => {
   try {
     const user = getAuthUser(req);
 
-    console.log(user);
-
     // if (!user) {
     //   return res.status(401).json({
     //     auth: false,
@@ -107,8 +105,6 @@ authRouter.post("/refresh", async (req, res, next) => {
     const { refreshToken } = req.cookies;
 
     const newAccessToken = await authService.refresh(refreshToken);
-
-    console.log(newAccessToken);
 
     res.json(newAccessToken);
   } catch (error) {
