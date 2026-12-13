@@ -1,10 +1,4 @@
-import authDao from "./employees-dao.js";
-import {
-  generateAccessToken,
-  hashRefreshToken,
-} from "../../../utils/auth.utils.js";
-
-import "dotenv/config";
+import employeeDao from "./employees-dao.js";
 
 // =====================================================
 
@@ -16,7 +10,7 @@ async function getAllEmployees(
   status,
 ) {
   try {
-    const fetchedEmployees = await authDao.getAllEmployees(
+    const fetchedEmployees = await employeeDao.getAllEmployees(
       search,
       departmentId,
       positionId,
@@ -30,45 +24,21 @@ async function getAllEmployees(
   }
 }
 
-async function logout(refreshToken) {
+async function addEmployee(data, user) {
   try {
-    if (!refreshToken) {
-      return res.sendStatus(204);
-    }
+    const newlyCreatedEmployee = await employeeDao.addEmployee(data, user);
 
-    const users = await authDao.getAllUsers();
-    const foundUser = users.find((user) => user.refreshToken === refreshToken);
-
-    return foundUser;
+    return newlyCreatedEmployee;
   } catch (error) {
     throw error;
   }
 }
 
-async function refresh(refreshToken) {
+async function updateEmployee(id, data, user) {
   try {
-    if (!refreshToken) {
-      const error = new Error("Unauthorized");
-      error.statusCode = 401;
-      throw error;
-    }
+    const updatedEmployee = await employeeDao.updateEmployee(id, data, user);
 
-    const hashedRefreshToken = await hashRefreshToken(refreshToken);
-
-    const foundUser = await authDao.getUserByRefreshToken(hashedRefreshToken);
-
-    if (!foundUser) {
-      const error = new Error("Forbidden");
-      error.statusCode = 403;
-      throw error;
-    }
-
-    const accessToken = generateAccessToken({
-      username: foundUser.username,
-      role: foundUser.role,
-    });
-
-    return { accessToken };
+    return updatedEmployee;
   } catch (err) {
     console.error("Error with refresh", err);
     throw err;
@@ -79,7 +49,7 @@ async function revokeRefreshToken(refreshToken) {
   try {
     const hashedRefreshToken = hashRefreshToken(refreshToken);
 
-    const revoked = await authDao.revokeRefreshToken(hashedRefreshToken);
+    const revoked = await employeeDao.revokeRefreshToken(hashedRefreshToken);
 
     return revoked;
   } catch (err) {
@@ -90,7 +60,7 @@ async function revokeRefreshToken(refreshToken) {
 
 export default {
   getAllEmployees,
-  logout,
-  refresh,
+  addEmployee,
+  updateEmployee,
   revokeRefreshToken,
 };

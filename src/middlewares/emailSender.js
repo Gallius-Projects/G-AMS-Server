@@ -18,8 +18,8 @@ const transporter = nodemailer.createTransport({
 const sendEmail = async (to, subject, html) => {
   try {
     const mailOptions = {
-      from: `"SDOIC - HR System" <${
-        process.env.EMAIL_USER || "hr.system@deped.gov.ph"
+      from: `"Gallius - Asset Management System" <${
+        process.env.EMAIL_USER || "tso@gallius.ph"
       }>`,
       to,
       subject,

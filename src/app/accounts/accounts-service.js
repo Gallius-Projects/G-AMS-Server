@@ -2,6 +2,7 @@ import accountsDao from "./accounts-dao.js";
 import bcrypt from "bcrypt";
 
 import "dotenv/config";
+import { hashPassword } from "../../../utils/auth.utils.js";
 
 function generateRandomPassword(length = 10) {
   const chars =
@@ -16,211 +17,36 @@ function generateRandomPassword(length = 10) {
 
 // =====================================================
 
-async function registerUser(body) {
+async function registerAccount(body) {
   try {
-    const existingUser = await accountsDao.getUserByEmail(body.email);
+    const existingUser = await accountsDao.getUserByUsername(body.username);
     if (existingUser) {
-      const error = new Error("Email already exists");
+      const error = new Error("Username already exists");
       error.statusCode = 409;
       throw error;
     }
 
-    let school;
-    let unit;
+    const encryptedPassword = await hashPassword(body?.password);
 
-    if (body.schoolId) {
-      school = await accountsDao.getSchoolByID(body.schoolId);
-
-      if (!school) {
-        const error = new Error("No school found for that school id");
-        error.statusCode = 404;
-        throw error;
-      }
-    }
-
-    if (body.unitId) {
-      unit = await accountsDao.getUnitByID(body.unitId);
-
-      if (!unit) {
-        const error = new Error("No Unit found for that unit id");
-        error.statusCode = 404;
-        throw error;
-      }
-    }
-
-    const generatedPassword = generateRandomPassword();
-
-    // const encryptedPassword = encrypt(generatedPassword, keyHex);
-
-    const encryptedPassword = await bcrypt.hash(generatedPassword, 10);
-
-    // Process face data if provided
-    let faceDataFields = {};
-    if (body.faceData) {
-      try {
-        const parsedFaceData = JSON.parse(body.faceData);
-
-        // Extract face data for each angle
-        if (parsedFaceData.front) {
-          faceDataFields.faceData = parsedFaceData.front.image;
-          faceDataFields.faceDescriptor = JSON.stringify(
-            parsedFaceData.front.descriptor,
-          );
-          faceDataFields.faceDataFront = parsedFaceData.front.image;
-          faceDataFields.faceDescriptorFront = JSON.stringify(
-            parsedFaceData.front.descriptor,
-          );
-        }
-
-        if (parsedFaceData.left) {
-          faceDataFields.faceDataLeft = parsedFaceData.left.image;
-          faceDataFields.faceDescriptorLeft = JSON.stringify(
-            parsedFaceData.left.descriptor,
-          );
-        }
-
-        if (parsedFaceData.right) {
-          faceDataFields.faceDataRight = parsedFaceData.right.image;
-          faceDataFields.faceDescriptorRight = JSON.stringify(
-            parsedFaceData.right.descriptor,
-          );
-        }
-
-        if (parsedFaceData.tilt) {
-          faceDataFields.faceDataTilt = parsedFaceData.tilt.image;
-          faceDataFields.faceDescriptorTilt = JSON.stringify(
-            parsedFaceData.tilt.descriptor,
-          );
-        }
-      } catch (error) {
-        console.error("Error parsing face data:", error);
-        // Continue without face data if parsing fails
-      }
-    }
-
-    const createdUser = await accountsDao.createUser({
+    const createdUser = await accountsDao.createAccount({
       ...body,
       password: encryptedPassword,
-      changePass: 1,
-      // Set default work schedule times if not provided
-
-      ...faceDataFields,
-      ...(sign && {
-        signaturePath: `/eSignatures/signatures/${sign.filename}`,
-      }),
-      ...(initial && {
-        initialsPath: `/eSignatures/initials/${initial.filename}`,
-      }),
     });
 
-    return {
-      ...createdUser,
-      password: generatedPassword,
-      ...(body.schoolId && { school }),
-      ...(body.unitId && { unit }),
-    };
+    return createdUser;
   } catch (error) {
     throw error;
   }
 }
 
-async function updateUser(uid, data) {
+async function updateAccount(uuid, data, user) {
   try {
-    const userDetails = await accountsDao.getUserById(uid);
-
-    const prevUserSignPaths = {
-      signature: userDetails?.signaturePath,
-      initial: userDetails?.initialsPath,
+    const payload = {
+      ...data,
+      password: data.password ? await hashPassword(data.password) : undefined,
     };
 
-    // Change Password - (admin side)
-    if (data.newPassword) {
-      data.password = await bcrypt.hash(data.newPassword, 10);
-    }
-
-    // Handle face data if provided
-    let faceDataFields = {};
-
-    // Clear existing face data if requested
-    if (data.clearExistingFaceData === "true") {
-      faceDataFields = {
-        faceData: null,
-        faceDescriptor: null,
-        faceDataFront: null,
-        faceDataLeft: null,
-        faceDataRight: null,
-        faceDataTilt: null,
-        faceDescriptorFront: null,
-        faceDescriptorLeft: null,
-        faceDescriptorRight: null,
-        faceDescriptorTilt: null,
-      };
-    }
-
-    if (data.faceData) {
-      try {
-        const parsedFaceData = JSON.parse(data.faceData);
-
-        // Extract face data for each angle (this will override the cleared data above)
-        if (parsedFaceData.front) {
-          faceDataFields.faceData = parsedFaceData.front.image;
-          faceDataFields.faceDescriptor = JSON.stringify(
-            parsedFaceData.front.descriptor,
-          );
-          faceDataFields.faceDataFront = parsedFaceData.front.image;
-          faceDataFields.faceDescriptorFront = JSON.stringify(
-            parsedFaceData.front.descriptor,
-          );
-        }
-
-        if (parsedFaceData.left) {
-          faceDataFields.faceDataLeft = parsedFaceData.left.image;
-          faceDataFields.faceDescriptorLeft = JSON.stringify(
-            parsedFaceData.left.descriptor,
-          );
-        }
-
-        if (parsedFaceData.right) {
-          faceDataFields.faceDataRight = parsedFaceData.right.image;
-          faceDataFields.faceDescriptorRight = JSON.stringify(
-            parsedFaceData.right.descriptor,
-          );
-        }
-
-        if (parsedFaceData.tilt) {
-          faceDataFields.faceDataTilt = parsedFaceData.tilt.image;
-          faceDataFields.faceDescriptorTilt = JSON.stringify(
-            parsedFaceData.tilt.descriptor,
-          );
-        }
-      } catch (error) {
-        console.error("Error parsing face data:", error);
-        // Continue without face data if parsing fails
-      }
-    }
-
-    const updatedUser = await accountsDao.updateUser(uid, {
-      ...data,
-      ...faceDataFields,
-      ...((sign || data.sign) && {
-        signaturePath:
-          data.sign === "delete"
-            ? null
-            : data.sign
-              ? data.sign
-              : `/eSignatures/signatures/${sign.filename}`,
-      }),
-      ...((initial || data.initial) && {
-        initialsPath:
-          data.initial === "delete"
-            ? null
-            : data.initial
-              ? data.initial
-              : `/eSignatures/initials/${initial.filename}`,
-      }),
-    });
-
-    return updatedUser;
+    return await accountsDao.updateAccount(uuid, payload, user);
   } catch (error) {
     console.error("Error updating user", error);
     throw error;
@@ -283,11 +109,11 @@ async function getAllAccounts(search, status) {
   }
 }
 
-async function getUserById(uid) {
+async function getAccount(uid) {
   try {
-    const fetchedUser = await accountsDao.getUserById(uid);
+    const fetchedAccount = await accountsDao.getAccount(uid);
 
-    return fetchedUser;
+    return fetchedAccount;
   } catch (error) {
     console.error("Error!", error);
     throw new Error("Error in Process");
@@ -306,11 +132,11 @@ async function getAllPositions() {
 }
 
 export default {
-  registerUser,
-  updateUser,
+  registerAccount,
+  updateAccount,
   updateUserStatus,
   changePassword,
   getAllAccounts,
-  getUserById,
+  getAccount,
   getAllPositions,
 };

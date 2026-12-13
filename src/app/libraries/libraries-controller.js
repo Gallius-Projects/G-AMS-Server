@@ -5,6 +5,13 @@ import { getAuthUser } from "../../../utils/auth.utils.js";
 
 librariesRouter.get("/getAllDepartments", async (req, res, next) => {
   try {
+    const user = getAuthUser(req);
+    if (!user) {
+      throw Object.assign(new Error("Unauthorized access"), {
+        statusCode: 401,
+      });
+    }
+
     const search = req.query.search?.trim() || "";
 
     const fetchedDepartments = await librariesService.getAllDepartments(search);
@@ -17,8 +24,15 @@ librariesRouter.get("/getAllDepartments", async (req, res, next) => {
 
 librariesRouter.get("/getDepartment/:id", async (req, res, next) => {
   try {
+    const user = getAuthUser(req);
+    if (!user) {
+      throw Object.assign(new Error("Unauthorized access"), {
+        statusCode: 401,
+      });
+    }
+
     const id = parseInt(req.params.id, 10);
-    const fetchedDepartment = await librariesService.getDepartmentById(id);
+    const fetchedDepartment = await librariesService.getDepartment(id);
 
     res.json(fetchedDepartment);
   } catch (error) {
@@ -72,8 +86,15 @@ librariesRouter.put("/updateDepartment/:id", async (req, res, next) => {
 
 librariesRouter.delete("/deleteDepartment/:id", async (req, res, next) => {
   try {
+    const user = getAuthUser(req);
+    if (!user) {
+      throw Object.assign(new Error("Unauthorized access"), {
+        statusCode: 401,
+      });
+    }
+
     const id = parseInt(req.params.id, 10);
-    const deletedDepartment = await librariesService.deleteDepartmentById(id);
+    const deletedDepartment = await librariesService.deleteDepartment(id);
 
     res.json(deletedDepartment);
   } catch (error) {
@@ -86,6 +107,18 @@ librariesRouter.get("/getAllCategories", async (req, res, next) => {
     const search = req.query.search?.trim() || "";
 
     const fetchedCategories = await librariesService.getAllCategories(search);
+
+    res.json(fetchedCategories);
+  } catch (error) {
+    next(error);
+  }
+});
+
+librariesRouter.get("/getCategory/:id", async (req, res, next) => {
+  try {
+    const id = parseInt(req.params.id, 10);
+
+    const fetchedCategories = await librariesService.getCategory(id);
 
     res.json(fetchedCategories);
   } catch (error) {
@@ -140,7 +173,7 @@ librariesRouter.put("/updateCategory/:id", async (req, res, next) => {
 librariesRouter.delete("/deleteCategory/:id", async (req, res, next) => {
   try {
     const id = parseInt(req.params.id, 10);
-    const deletedCategory = await librariesService.deleteCategoryById(id);
+    const deletedCategory = await librariesService.deleteCategory(id);
 
     res.json(deletedCategory);
   } catch (error) {
@@ -162,7 +195,7 @@ librariesRouter.get("/getAllBrands", async (req, res, next) => {
 librariesRouter.get("/getBrand/:id", async (req, res, next) => {
   try {
     const id = parseInt(req.params.id, 10);
-    const fetchedBrand = await librariesService.getBrandById(id);
+    const fetchedBrand = await librariesService.getBrand(id);
 
     res.json(fetchedBrand);
   } catch (error) {
@@ -170,61 +203,42 @@ librariesRouter.get("/getBrand/:id", async (req, res, next) => {
   }
 });
 
+librariesRouter.post("/addBrand", async (req, res, next) => {
+  try {
+    const user = getAuthUser(req);
+    if (!user) {
+      throw Object.assign(new Error("Unauthorized access"), {
+        statusCode: 401,
+      });
+    }
+
+    const result = await librariesService.addBrand(req.body, user);
+
+    res.status(200).json({
+      message: "Brand added successfully",
+      data: result,
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
 librariesRouter.put("/updateBrand/:id", async (req, res, next) => {
   try {
+    const user = getAuthUser(req);
+    if (!user) {
+      throw Object.assign(new Error("Unauthorized access"), {
+        statusCode: 401,
+      });
+    }
+
     const id = parseInt(req.params.id, 10);
 
-    const data = {};
-
-    // Loop through the query parameters and add them to the filters object
-    for (const [key, value] of Object.entries(req.body)) {
-      if (value || value === 0 || value === "") {
-        if (
-          key === "unitId" ||
-          key === "schoolId" ||
-          key === "userHRHeadId" ||
-          key === "userHRAssociateId" ||
-          key === "supervisorId" ||
-          key === "subUnitHeadId" ||
-          key === "approvingAuthorityId"
-        ) {
-          data[key] = value ? parseInt(value, 10) : null;
-        } else if (key === "changePass") {
-          data[key] = parseInt(value, 10);
-        } else if (key === "roles" || key === "positions") {
-          const objValues = value;
-
-          if (Array.isArray(objValues)) {
-            data[key] = objValues.map((item) =>
-              typeof item === "object" && item !== null && "id" in item
-                ? parseInt(item.id, 10)
-                : parseInt(item, 10),
-            );
-          } else {
-            data[key] = JSON.parse(value);
-          }
-        } else {
-          data[key] = value;
-        }
-      }
-    }
-
-    // console.log("Processed data for update:", data);
-
-    const result = await librariesService.updateBrand(id, data);
-
-    if (result === 0) {
-      throw new NotFoundError("Brand not found");
-    }
-
-    // Create a new object without the "password" property
-    const brandData = { ...result };
+    const result = await librariesService.updateBrand(id, req.body, user);
 
     res.status(201).json({
       message: "Brand updated successfully",
-      data: {
-        ...brandData,
-      },
+      data: result,
     });
   } catch (error) {
     next(error);
@@ -234,7 +248,7 @@ librariesRouter.put("/updateBrand/:id", async (req, res, next) => {
 librariesRouter.delete("/deleteBrand/:id", async (req, res, next) => {
   try {
     const id = parseInt(req.params.id, 10);
-    const deletedBrand = await librariesService.deleteBrandById(id);
+    const deletedBrand = await librariesService.deleteBrand(id);
 
     res.json(deletedBrand);
   } catch (error) {
@@ -257,7 +271,7 @@ librariesRouter.get("/getAllLocations", async (req, res, next) => {
 librariesRouter.get("/getLocation/:id", async (req, res, next) => {
   try {
     const id = parseInt(req.params.id, 10);
-    const fetchedLocation = await librariesService.getLocationById(id);
+    const fetchedLocation = await librariesService.getLocation(id);
 
     res.json(fetchedLocation);
   } catch (error) {
@@ -265,61 +279,42 @@ librariesRouter.get("/getLocation/:id", async (req, res, next) => {
   }
 });
 
+librariesRouter.post("/addLocation", async (req, res, next) => {
+  try {
+    const user = getAuthUser(req);
+    if (!user) {
+      throw Object.assign(new Error("Unauthorized access"), {
+        statusCode: 401,
+      });
+    }
+
+    const result = await librariesService.addLocation(req.body, user);
+
+    res.status(200).json({
+      message: "Location added successfully",
+      data: result,
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
 librariesRouter.put("/updateLocation/:id", async (req, res, next) => {
   try {
+    const user = getAuthUser(req);
+    if (!user) {
+      throw Object.assign(new Error("Unauthorized access"), {
+        statusCode: 401,
+      });
+    }
+
     const id = parseInt(req.params.id, 10);
 
-    const data = {};
-
-    // Loop through the query parameters and add them to the filters object
-    for (const [key, value] of Object.entries(req.body)) {
-      if (value || value === 0 || value === "") {
-        if (
-          key === "unitId" ||
-          key === "schoolId" ||
-          key === "userHRHeadId" ||
-          key === "userHRAssociateId" ||
-          key === "supervisorId" ||
-          key === "subUnitHeadId" ||
-          key === "approvingAuthorityId"
-        ) {
-          data[key] = value ? parseInt(value, 10) : null;
-        } else if (key === "changePass") {
-          data[key] = parseInt(value, 10);
-        } else if (key === "roles" || key === "positions") {
-          const objValues = value;
-
-          if (Array.isArray(objValues)) {
-            data[key] = objValues.map((item) =>
-              typeof item === "object" && item !== null && "id" in item
-                ? parseInt(item.id, 10)
-                : parseInt(item, 10),
-            );
-          } else {
-            data[key] = JSON.parse(value);
-          }
-        } else {
-          data[key] = value;
-        }
-      }
-    }
-
-    // console.log("Processed data for update:", data);
-
-    const result = await librariesService.updateLocation(id, data);
-
-    if (result === 0) {
-      throw new NotFoundError("Location not found");
-    }
-
-    // Create a new object without the "password" property
-    const LocationData = { ...result };
+    const result = await librariesService.updateLocation(id, req.body, user);
 
     res.status(201).json({
       message: "Location updated successfully",
-      data: {
-        ...LocationData,
-      },
+      data: result,
     });
   } catch (error) {
     next(error);
@@ -329,7 +324,7 @@ librariesRouter.put("/updateLocation/:id", async (req, res, next) => {
 librariesRouter.delete("/deleteLocation/:id", async (req, res, next) => {
   try {
     const id = parseInt(req.params.id, 10);
-    const deletedLocation = await librariesService.deleteLocationById(id);
+    const deletedLocation = await librariesService.deleteLocation(id);
 
     res.json(deletedLocation);
   } catch (error) {
@@ -352,7 +347,7 @@ librariesRouter.get("/getAllOffices", async (req, res, next) => {
 librariesRouter.get("/getOffice/:id", async (req, res, next) => {
   try {
     const id = parseInt(req.params.id, 10);
-    const fetchedOffice = await librariesService.getOfficeById(id);
+    const fetchedOffice = await librariesService.getOffice(id);
 
     res.json(fetchedOffice);
   } catch (error) {
@@ -360,61 +355,42 @@ librariesRouter.get("/getOffice/:id", async (req, res, next) => {
   }
 });
 
+librariesRouter.post("/addOffice", async (req, res, next) => {
+  try {
+    const user = getAuthUser(req);
+    if (!user) {
+      throw Object.assign(new Error("Unauthorized access"), {
+        statusCode: 401,
+      });
+    }
+
+    const result = await librariesService.addOffice(req.body, user);
+
+    res.status(200).json({
+      message: "Office added successfully",
+      data: result,
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
 librariesRouter.put("/updateOffice/:id", async (req, res, next) => {
   try {
+    const user = getAuthUser(req);
+    if (!user) {
+      throw Object.assign(new Error("Unauthorized access"), {
+        statusCode: 401,
+      });
+    }
+
     const id = parseInt(req.params.id, 10);
 
-    const data = {};
-
-    // Loop through the query parameters and add them to the filters object
-    for (const [key, value] of Object.entries(req.body)) {
-      if (value || value === 0 || value === "") {
-        if (
-          key === "unitId" ||
-          key === "schoolId" ||
-          key === "userHRHeadId" ||
-          key === "userHRAssociateId" ||
-          key === "supervisorId" ||
-          key === "subUnitHeadId" ||
-          key === "approvingAuthorityId"
-        ) {
-          data[key] = value ? parseInt(value, 10) : null;
-        } else if (key === "changePass") {
-          data[key] = parseInt(value, 10);
-        } else if (key === "roles" || key === "positions") {
-          const objValues = value;
-
-          if (Array.isArray(objValues)) {
-            data[key] = objValues.map((item) =>
-              typeof item === "object" && item !== null && "id" in item
-                ? parseInt(item.id, 10)
-                : parseInt(item, 10),
-            );
-          } else {
-            data[key] = JSON.parse(value);
-          }
-        } else {
-          data[key] = value;
-        }
-      }
-    }
-
-    // console.log("Processed data for update:", data);
-
-    const result = await librariesService.updateLocation(id, data);
-
-    if (result === 0) {
-      throw new NotFoundError("Location not found");
-    }
-
-    // Create a new object without the "password" property
-    const LocationData = { ...result };
+    const result = await librariesService.updateOffice(id, req.body, user);
 
     res.status(201).json({
-      message: "Location updated successfully",
-      data: {
-        ...LocationData,
-      },
+      message: "Office updated successfully",
+      data: result,
     });
   } catch (error) {
     next(error);
@@ -424,7 +400,7 @@ librariesRouter.put("/updateOffice/:id", async (req, res, next) => {
 librariesRouter.delete("/deleteOffice/:id", async (req, res, next) => {
   try {
     const id = parseInt(req.params.id, 10);
-    const deletedOffice = await librariesService.deleteOfficeById(id);
+    const deletedOffice = await librariesService.deleteOffice(id);
 
     res.json(deletedOffice);
   } catch (error) {
@@ -447,7 +423,7 @@ librariesRouter.get("/getAllSuppliers", async (req, res, next) => {
 librariesRouter.get("/getSupplier/:id", async (req, res, next) => {
   try {
     const id = parseInt(req.params.id, 10);
-    const fetchedSupplier = await librariesService.getSupplierById(id);
+    const fetchedSupplier = await librariesService.getSupplier(id);
 
     res.json(fetchedSupplier);
   } catch (error) {
@@ -455,61 +431,42 @@ librariesRouter.get("/getSupplier/:id", async (req, res, next) => {
   }
 });
 
+librariesRouter.post("/addSupplier", async (req, res, next) => {
+  try {
+    const user = getAuthUser(req);
+    if (!user) {
+      throw Object.assign(new Error("Unauthorized access"), {
+        statusCode: 401,
+      });
+    }
+
+    const result = await librariesService.addSupplier(req.body, user);
+
+    res.status(200).json({
+      message: "Supplier added successfully",
+      data: result,
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
 librariesRouter.put("/updateSupplier/:id", async (req, res, next) => {
   try {
+    const user = getAuthUser(req);
+    if (!user) {
+      throw Object.assign(new Error("Unauthorized access"), {
+        statusCode: 401,
+      });
+    }
+
     const id = parseInt(req.params.id, 10);
 
-    const data = {};
-
-    // Loop through the query parameters and add them to the filters object
-    for (const [key, value] of Object.entries(req.body)) {
-      if (value || value === 0 || value === "") {
-        if (
-          key === "unitId" ||
-          key === "schoolId" ||
-          key === "userHRHeadId" ||
-          key === "userHRAssociateId" ||
-          key === "supervisorId" ||
-          key === "subUnitHeadId" ||
-          key === "approvingAuthorityId"
-        ) {
-          data[key] = value ? parseInt(value, 10) : null;
-        } else if (key === "changePass") {
-          data[key] = parseInt(value, 10);
-        } else if (key === "roles" || key === "positions") {
-          const objValues = value;
-
-          if (Array.isArray(objValues)) {
-            data[key] = objValues.map((item) =>
-              typeof item === "object" && item !== null && "id" in item
-                ? parseInt(item.id, 10)
-                : parseInt(item, 10),
-            );
-          } else {
-            data[key] = JSON.parse(value);
-          }
-        } else {
-          data[key] = value;
-        }
-      }
-    }
-
-    // console.log("Processed data for update:", data);
-
-    const result = await librariesService.updateLocation(id, data);
-
-    if (result === 0) {
-      throw new NotFoundError("Location not found");
-    }
-
-    // Create a new object without the "password" property
-    const LocationData = { ...result };
+    const result = await librariesService.updateSupplier(id, req.body, user);
 
     res.status(201).json({
-      message: "Location updated successfully",
-      data: {
-        ...LocationData,
-      },
+      message: "Supplier updated successfully",
+      data: result,
     });
   } catch (error) {
     next(error);
@@ -519,7 +476,7 @@ librariesRouter.put("/updateSupplier/:id", async (req, res, next) => {
 librariesRouter.delete("/deleteSupplier/:id", async (req, res, next) => {
   try {
     const id = parseInt(req.params.id, 10);
-    const deletedSupplier = await librariesService.deleteSupplierById(id);
+    const deletedSupplier = await librariesService.deleteSupplier(id);
 
     res.json(deletedSupplier);
   } catch (error) {

@@ -79,46 +79,185 @@ async function getAllEmployees(
   }
 }
 
-async function getUserByRefreshToken(hashedRefreshToken) {
+async function addEmployee(data, user) {
   try {
-    const refreshTokenResult = await prisma.refreshToken.findFirst({
-      where: {
-        tokenHash: hashedRefreshToken,
-        revokedAt: null,
+    const {
+      employeeId,
+      firstName,
+      lastName,
+      middleName,
+      suffix,
+      officeId,
+      departmentId,
+      positionId,
+      status,
+    } = data;
+
+    if (
+      !firstName ||
+      !lastName ||
+      !employeeId ||
+      !officeId ||
+      !departmentId ||
+      !positionId
+    ) {
+      return NextResponse.json(
+        { error: "All required employee fields must not be empty" },
+        { status: 400 },
+      );
+    }
+
+    const newEmployee = await prisma.employees.create({
+      data: {
+        firstName,
+        lastName,
+        middleName,
+        suffix,
+        employeeId,
+        status,
+        office: { connect: { id: parseInt(officeId) } },
+        department: { connect: { id: parseInt(departmentId) } },
+        position: { connect: { id: parseInt(positionId) } },
       },
     });
 
-    const fetcheduser = await prisma.accounts.findUnique({
-      where: {
-        uuid: refreshTokenResult.userId,
-      },
-      select: {
-        username: true,
-        role: true,
-      },
-    });
+    if (user.userId) {
+      await prisma.accountLogs.create({
+        data: {
+          activity: `Employee ${firstName} ${middleName} ${lastName} created`,
+          updatedEmployee: {
+            connect: { id: newEmployee.id },
+          },
+          involvedUser: {
+            connect: { uuid: user.userId },
+          },
+        },
+      });
+    }
 
-    return fetcheduser;
+    return newEmployee;
   } catch (error) {
-    console.error("Error Authentication", error);
+    console.error("Error creating email record", error);
     throw error;
   }
 }
 
-async function saveRefreshToken(uuid, hashedToken) {
+async function updateEmployee(id, data, user) {
   try {
-    const expiresAt = new Date(Date.now() + 8 * 60 * 60 * 1000);
+    return await prisma.$transaction(async (tx) => {
+      const {
+        firstName,
+        lastName,
+        middleName,
+        suffix,
+        officeId,
+        departmentId,
+        positionId,
+        status,
+      } = data;
 
-    // Save to database
-    await prisma.refreshToken.create({
-      data: {
-        userId: uuid,
-        tokenHash: hashedToken,
-        expiresAt,
-      },
+      if (!firstName || !lastName) {
+        return NextResponse.json(
+          { error: "Employee name is required" },
+          { status: 400 },
+        );
+      }
+
+      const employee = await tx.employees.findUnique({
+        where: { id },
+      });
+
+      if (!employee) {
+        return NextResponse.json(
+          { error: "Employee not found" },
+          { status: 404 },
+        );
+      }
+
+      // Fields to monitor for changes
+      const fields = {
+        firstName,
+        lastName,
+        middleName,
+        suffix,
+        officeId,
+        departmentId,
+        positionId,
+        status,
+      };
+
+      const changes = [];
+
+      // Detect modified fields
+      for (const [key, value] of Object.entries(fields)) {
+        if (value !== undefined && value !== employee[key]) {
+          changes.push({
+            field: key,
+            oldValue: employee[key],
+            newValue: value,
+          });
+        }
+      }
+
+      if (changes.length === 0) {
+        return NextResponse.json({
+          message: "No changes to update",
+          changes,
+        });
+      }
+
+      // Update employee
+      const updatedEmployee = await tx.employees.update({
+        where: { id },
+        data: {
+          firstName,
+          lastName,
+          middleName,
+          suffix,
+          office: {
+            connect: { id: officeId },
+          },
+          department: {
+            connect: { id: departmentId },
+          },
+          position: {
+            connect: { id: positionId },
+          },
+          status,
+        },
+      });
+
+      // Format changes for account logs
+      const changeDetails = changes
+        .map(
+          ({ field, oldValue, newValue }) =>
+            `- ${field}: ${oldValue ?? "Empty"} → ${newValue ?? "Empty"}`,
+        )
+        .join("\n");
+
+      const fullName = [firstName, middleName, lastName, suffix]
+        .filter(Boolean)
+        .join(" ");
+
+      // Create account log
+      if (user?.userId) {
+        await tx.accountLogs.create({
+          data: {
+            activity: `Employee ${fullName} updated:\n${changeDetails}`,
+            updatedEmployee: {
+              connect: { id: updatedEmployee.id },
+            },
+            involvedUser: {
+              connect: { uuid: user.userId },
+            },
+          },
+        });
+      }
+
+      return updatedEmployee;
     });
   } catch (error) {
-    console.error("Error Updating Refresh Token", error);
+    console.error("Error Updating Employee", error);
     throw error;
   }
 }
@@ -144,7 +283,7 @@ async function revokeRefreshToken(hashedRefreshToken) {
 
 export default {
   getAllEmployees,
-  getUserByRefreshToken,
-  saveRefreshToken,
+  addEmployee,
+  updateEmployee,
   revokeRefreshToken,
 };
