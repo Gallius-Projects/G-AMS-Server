@@ -1,13 +1,4 @@
 import rolesDao from "./roles-dao.js";
-import {
-  comparePassword,
-  generateAccessToken,
-  generateRefreshToken,
-  hashRefreshToken,
-} from "../../../utils/auth.utils.js";
-
-import jwt from "jsonwebtoken";
-
 import "dotenv/config";
 
 // =====================================================
@@ -22,67 +13,52 @@ async function getAllRoles(search) {
   }
 }
 
-async function logout(refreshToken) {
+async function getRole(id) {
   try {
-    if (!refreshToken) {
-      return res.sendStatus(204);
-    }
+    const role = await rolesDao.getRole(id);
 
-    const users = await rolesDao.getAllUsers();
-    const foundUser = users.find((user) => user.refreshToken === refreshToken);
-
-    return foundUser;
+    return role;
   } catch (error) {
     throw error;
   }
 }
 
-async function refresh(refreshToken) {
+async function addRole(data, user) {
   try {
-    if (!refreshToken) {
-      const error = new Error("Unauthorized");
-      error.statusCode = 401;
-      throw error;
-    }
+    const addedRole = await rolesDao.addRole(data, user);
 
-    const hashedRefreshToken = await hashRefreshToken(refreshToken);
+    return addedRole;
+  } catch (error) {
+    throw error;
+  }
+}
 
-    const foundUser = await rolesDao.getUserByRefreshToken(hashedRefreshToken);
+async function updateRole(id, data, user) {
+  try {
+    const updatedRole = await rolesDao.updateRole(id, data, user);
 
-    if (!foundUser) {
-      const error = new Error("Forbidden");
-      error.statusCode = 403;
-      throw error;
-    }
-
-    const accessToken = generateAccessToken({
-      username: foundUser.username,
-      role: foundUser.role,
-    });
-
-    return { accessToken };
+    return updatedRole;
   } catch (err) {
-    console.error("Error with refresh", err);
+    console.error("Error updating role", err);
     throw err;
   }
 }
 
-async function revokeRefreshToken(refreshToken) {
+async function deleteRole(id, user) {
   try {
-    const hashedRefreshToken = hashRefreshToken(refreshToken);
+    const deletedRole = await rolesDao.deleteRole(id, user);
 
-    const revoked = await rolesDao.revokeRefreshToken(hashedRefreshToken);
-
-    return revoked;
+    return deletedRole;
   } catch (err) {
-    console.error("Error with refresh", err);
+    console.error("Error with deleting role", err);
     throw err;
   }
 }
 
 export default {
   getAllRoles,
-  logout,
-  refresh,
-  revokeRefreshToken,
+  getRole,
+  addRole,
+  updateRole,
+  deleteRole,
 };

@@ -79,6 +79,48 @@ async function getAllEmployees(
   }
 }
 
+async function getEmployee(id) {
+  try {
+    const fetchedEmployee = await prisma.employees.findUnique({
+      where: { id },
+      include: {
+        position: true,
+        department: true,
+        office: true,
+        accounts: true,
+        accountLogs: {
+          include: {
+            involvedUser: {
+              include: {
+                employee: { select: { firstName: true, lastName: true } },
+              },
+            },
+          },
+          orderBy: [{ updatedAt: "desc" }],
+          take: 1,
+        },
+      },
+    });
+
+    const latestLog = fetchedEmployee?.accountLogs[0];
+
+    const employeeWithLatestLog = {
+      ...fetchedEmployee,
+      updatedAt: latestLog?.updatedAt,
+      updatedBy: latestLog?.involvedUser?.employee
+        ? latestLog?.involvedUser?.employee.firstName +
+          " " +
+          latestLog?.involvedUser?.employee.lastName
+        : "--",
+    };
+
+    return employeeWithLatestLog;
+  } catch (error) {
+    console.error("Error creating email record", error);
+    throw error;
+  }
+}
+
 async function addEmployee(data, user) {
   try {
     const {
@@ -101,10 +143,9 @@ async function addEmployee(data, user) {
       !departmentId ||
       !positionId
     ) {
-      return NextResponse.json(
-        { error: "All required employee fields must not be empty" },
-        { status: 400 },
-      );
+      const error = new Error("All required employee fields must not be empty");
+      error.statusCode = 400;
+      throw error;
     }
 
     const newEmployee = await prisma.employees.create({
@@ -157,10 +198,9 @@ async function updateEmployee(id, data, user) {
       } = data;
 
       if (!firstName || !lastName) {
-        return NextResponse.json(
-          { error: "Employee name is required" },
-          { status: 400 },
-        );
+        const error = new Error("Employee name is required");
+        error.statusCode = 400;
+        throw error;
       }
 
       const employee = await tx.employees.findUnique({
@@ -168,10 +208,9 @@ async function updateEmployee(id, data, user) {
       });
 
       if (!employee) {
-        return NextResponse.json(
-          { error: "Employee not found" },
-          { status: 404 },
-        );
+        const error = new Error("Employee not found");
+        error.statusCode = 404;
+        throw error;
       }
 
       // Fields to monitor for changes
@@ -200,10 +239,10 @@ async function updateEmployee(id, data, user) {
       }
 
       if (changes.length === 0) {
-        return NextResponse.json({
+        return {
           message: "No changes to update",
           changes,
-        });
+        };
       }
 
       // Update employee

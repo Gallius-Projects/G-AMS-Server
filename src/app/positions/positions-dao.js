@@ -1,21 +1,17 @@
 import { prisma } from "../../config/prisma.js";
 
-async function getAllPositions(search, departmentId) {
-  const where = {
-    ...(search
-      ? {
-          OR: [{ name: { contains: search } }],
-        }
-      : {}),
-
-    ...(departmentId && String(departmentId).toLowerCase() !== "all"
-      ? { departmentId: parseInt(departmentId, 10) }
-      : {}),
-  };
-
+async function getAllPositions(search) {
   try {
+    const whereClause = {
+      ...(search
+        ? {
+            OR: [{ name: { contains: search } }],
+          }
+        : {}),
+    };
+
     const fetchedPositions = await prisma.positions.findMany({
-      where,
+      where: whereClause,
       include: {
         department: true,
         accountLogs: {
@@ -32,79 +28,203 @@ async function getAllPositions(search, departmentId) {
       },
     });
 
-    return fetchedPositions;
+    const positionsWithLatestLog = fetchedPositions.map((position) => {
+      const latestLog = position?.accountLogs[0];
+
+      return {
+        ...position,
+        updatedAt: latestLog?.updatedAt,
+        updatedBy: latestLog?.involvedUser?.employee
+          ? latestLog?.involvedUser?.employee.firstName +
+            " " +
+            latestLog?.involvedUser?.employee.lastName
+          : "--",
+      };
+    });
+
+    return positionsWithLatestLog;
   } catch (error) {
-    console.error("Error fetching positions", error);
+    console.error("Error fetching Positions", error);
     throw error;
   }
 }
 
-async function getUserByRefreshToken(hashedRefreshToken) {
+async function getPosition(id) {
   try {
-    const refreshTokenResult = await prisma.refreshToken.findFirst({
+    const fetchedPosition = await prisma.positions.findUnique({
       where: {
-        tokenHash: hashedRefreshToken,
-        revokedAt: null,
+        id: parseInt(id, 10),
+      },
+      include: {
+        department: true,
+        accountLogs: {
+          include: {
+            involvedUser: {
+              include: {
+                employee: { select: { firstName: true, lastName: true } },
+              },
+            },
+          },
+          orderBy: [{ updatedAt: "desc" }],
+          take: 1,
+        },
       },
     });
 
-    const fetcheduser = await prisma.accounts.findUnique({
-      where: {
-        uuid: refreshTokenResult.userId,
-      },
-      select: {
-        username: true,
-        role: true,
-      },
-    });
+    const positionsWithLatestLog = {
+      ...fetchedPosition,
+      updatedAt: fetchedPosition?.updatedAt,
+      updatedBy: fetchedPosition?.involvedUser?.employee
+        ? fetchedPosition?.involvedUser?.employee.firstName +
+          " " +
+          fetchedPosition?.involvedUser?.employee.lastName
+        : "--",
+    };
 
-    return fetcheduser;
+    return positionsWithLatestLog;
   } catch (error) {
-    console.error("Error Authentication", error);
+    console.error("Error fetching Position", error);
     throw error;
   }
 }
 
-async function saveRefreshToken(uuid, hashedToken) {
+async function addPosition(data, user) {
   try {
-    const expiresAt = new Date(Date.now() + 8 * 60 * 60 * 1000);
+    const { name, departmentId } = data;
 
-    // Save to database
-    await prisma.refreshToken.create({
+    const createdPosition = await prisma.positions.create({
       data: {
-        userId: uuid,
-        tokenHash: hashedToken,
-        expiresAt,
+        name,
+        department: {
+          connect: { id: departmentId },
+        },
       },
     });
+
+    if (user) {
+      await prisma.accountLogs.create({
+        data: {
+          activity: `Position "${name}" created`,
+          updatedPosition: {
+            connect: { id: createdPosition.id },
+          },
+          involvedUser: {
+            connect: { uuid: user.uuid },
+          },
+        },
+      });
+    }
+
+    return createdPosition;
   } catch (error) {
-    console.error("Error Updating Refresh Token", error);
+    console.error("Error adding position", error);
     throw error;
   }
 }
 
-async function revokeRefreshToken(hashedRefreshToken) {
+async function updatePosition(id, data, user) {
   try {
-    const result = await prisma.refreshToken.updateMany({
-      where: {
-        tokenHash: hashedRefreshToken,
-        revokedAt: null,
-      },
+    const normalizedBody = {
+      ...data,
+      departmentId: Number(data.departmentId),
+    };
+
+    const position = await prisma.positions.findUnique({
+      where: { id },
+    });
+
+    const changes = [];
+
+    for (const key of Object.keys(normalizedBody)) {
+      if (normalizedBody[key] !== position[key]) {
+        changes.push({
+          field: key,
+          oldValue: position[key],
+          newValue: normalizedBody[key],
+        });
+      }
+    }
+
+    if (changes.length === 0) {
+      return position;
+    }
+
+    const updatedPosition = await prisma.positions.update({
+      where: { id },
       data: {
-        revokedAt: new Date(),
+        name: normalizedBody.name,
+        department: {
+          connect: {
+            id: normalizedBody.departmentId,
+          },
+        },
       },
     });
 
-    return result.count > 0;
+    const activity = changes
+      .map(
+        ({ field, oldValue, newValue }) =>
+          `${field} changed from "${oldValue}" to "${newValue}"`,
+      )
+      .join(", ");
+
+    if (user) {
+      await prisma.accountLogs.create({
+        data: {
+          activity,
+          updatedPosition: {
+            connect: {
+              id,
+            },
+          },
+          involvedUser: {
+            connect: {
+              uuid: user.uuid,
+            },
+          },
+        },
+      });
+    }
+
+    return updatedPosition;
   } catch (error) {
-    console.error("Error Revoking Refresh Token", error);
+    console.error("Error updating position", error);
+    throw error;
+  }
+}
+
+async function deletePosition(id, user) {
+  try {
+    return await prisma.$transaction(async (tx) => {
+      const deletedPosition = await tx.Positions.delete({
+        where: {
+          id: parseInt(id),
+        },
+      });
+
+      if (user?.uuid) {
+        await tx.accountLogs.create({
+          data: {
+            activity: `Position ${deletedPosition.name} deleted`,
+            involvedUser: {
+              connect: { uuid: user.uuid },
+            },
+          },
+        });
+      }
+
+      return deletedPosition;
+    });
+  } catch (error) {
+    console.error("Error deleting Position data", error);
     throw error;
   }
 }
 
 export default {
   getAllPositions,
-  getUserByRefreshToken,
-  saveRefreshToken,
-  revokeRefreshToken,
+  getPosition,
+  addPosition,
+  updatePosition,
+  deletePosition,
 };

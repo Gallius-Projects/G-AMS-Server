@@ -1,10 +1,32 @@
 import express from "express";
-const positionRouter = express.Router();
-import positionService from "./positions-service.js";
-import sendEmail from "../../middlewares/emailSender.js";
+const positionsRouter = express.Router();
+import positionsService from "./positions-service.js";
 import { getAuthUser } from "../../../utils/auth.utils.js";
 
-positionRouter.get("/getAllPositions", async (req, res, next) => {
+positionsRouter.get("/getAllPositions", async (req, res, next) => {
+  try {
+    const search = req.query.search?.trim() || "";
+
+    const fetchedPositions = await positionsService.getAllPositions(search);
+
+    res.json(fetchedPositions);
+  } catch (error) {
+    next(error);
+  }
+});
+
+positionsRouter.get("/getPosition/:id", async (req, res, next) => {
+  try {
+    const id = parseInt(req.params.id, 10);
+    const fetchedPosition = await positionsService.getPosition(id);
+
+    res.json(fetchedPosition);
+  } catch (error) {
+    next(error);
+  }
+});
+
+positionsRouter.post("/addPosition", async (req, res, next) => {
   try {
     const user = getAuthUser(req);
     if (!user) {
@@ -13,96 +35,51 @@ positionRouter.get("/getAllPositions", async (req, res, next) => {
       });
     }
 
-    const search = req.query.search?.trim() || "";
-    const departmentId = parseInt(req.query.departmentId, 10) || null;
-
-    const fetchedPositions = await positionService.getAllPositions(
-      search,
-      departmentId,
-    );
-
-    res.json(fetchedPositions);
-  } catch (error) {
-    next(error);
-  }
-});
-
-positionRouter.get("/getPosition/:id", async (req, res, next) => {
-  try {
-    const id = parseInt(req.params.id, 10);
-    const fetchedPosition = await positionService.getPositionById(id);
-
-    res.json(fetchedPosition);
-  } catch (error) {
-    next(error);
-  }
-});
-
-positionRouter.put("/updatePosition/:id", async (req, res, next) => {
-  try {
-    const id = parseInt(req.params.id, 10);
-
-    const data = {};
-
-    // Loop through the query parameters and add them to the filters object
-    for (const [key, value] of Object.entries(req.body)) {
-      if (value || value === 0 || value === "") {
-        if (
-          key === "unitId" ||
-          key === "schoolId" ||
-          key === "userHRHeadId" ||
-          key === "userHRAssociateId" ||
-          key === "supervisorId" ||
-          key === "subUnitHeadId" ||
-          key === "approvingAuthorityId"
-        ) {
-          data[key] = value ? parseInt(value, 10) : null;
-        } else if (key === "changePass") {
-          data[key] = parseInt(value, 10);
-        } else if (key === "roles" || key === "positions") {
-          const objValues = value;
-
-          if (Array.isArray(objValues)) {
-            data[key] = objValues.map((item) =>
-              typeof item === "object" && item !== null && "id" in item
-                ? parseInt(item.id, 10)
-                : parseInt(item, 10),
-            );
-          } else {
-            data[key] = JSON.parse(value);
-          }
-        } else {
-          data[key] = value;
-        }
-      }
-    }
-
-    // console.log("Processed data for update:", data);
-
-    const result = await positionService.updateLocation(id, data);
-
-    if (result === 0) {
-      throw new NotFoundError("Location not found");
-    }
-
-    // Create a new object without the "password" property
-    const LocationData = { ...result };
+    const result = await positionsService.addPosition(req.body, user);
 
     res.status(201).json({
-      message: "Location updated successfully",
-      data: {
-        ...LocationData,
-      },
+      message: "Position updated successfully",
+      data: result,
     });
   } catch (error) {
     next(error);
   }
 });
 
-positionRouter.delete("/deletePosition/:id", async (req, res, next) => {
+positionsRouter.put("/updatePosition/:id", async (req, res, next) => {
   try {
+    const user = getAuthUser(req);
+    if (!user) {
+      throw Object.assign(new Error("Unauthorized access"), {
+        statusCode: 401,
+      });
+    }
+
     const id = parseInt(req.params.id, 10);
-    const deletedPosition = await positionService.deletePositionById(id);
+
+    const result = await positionsService.updatePosition(id, req.body, user);
+
+    res.status(201).json({
+      message: "Position updated successfully",
+      data: result,
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+positionsRouter.delete("/deletePosition/:id", async (req, res, next) => {
+  try {
+    const user = getAuthUser(req);
+    if (!user) {
+      throw Object.assign(new Error("Unauthorized access"), {
+        statusCode: 401,
+      });
+    }
+
+    const id = parseInt(req.params.id, 10);
+
+    const deletedPosition = await positionsService.deletePosition(id, user);
 
     res.json(deletedPosition);
   } catch (error) {
@@ -110,4 +87,4 @@ positionRouter.delete("/deletePosition/:id", async (req, res, next) => {
   }
 });
 
-export default positionRouter;
+export default positionsRouter;

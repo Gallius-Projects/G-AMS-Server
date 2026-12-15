@@ -88,6 +88,7 @@ async function refresh(refreshToken) {
     }
 
     const accessToken = generateAccessToken({
+      uuid: foundUser.uuid,
       username: foundUser.username,
       role: foundUser.role,
     });

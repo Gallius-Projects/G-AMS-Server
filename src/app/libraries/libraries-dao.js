@@ -16,9 +16,38 @@ async function getAllDepartments(search) {
         : {}),
     };
 
-    const fetchedDepartments = await prisma.departments.findMany({ where });
+    const fetchedDepartments = await prisma.departments.findMany({
+      where,
+      include: {
+        accountLogs: {
+          include: {
+            involvedUser: {
+              include: {
+                employee: { select: { firstName: true, lastName: true } },
+              },
+            },
+          },
+          orderBy: [{ updatedAt: "desc" }],
+          take: 1,
+        },
+      },
+    });
 
-    return fetchedDepartments;
+    const departmentsWithLatestLog = fetchedDepartments.map((department) => {
+      const latestLog = department?.accountLogs[0];
+
+      return {
+        ...department,
+        updatedAt: latestLog?.updatedAt,
+        updatedBy: latestLog?.involvedUser?.employee
+          ? latestLog?.involvedUser?.employee.firstName +
+            " " +
+            latestLog?.involvedUser?.employee.lastName
+          : "--",
+      };
+    });
+
+    return departmentsWithLatestLog;
   } catch (error) {
     console.error("Error fetching departments", error);
     throw error;
@@ -142,9 +171,38 @@ async function getAllCategories(search) {
         : {}),
     };
 
-    const fetchedCategories = await prisma.categories.findMany({ where });
+    const fetchedCategories = await prisma.categories.findMany({
+      where,
+      include: {
+        adminLogs: {
+          include: {
+            involvedUser: {
+              include: {
+                employee: { select: { firstName: true, lastName: true } },
+              },
+            },
+          },
+          orderBy: [{ updatedAt: "desc" }],
+          take: 1,
+        },
+      },
+    });
 
-    return fetchedCategories;
+    const categoriesWithLatestLog = fetchedCategories.map((category) => {
+      const latestLog = category?.adminLogs[0];
+
+      return {
+        ...category,
+        updatedAt: latestLog?.updatedAt,
+        updatedBy: latestLog?.involvedUser?.employee
+          ? latestLog?.involvedUser?.employee?.firstName +
+            " " +
+            latestLog?.involvedUser?.employee?.lastName
+          : "--",
+      };
+    });
+
+    return categoriesWithLatestLog;
   } catch (error) {
     console.error("Error fetching categories", error);
     throw error;
@@ -270,9 +328,38 @@ async function getAllBrands(search) {
         : {}),
     };
 
-    const fetchedBrands = await prisma.brands.findMany({ where });
+    const fetchedBrands = await prisma.brands.findMany({
+      where,
+      include: {
+        adminLogs: {
+          include: {
+            involvedUser: {
+              include: {
+                employee: { select: { firstName: true, lastName: true } },
+              },
+            },
+          },
+          orderBy: [{ updatedAt: "desc" }],
+          take: 1,
+        },
+      },
+    });
 
-    return fetchedBrands;
+    const brandsWithLatestLog = fetchedBrands.map((brand) => {
+      const latestLog = brand?.adminLogs[0];
+
+      return {
+        ...brand,
+        updatedAt: latestLog?.updatedAt,
+        updatedBy: latestLog?.involvedUser?.employee
+          ? latestLog?.involvedUser?.employee.firstName +
+            " " +
+            latestLog?.involvedUser?.employee.lastName
+          : "--",
+      };
+    });
+
+    return brandsWithLatestLog;
   } catch (error) {
     console.error("Error fetching brands", error);
     throw error;
@@ -397,9 +484,38 @@ async function getAllLocations(search) {
         : {}),
     };
 
-    const fetchedLocations = await prisma.locations.findMany({ where });
+    const fetchedLocations = await prisma.locations.findMany({
+      where,
+      include: {
+        adminLogs: {
+          include: {
+            involvedUser: {
+              include: {
+                employee: { select: { firstName: true, lastName: true } },
+              },
+            },
+          },
+          orderBy: [{ updatedAt: "desc" }],
+          take: 1,
+        },
+      },
+    });
 
-    return fetchedLocations;
+    const locationsWithLatestLog = fetchedLocations.map((location) => {
+      const latestLog = location?.adminLogs[0];
+
+      return {
+        ...location,
+        updatedAt: latestLog?.updatedAt,
+        updatedBy: latestLog?.involvedUser?.employee
+          ? latestLog?.involvedUser?.employee.firstName +
+            " " +
+            latestLog?.involvedUser?.employee.lastName
+          : "--",
+      };
+    });
+
+    return locationsWithLatestLog;
   } catch (error) {
     console.error("Error fetching locations", error);
     throw error;
@@ -522,9 +638,39 @@ async function getAllOffices(search) {
           }
         : {}),
     };
-    const fetchedOffices = await prisma.offices.findMany({ where });
 
-    return fetchedOffices;
+    const fetchedOffices = await prisma.offices.findMany({
+      where,
+      include: {
+        adminLogs: {
+          include: {
+            involvedUser: {
+              include: {
+                employee: { select: { firstName: true, lastName: true } },
+              },
+            },
+          },
+          orderBy: [{ updatedAt: "desc" }],
+          take: 1,
+        },
+      },
+    });
+
+    const officesWithLatestLog = fetchedOffices.map((office) => {
+      const latestLog = office?.adminLogs[0];
+
+      return {
+        ...office,
+        updatedAt: latestLog?.updatedAt,
+        updatedBy: latestLog?.involvedUser?.employee
+          ? latestLog?.involvedUser?.employee.firstName +
+            " " +
+            latestLog?.involvedUser?.employee.lastName
+          : "--",
+      };
+    });
+
+    return officesWithLatestLog;
   } catch (error) {
     console.error("Error fetching offices", error);
     throw error;
@@ -651,9 +797,38 @@ async function getAllSuppliers(search) {
         : {}),
     };
 
-    const fetchedSuppliers = await prisma.suppliers.findMany({ where });
+    const fetchedSuppliers = await prisma.suppliers.findMany({
+      where,
+      include: {
+        adminLogs: {
+          include: {
+            involvedUser: {
+              include: {
+                employee: { select: { firstName: true, lastName: true } },
+              },
+            },
+          },
+          orderBy: [{ updatedAt: "desc" }],
+          take: 1,
+        },
+      },
+    });
 
-    return fetchedSuppliers;
+    const suppliersWithLatestLog = fetchedSuppliers.map((office) => {
+      const latestLog = office?.adminLogs[0];
+
+      return {
+        ...office,
+        updatedAt: latestLog?.updatedAt,
+        updatedBy: latestLog?.involvedUser?.employee
+          ? latestLog?.involvedUser?.employee.firstName +
+            " " +
+            latestLog?.involvedUser?.employee.lastName
+          : "--",
+      };
+    });
+
+    return suppliersWithLatestLog;
   } catch (error) {
     console.error("Error fetching suppliers", error);
     throw error;

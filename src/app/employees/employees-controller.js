@@ -35,7 +35,7 @@ employeeRouter.get("/getAllEmployees", async (req, res, next) => {
 employeeRouter.get("/getEmployee/:id", async (req, res, next) => {
   try {
     const id = parseInt(req.params.id, 10);
-    const fetchedEmployee = await employeeService.getEmployeeById(id);
+    const fetchedEmployee = await employeeService.getEmployee(id);
 
     res.json(fetchedEmployee);
   } catch (error) {

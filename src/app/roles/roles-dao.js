@@ -38,79 +38,139 @@ async function getAllRoles(search) {
       },
     });
 
-    return fetchedRoles;
+    const rolesWithLatestLog = fetchedRoles.map((role) => {
+      const latestLog = role?.accountLogs[0];
+
+      return {
+        ...role,
+        updatedAt: latestLog?.updatedAt,
+        updatedBy: latestLog?.involvedUser?.employee
+          ? latestLog?.involvedUser?.employee.firstName +
+            " " +
+            latestLog?.involvedUser?.employee.lastName
+          : "--",
+      };
+    });
+
+    return rolesWithLatestLog;
   } catch (error) {
     console.error("Error fetching roles", error);
     throw error;
   }
 }
 
-async function getrolesByRefreshToken(hashedRefreshToken) {
+async function getRole(id) {
   try {
-    const refreshTokenResult = await prisma.refreshToken.findFirst({
+    const fetchedRole = await prisma.roles.findUnique({
       where: {
-        tokenHash: hashedRefreshToken,
-        revokedAt: null,
+        id: parseInt(id, 10),
       },
     });
 
-    const fetchedroles = await prisma.accounts.findUnique({
-      where: {
-        uuid: refreshTokenResult.rolesId,
-      },
-      select: {
-        rolesname: true,
-        role: true,
-      },
-    });
-
-    return fetchedroles;
+    return fetchedRole;
   } catch (error) {
-    console.error("Error Authentication", error);
+    console.error("Error fetching role", error);
     throw error;
   }
 }
 
-async function saveRefreshToken(uuid, hashedToken) {
+async function addRole(data, user) {
   try {
-    const expiresAt = new Date(Date.now() + 8 * 60 * 60 * 1000);
-
-    // Save to database
-    await prisma.refreshToken.create({
-      data: {
-        rolesId: uuid,
-        tokenHash: hashedToken,
-        expiresAt,
-      },
+    const createdRole = await prisma.roles.create({
+      data,
     });
+
+    if (user) {
+      await prisma.accountLogs.create({
+        data: {
+          activity: `Role "${createdRole.role}" created`,
+          updatedRole: {
+            connect: {
+              id: createdRole.id,
+            },
+          },
+          involvedUser: {
+            connect: {
+              uuid: user.uuid,
+            },
+          },
+        },
+      });
+    }
+
+    return createdRole;
   } catch (error) {
-    console.error("Error Updating Refresh Token", error);
+    console.error("Error adding role", error);
     throw error;
   }
 }
 
-async function revokeRefreshToken(hashedRefreshToken) {
+async function updateRole(id, data, user) {
   try {
-    const result = await prisma.refreshToken.updateMany({
+    const result = await prisma.roles.update({
       where: {
-        tokenHash: hashedRefreshToken,
-        revokedAt: null,
+        id,
       },
-      data: {
-        revokedAt: new Date(),
-      },
+      data,
     });
 
-    return result.count > 0;
+    if (user) {
+      await prisma.accountLogs.create({
+        data: {
+          activity: `Role "${result.role}" updated`,
+          updatedRole: {
+            connect: {
+              id: result.id,
+            },
+          },
+          involvedUser: {
+            connect: {
+              uuid: user.uuid,
+            },
+          },
+        },
+      });
+    }
+
+    return result;
   } catch (error) {
-    console.error("Error Revoking Refresh Token", error);
+    console.error("Error updating role", error);
+    throw error;
+  }
+}
+
+async function deleteRole(id, user) {
+  try {
+    return await prisma.$transaction(async (tx) => {
+      const deletedRole = await tx.roles.delete({
+        where: {
+          id: parseInt(id),
+        },
+      });
+
+      if (user?.uuid) {
+        await tx.accountLogs.create({
+          data: {
+            activity: `Role ${deletedRole.name} deleted`,
+            involvedUser: {
+              connect: { uuid: user.uuid },
+            },
+          },
+        });
+      }
+
+      return deletedRole;
+    });
+  } catch (error) {
+    console.error("Error deleting role data", error);
     throw error;
   }
 }
 
 export default {
   getAllRoles,
-  getrolesByRefreshToken,
-  saveRefreshToken,
-  revokeRefreshToken,
+  getRole,
+  addRole,
+  updateRole,
+  deleteRole,
 };

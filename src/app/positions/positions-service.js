@@ -1,90 +1,64 @@
 import positionsDao from "./positions-dao.js";
-import {
-  generateAccessToken,
-  hashRefreshToken,
-} from "../../../utils/auth.utils.js";
-
-import jwt from "jsonwebtoken";
-
 import "dotenv/config";
 
 // =====================================================
 
-async function getAllPositions(search, departmentId) {
+async function getAllPositions(search) {
   try {
-    const fetchedPositions = await positionsDao.getAllPositions(
-      search,
-      departmentId,
-    );
+    const positions = await positionsDao.getAllPositions(search);
 
-    return fetchedPositions;
+    return positions;
   } catch (error) {
     throw error;
   }
 }
 
-async function logout(refreshToken) {
+async function getPosition(id) {
   try {
-    if (!refreshToken) {
-      return res.sendStatus(204);
-    }
+    const position = await positionsDao.getPosition(id);
 
-    const users = await positionsDao.getAllUsers();
-    const foundUser = users.find((user) => user.refreshToken === refreshToken);
-
-    return foundUser;
+    return position;
   } catch (error) {
     throw error;
   }
 }
 
-async function refresh(refreshToken) {
+async function addPosition(data, user) {
   try {
-    if (!refreshToken) {
-      const error = new Error("Unauthorized");
-      error.statusCode = 401;
-      throw error;
-    }
+    const addedPosition = await positionsDao.addPosition(data, user);
 
-    const hashedRefreshToken = await hashRefreshToken(refreshToken);
+    return addedPosition;
+  } catch (error) {
+    throw error;
+  }
+}
 
-    const foundUser =
-      await positionsDao.getUserByRefreshToken(hashedRefreshToken);
+async function updatePosition(id, data, user) {
+  try {
+    const updatedPosition = await positionsDao.updatePosition(id, data, user);
 
-    if (!foundUser) {
-      const error = new Error("Forbidden");
-      error.statusCode = 403;
-      throw error;
-    }
-
-    const accessToken = generateAccessToken({
-      username: foundUser.username,
-      role: foundUser.role,
-    });
-
-    return { accessToken };
+    return updatedPosition;
   } catch (err) {
-    console.error("Error with refresh", err);
+    console.error("Error updating position", err);
     throw err;
   }
 }
 
-async function revokeRefreshToken(refreshToken) {
+async function deletePosition(id, user) {
   try {
-    const hashedRefreshToken = hashRefreshToken(refreshToken);
+    const deletedPosition = await positionsDao.deletePosition(id, user);
 
-    const revoked = await positionsDao.revokeRefreshToken(hashedRefreshToken);
-
-    return revoked;
+    return deletedPosition;
   } catch (err) {
-    console.error("Error with refresh", err);
+    console.error("Error with deleting position", err);
     throw err;
   }
 }
 
 export default {
   getAllPositions,
-  logout,
-  refresh,
-  revokeRefreshToken,
+  getPosition,
+  addPosition,
+  updatePosition,
+  deletePosition,
 };

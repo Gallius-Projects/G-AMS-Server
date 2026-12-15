@@ -47,6 +47,7 @@ async function getUserByRefreshToken(hashedRefreshToken) {
         uuid: refreshTokenResult.userId,
       },
       select: {
+        uuid: true,
         username: true,
         role: true,
       },
