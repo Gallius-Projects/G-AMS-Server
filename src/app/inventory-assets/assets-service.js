@@ -1,3 +1,4 @@
+import { error } from "node:console";
 import assetsDao from "./assets-dao.js";
 
 import "dotenv/config";
@@ -28,9 +29,9 @@ async function getAllAssets(
   }
 }
 
-async function getAssetById(id) {
+async function getAsset(id) {
   try {
-    const fetchedAsset = await assetsDao.getAssetById(id);
+    const fetchedAsset = await assetsDao.getAsset(id);
 
     return fetchedAsset;
   } catch (error) {
@@ -52,9 +53,9 @@ async function generateAssetTag(officeId, categoryId, locationId) {
   }
 }
 
-async function addAsset(assetDetails) {
+async function addAsset(assetDetails, user) {
   try {
-    const newlyCreatedAsset = await assetsDao.addAsset(assetDetails);
+    const newlyCreatedAsset = await assetsDao.addAsset(assetDetails, user);
 
     return newlyCreatedAsset;
   } catch (error) {
@@ -62,11 +63,41 @@ async function addAsset(assetDetails) {
   }
 }
 
-async function updateAsset(id, assetDetails) {
+async function updateAsset(id, assetDetails, user) {
   try {
-    const updatedAsset = await assetsDao.updateAsset(id, assetDetails);
+    const updatedAsset = await assetsDao.updateAsset(id, assetDetails, user);
 
     return updatedAsset;
+  } catch (error) {
+    throw error;
+  }
+}
+
+async function uploadFiles(assetId, files, user) {
+  try {
+    const updatedAsset = await assetsDao.uploadFiles(assetId, files, user);
+
+    return updatedAsset;
+  } catch (error) {
+    throw error;
+  }
+}
+
+async function getFile(fileId) {
+  try {
+    const fileDetails = await assetsDao.getFile(fileId);
+
+    return fileDetails;
+  } catch (error) {
+    throw error;
+  }
+}
+
+async function deleteUnnecessaryFiles() {
+  try {
+    const deletedFiles = await assetsDao.deleteUnnecessaryFiles();
+
+    return deletedFiles;
   } catch (error) {
     throw error;
   }
@@ -89,9 +120,12 @@ async function getAllTransactions(requestedPage, limit, search, actionCode) {
 
 export default {
   getAllAssets,
-  getAssetById,
+  getAsset,
   generateAssetTag,
   addAsset,
   updateAsset,
+  uploadFiles,
+  getFile,
+  deleteUnnecessaryFiles,
   getAllTransactions,
 };

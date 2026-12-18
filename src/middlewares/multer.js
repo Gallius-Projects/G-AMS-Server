@@ -1,42 +1,72 @@
-const multer = require("multer");
-const path = require("path");
-const fs = require("fs");
+import multer from "multer";
+import path from "path";
+import fs from "fs";
+import { randomUUID } from "crypto";
+
+const uploadPath = path.join(__dirname, "..", "files");
+
+fs.mkdirSync(uploadPath, { recursive: true });
+
+const allowedFileTypes = {
+  "image/png": [".png"],
+  "image/jpeg": [".jpg", ".jpeg"],
+  "application/pdf": [".pdf"],
+  "application/msword": [".doc"],
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document": [
+    ".docx",
+  ],
+  "application/vnd.ms-excel": [".xls"],
+  "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [
+    ".xlsx",
+  ],
+};
 
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
-    const uploadPath = path.join(__dirname, "..", "files");
-    // Ensure the upload directory exists
-    fs.mkdirSync(uploadPath, { recursive: true });
     cb(null, uploadPath);
   },
+
   filename: function (req, file, cb) {
-    cb(null, `${Date.now()}-${file.originalname}`);
+    const extension = path.extname(file.originalname).toLowerCase();
+
+    cb(null, `${randomUUID()}${extension}`);
   },
 });
 
 const upload = multer({
-  storage: storage,
+  storage,
+
   fileFilter: function (req, file, cb) {
-    const allowedMimeTypes = ["application/pdf"];
-    if (!allowedMimeTypes.includes(file.mimetype)) {
-      return cb(new Error("Invalid file type. Only PDF files are allowed."));
+    const extension = path.extname(file.originalname).toLowerCase();
+    const allowedExtensions = allowedFileTypes[file.mimetype];
+
+    if (!allowedExtensions?.includes(extension)) {
+      return cb(
+        new Error(
+          "Invalid file type. Only PNG, JPG, JPEG, PDF, DOC, and DOCX files are allowed.",
+        ),
+      );
     }
+
     cb(null, true);
   },
+
   limits: {
-    fileSize: 1024 * 1024 * 100, // 100 MB file size limit
+    fileSize: 100 * 1024 * 1024,
+    files: 10,
   },
 });
 
-const uploadFile = (req, res, next) => {
-  upload.single("file")(req, res, function (err) {
-    if (err instanceof multer.MulterError) {
-      return res.status(400).send({ error: err.message });
-    } else if (err) {
-      return res.status(400).send({ error: err.message });
+const uploadFiles = (req, res, next) => {
+  upload.array("files", 10)(req, res, function (err) {
+    if (err) {
+      return res.status(400).json({
+        error: err.message,
+      });
     }
+
     next();
   });
 };
 
-module.exports = uploadFile;
+export default uploadFiles;

@@ -6,3 +6,5 @@ backups
 migration_lock.toml
 
 certs
+src/files
+src/generated

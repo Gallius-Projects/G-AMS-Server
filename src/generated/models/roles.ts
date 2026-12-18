@@ -40,6 +40,7 @@ export type RolesMinAggregateOutputType = {
   createdAt: Date | null
   allowGradingSystem: boolean | null
   allowInventorySystemAccess: boolean | null
+  allowInventorySystemView: boolean | null
   allowInventorySystemAdd: boolean | null
   allowInventorySystemEdit: boolean | null
   allowInventorySystemDelete: boolean | null
@@ -48,18 +49,21 @@ export type RolesMinAggregateOutputType = {
   allowRequestForPurchaseAccess: boolean | null
   allowRequestForPurchaseAdd: boolean | null
   allowRequestForPurchaseEdit: boolean | null
+  allowRequestForPurchaseDelete: boolean | null
   allowRequestForPurchaseCancel: boolean | null
   allowRequestForPurchasePost: boolean | null
   allowRequestForPurchaseSendEmail: boolean | null
   allowFixedAssetAccess: boolean | null
   allowFixedAssetAdd: boolean | null
   allowFixedAssetEdit: boolean | null
+  allowFixedAssetDelete: boolean | null
   allowFixedAssetCancel: boolean | null
   allowFixedAssetPost: boolean | null
   allowFixedAssetSendEmail: boolean | null
   allowUMAccess: boolean | null
   allowUMAdd: boolean | null
   allowUMEdit: boolean | null
+  allowUMDelete: boolean | null
   allowLibrariesAccess: boolean | null
   allowLibrariesAdd: boolean | null
   allowLibrariesEdit: boolean | null
@@ -72,6 +76,7 @@ export type RolesMaxAggregateOutputType = {
   createdAt: Date | null
   allowGradingSystem: boolean | null
   allowInventorySystemAccess: boolean | null
+  allowInventorySystemView: boolean | null
   allowInventorySystemAdd: boolean | null
   allowInventorySystemEdit: boolean | null
   allowInventorySystemDelete: boolean | null
@@ -80,18 +85,21 @@ export type RolesMaxAggregateOutputType = {
   allowRequestForPurchaseAccess: boolean | null
   allowRequestForPurchaseAdd: boolean | null
   allowRequestForPurchaseEdit: boolean | null
+  allowRequestForPurchaseDelete: boolean | null
   allowRequestForPurchaseCancel: boolean | null
   allowRequestForPurchasePost: boolean | null
   allowRequestForPurchaseSendEmail: boolean | null
   allowFixedAssetAccess: boolean | null
   allowFixedAssetAdd: boolean | null
   allowFixedAssetEdit: boolean | null
+  allowFixedAssetDelete: boolean | null
   allowFixedAssetCancel: boolean | null
   allowFixedAssetPost: boolean | null
   allowFixedAssetSendEmail: boolean | null
   allowUMAccess: boolean | null
   allowUMAdd: boolean | null
   allowUMEdit: boolean | null
+  allowUMDelete: boolean | null
   allowLibrariesAccess: boolean | null
   allowLibrariesAdd: boolean | null
   allowLibrariesEdit: boolean | null
@@ -104,6 +112,7 @@ export type RolesCountAggregateOutputType = {
   createdAt: number
   allowGradingSystem: number
   allowInventorySystemAccess: number
+  allowInventorySystemView: number
   allowInventorySystemAdd: number
   allowInventorySystemEdit: number
   allowInventorySystemDelete: number
@@ -112,18 +121,21 @@ export type RolesCountAggregateOutputType = {
   allowRequestForPurchaseAccess: number
   allowRequestForPurchaseAdd: number
   allowRequestForPurchaseEdit: number
+  allowRequestForPurchaseDelete: number
   allowRequestForPurchaseCancel: number
   allowRequestForPurchasePost: number
   allowRequestForPurchaseSendEmail: number
   allowFixedAssetAccess: number
   allowFixedAssetAdd: number
   allowFixedAssetEdit: number
+  allowFixedAssetDelete: number
   allowFixedAssetCancel: number
   allowFixedAssetPost: number
   allowFixedAssetSendEmail: number
   allowUMAccess: number
   allowUMAdd: number
   allowUMEdit: number
+  allowUMDelete: number
   allowLibrariesAccess: number
   allowLibrariesAdd: number
   allowLibrariesEdit: number
@@ -146,6 +158,7 @@ export type RolesMinAggregateInputType = {
   createdAt?: true
   allowGradingSystem?: true
   allowInventorySystemAccess?: true
+  allowInventorySystemView?: true
   allowInventorySystemAdd?: true
   allowInventorySystemEdit?: true
   allowInventorySystemDelete?: true
@@ -154,18 +167,21 @@ export type RolesMinAggregateInputType = {
   allowRequestForPurchaseAccess?: true
   allowRequestForPurchaseAdd?: true
   allowRequestForPurchaseEdit?: true
+  allowRequestForPurchaseDelete?: true
   allowRequestForPurchaseCancel?: true
   allowRequestForPurchasePost?: true
   allowRequestForPurchaseSendEmail?: true
   allowFixedAssetAccess?: true
   allowFixedAssetAdd?: true
   allowFixedAssetEdit?: true
+  allowFixedAssetDelete?: true
   allowFixedAssetCancel?: true
   allowFixedAssetPost?: true
   allowFixedAssetSendEmail?: true
   allowUMAccess?: true
   allowUMAdd?: true
   allowUMEdit?: true
+  allowUMDelete?: true
   allowLibrariesAccess?: true
   allowLibrariesAdd?: true
   allowLibrariesEdit?: true
@@ -178,6 +194,7 @@ export type RolesMaxAggregateInputType = {
   createdAt?: true
   allowGradingSystem?: true
   allowInventorySystemAccess?: true
+  allowInventorySystemView?: true
   allowInventorySystemAdd?: true
   allowInventorySystemEdit?: true
   allowInventorySystemDelete?: true
@@ -186,18 +203,21 @@ export type RolesMaxAggregateInputType = {
   allowRequestForPurchaseAccess?: true
   allowRequestForPurchaseAdd?: true
   allowRequestForPurchaseEdit?: true
+  allowRequestForPurchaseDelete?: true
   allowRequestForPurchaseCancel?: true
   allowRequestForPurchasePost?: true
   allowRequestForPurchaseSendEmail?: true
   allowFixedAssetAccess?: true
   allowFixedAssetAdd?: true
   allowFixedAssetEdit?: true
+  allowFixedAssetDelete?: true
   allowFixedAssetCancel?: true
   allowFixedAssetPost?: true
   allowFixedAssetSendEmail?: true
   allowUMAccess?: true
   allowUMAdd?: true
   allowUMEdit?: true
+  allowUMDelete?: true
   allowLibrariesAccess?: true
   allowLibrariesAdd?: true
   allowLibrariesEdit?: true
@@ -210,6 +230,7 @@ export type RolesCountAggregateInputType = {
   createdAt?: true
   allowGradingSystem?: true
   allowInventorySystemAccess?: true
+  allowInventorySystemView?: true
   allowInventorySystemAdd?: true
   allowInventorySystemEdit?: true
   allowInventorySystemDelete?: true
@@ -218,18 +239,21 @@ export type RolesCountAggregateInputType = {
   allowRequestForPurchaseAccess?: true
   allowRequestForPurchaseAdd?: true
   allowRequestForPurchaseEdit?: true
+  allowRequestForPurchaseDelete?: true
   allowRequestForPurchaseCancel?: true
   allowRequestForPurchasePost?: true
   allowRequestForPurchaseSendEmail?: true
   allowFixedAssetAccess?: true
   allowFixedAssetAdd?: true
   allowFixedAssetEdit?: true
+  allowFixedAssetDelete?: true
   allowFixedAssetCancel?: true
   allowFixedAssetPost?: true
   allowFixedAssetSendEmail?: true
   allowUMAccess?: true
   allowUMAdd?: true
   allowUMEdit?: true
+  allowUMDelete?: true
   allowLibrariesAccess?: true
   allowLibrariesAdd?: true
   allowLibrariesEdit?: true
@@ -329,6 +353,7 @@ export type RolesGroupByOutputType = {
   createdAt: Date
   allowGradingSystem: boolean | null
   allowInventorySystemAccess: boolean | null
+  allowInventorySystemView: boolean | null
   allowInventorySystemAdd: boolean | null
   allowInventorySystemEdit: boolean | null
   allowInventorySystemDelete: boolean | null
@@ -337,18 +362,21 @@ export type RolesGroupByOutputType = {
   allowRequestForPurchaseAccess: boolean | null
   allowRequestForPurchaseAdd: boolean | null
   allowRequestForPurchaseEdit: boolean | null
+  allowRequestForPurchaseDelete: boolean | null
   allowRequestForPurchaseCancel: boolean | null
   allowRequestForPurchasePost: boolean | null
   allowRequestForPurchaseSendEmail: boolean | null
   allowFixedAssetAccess: boolean | null
   allowFixedAssetAdd: boolean | null
   allowFixedAssetEdit: boolean | null
+  allowFixedAssetDelete: boolean | null
   allowFixedAssetCancel: boolean | null
   allowFixedAssetPost: boolean | null
   allowFixedAssetSendEmail: boolean | null
   allowUMAccess: boolean | null
   allowUMAdd: boolean | null
   allowUMEdit: boolean | null
+  allowUMDelete: boolean | null
   allowLibrariesAccess: boolean | null
   allowLibrariesAdd: boolean | null
   allowLibrariesEdit: boolean | null
@@ -384,6 +412,7 @@ export type rolesWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"roles"> | Date | string
   allowGradingSystem?: Prisma.BoolNullableFilter<"roles"> | boolean | null
   allowInventorySystemAccess?: Prisma.BoolNullableFilter<"roles"> | boolean | null
+  allowInventorySystemView?: Prisma.BoolNullableFilter<"roles"> | boolean | null
   allowInventorySystemAdd?: Prisma.BoolNullableFilter<"roles"> | boolean | null
   allowInventorySystemEdit?: Prisma.BoolNullableFilter<"roles"> | boolean | null
   allowInventorySystemDelete?: Prisma.BoolNullableFilter<"roles"> | boolean | null
@@ -392,18 +421,21 @@ export type rolesWhereInput = {
   allowRequestForPurchaseAccess?: Prisma.BoolNullableFilter<"roles"> | boolean | null
   allowRequestForPurchaseAdd?: Prisma.BoolNullableFilter<"roles"> | boolean | null
   allowRequestForPurchaseEdit?: Prisma.BoolNullableFilter<"roles"> | boolean | null
+  allowRequestForPurchaseDelete?: Prisma.BoolNullableFilter<"roles"> | boolean | null
   allowRequestForPurchaseCancel?: Prisma.BoolNullableFilter<"roles"> | boolean | null
   allowRequestForPurchasePost?: Prisma.BoolNullableFilter<"roles"> | boolean | null
   allowRequestForPurchaseSendEmail?: Prisma.BoolNullableFilter<"roles"> | boolean | null
   allowFixedAssetAccess?: Prisma.BoolNullableFilter<"roles"> | boolean | null
   allowFixedAssetAdd?: Prisma.BoolNullableFilter<"roles"> | boolean | null
   allowFixedAssetEdit?: Prisma.BoolNullableFilter<"roles"> | boolean | null
+  allowFixedAssetDelete?: Prisma.BoolNullableFilter<"roles"> | boolean | null
   allowFixedAssetCancel?: Prisma.BoolNullableFilter<"roles"> | boolean | null
   allowFixedAssetPost?: Prisma.BoolNullableFilter<"roles"> | boolean | null
   allowFixedAssetSendEmail?: Prisma.BoolNullableFilter<"roles"> | boolean | null
   allowUMAccess?: Prisma.BoolNullableFilter<"roles"> | boolean | null
   allowUMAdd?: Prisma.BoolNullableFilter<"roles"> | boolean | null
   allowUMEdit?: Prisma.BoolNullableFilter<"roles"> | boolean | null
+  allowUMDelete?: Prisma.BoolNullableFilter<"roles"> | boolean | null
   allowLibrariesAccess?: Prisma.BoolNullableFilter<"roles"> | boolean | null
   allowLibrariesAdd?: Prisma.BoolNullableFilter<"roles"> | boolean | null
   allowLibrariesEdit?: Prisma.BoolNullableFilter<"roles"> | boolean | null
@@ -418,6 +450,7 @@ export type rolesOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   allowGradingSystem?: Prisma.SortOrderInput | Prisma.SortOrder
   allowInventorySystemAccess?: Prisma.SortOrderInput | Prisma.SortOrder
+  allowInventorySystemView?: Prisma.SortOrderInput | Prisma.SortOrder
   allowInventorySystemAdd?: Prisma.SortOrderInput | Prisma.SortOrder
   allowInventorySystemEdit?: Prisma.SortOrderInput | Prisma.SortOrder
   allowInventorySystemDelete?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -426,18 +459,21 @@ export type rolesOrderByWithRelationInput = {
   allowRequestForPurchaseAccess?: Prisma.SortOrderInput | Prisma.SortOrder
   allowRequestForPurchaseAdd?: Prisma.SortOrderInput | Prisma.SortOrder
   allowRequestForPurchaseEdit?: Prisma.SortOrderInput | Prisma.SortOrder
+  allowRequestForPurchaseDelete?: Prisma.SortOrderInput | Prisma.SortOrder
   allowRequestForPurchaseCancel?: Prisma.SortOrderInput | Prisma.SortOrder
   allowRequestForPurchasePost?: Prisma.SortOrderInput | Prisma.SortOrder
   allowRequestForPurchaseSendEmail?: Prisma.SortOrderInput | Prisma.SortOrder
   allowFixedAssetAccess?: Prisma.SortOrderInput | Prisma.SortOrder
   allowFixedAssetAdd?: Prisma.SortOrderInput | Prisma.SortOrder
   allowFixedAssetEdit?: Prisma.SortOrderInput | Prisma.SortOrder
+  allowFixedAssetDelete?: Prisma.SortOrderInput | Prisma.SortOrder
   allowFixedAssetCancel?: Prisma.SortOrderInput | Prisma.SortOrder
   allowFixedAssetPost?: Prisma.SortOrderInput | Prisma.SortOrder
   allowFixedAssetSendEmail?: Prisma.SortOrderInput | Prisma.SortOrder
   allowUMAccess?: Prisma.SortOrderInput | Prisma.SortOrder
   allowUMAdd?: Prisma.SortOrderInput | Prisma.SortOrder
   allowUMEdit?: Prisma.SortOrderInput | Prisma.SortOrder
+  allowUMDelete?: Prisma.SortOrderInput | Prisma.SortOrder
   allowLibrariesAccess?: Prisma.SortOrderInput | Prisma.SortOrder
   allowLibrariesAdd?: Prisma.SortOrderInput | Prisma.SortOrder
   allowLibrariesEdit?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -456,6 +492,7 @@ export type rolesWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"roles"> | Date | string
   allowGradingSystem?: Prisma.BoolNullableFilter<"roles"> | boolean | null
   allowInventorySystemAccess?: Prisma.BoolNullableFilter<"roles"> | boolean | null
+  allowInventorySystemView?: Prisma.BoolNullableFilter<"roles"> | boolean | null
   allowInventorySystemAdd?: Prisma.BoolNullableFilter<"roles"> | boolean | null
   allowInventorySystemEdit?: Prisma.BoolNullableFilter<"roles"> | boolean | null
   allowInventorySystemDelete?: Prisma.BoolNullableFilter<"roles"> | boolean | null
@@ -464,18 +501,21 @@ export type rolesWhereUniqueInput = Prisma.AtLeast<{
   allowRequestForPurchaseAccess?: Prisma.BoolNullableFilter<"roles"> | boolean | null
   allowRequestForPurchaseAdd?: Prisma.BoolNullableFilter<"roles"> | boolean | null
   allowRequestForPurchaseEdit?: Prisma.BoolNullableFilter<"roles"> | boolean | null
+  allowRequestForPurchaseDelete?: Prisma.BoolNullableFilter<"roles"> | boolean | null
   allowRequestForPurchaseCancel?: Prisma.BoolNullableFilter<"roles"> | boolean | null
   allowRequestForPurchasePost?: Prisma.BoolNullableFilter<"roles"> | boolean | null
   allowRequestForPurchaseSendEmail?: Prisma.BoolNullableFilter<"roles"> | boolean | null
   allowFixedAssetAccess?: Prisma.BoolNullableFilter<"roles"> | boolean | null
   allowFixedAssetAdd?: Prisma.BoolNullableFilter<"roles"> | boolean | null
   allowFixedAssetEdit?: Prisma.BoolNullableFilter<"roles"> | boolean | null
+  allowFixedAssetDelete?: Prisma.BoolNullableFilter<"roles"> | boolean | null
   allowFixedAssetCancel?: Prisma.BoolNullableFilter<"roles"> | boolean | null
   allowFixedAssetPost?: Prisma.BoolNullableFilter<"roles"> | boolean | null
   allowFixedAssetSendEmail?: Prisma.BoolNullableFilter<"roles"> | boolean | null
   allowUMAccess?: Prisma.BoolNullableFilter<"roles"> | boolean | null
   allowUMAdd?: Prisma.BoolNullableFilter<"roles"> | boolean | null
   allowUMEdit?: Prisma.BoolNullableFilter<"roles"> | boolean | null
+  allowUMDelete?: Prisma.BoolNullableFilter<"roles"> | boolean | null
   allowLibrariesAccess?: Prisma.BoolNullableFilter<"roles"> | boolean | null
   allowLibrariesAdd?: Prisma.BoolNullableFilter<"roles"> | boolean | null
   allowLibrariesEdit?: Prisma.BoolNullableFilter<"roles"> | boolean | null
@@ -490,6 +530,7 @@ export type rolesOrderByWithAggregationInput = {
   createdAt?: Prisma.SortOrder
   allowGradingSystem?: Prisma.SortOrderInput | Prisma.SortOrder
   allowInventorySystemAccess?: Prisma.SortOrderInput | Prisma.SortOrder
+  allowInventorySystemView?: Prisma.SortOrderInput | Prisma.SortOrder
   allowInventorySystemAdd?: Prisma.SortOrderInput | Prisma.SortOrder
   allowInventorySystemEdit?: Prisma.SortOrderInput | Prisma.SortOrder
   allowInventorySystemDelete?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -498,18 +539,21 @@ export type rolesOrderByWithAggregationInput = {
   allowRequestForPurchaseAccess?: Prisma.SortOrderInput | Prisma.SortOrder
   allowRequestForPurchaseAdd?: Prisma.SortOrderInput | Prisma.SortOrder
   allowRequestForPurchaseEdit?: Prisma.SortOrderInput | Prisma.SortOrder
+  allowRequestForPurchaseDelete?: Prisma.SortOrderInput | Prisma.SortOrder
   allowRequestForPurchaseCancel?: Prisma.SortOrderInput | Prisma.SortOrder
   allowRequestForPurchasePost?: Prisma.SortOrderInput | Prisma.SortOrder
   allowRequestForPurchaseSendEmail?: Prisma.SortOrderInput | Prisma.SortOrder
   allowFixedAssetAccess?: Prisma.SortOrderInput | Prisma.SortOrder
   allowFixedAssetAdd?: Prisma.SortOrderInput | Prisma.SortOrder
   allowFixedAssetEdit?: Prisma.SortOrderInput | Prisma.SortOrder
+  allowFixedAssetDelete?: Prisma.SortOrderInput | Prisma.SortOrder
   allowFixedAssetCancel?: Prisma.SortOrderInput | Prisma.SortOrder
   allowFixedAssetPost?: Prisma.SortOrderInput | Prisma.SortOrder
   allowFixedAssetSendEmail?: Prisma.SortOrderInput | Prisma.SortOrder
   allowUMAccess?: Prisma.SortOrderInput | Prisma.SortOrder
   allowUMAdd?: Prisma.SortOrderInput | Prisma.SortOrder
   allowUMEdit?: Prisma.SortOrderInput | Prisma.SortOrder
+  allowUMDelete?: Prisma.SortOrderInput | Prisma.SortOrder
   allowLibrariesAccess?: Prisma.SortOrderInput | Prisma.SortOrder
   allowLibrariesAdd?: Prisma.SortOrderInput | Prisma.SortOrder
   allowLibrariesEdit?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -530,6 +574,7 @@ export type rolesScalarWhereWithAggregatesInput = {
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"roles"> | Date | string
   allowGradingSystem?: Prisma.BoolNullableWithAggregatesFilter<"roles"> | boolean | null
   allowInventorySystemAccess?: Prisma.BoolNullableWithAggregatesFilter<"roles"> | boolean | null
+  allowInventorySystemView?: Prisma.BoolNullableWithAggregatesFilter<"roles"> | boolean | null
   allowInventorySystemAdd?: Prisma.BoolNullableWithAggregatesFilter<"roles"> | boolean | null
   allowInventorySystemEdit?: Prisma.BoolNullableWithAggregatesFilter<"roles"> | boolean | null
   allowInventorySystemDelete?: Prisma.BoolNullableWithAggregatesFilter<"roles"> | boolean | null
@@ -538,18 +583,21 @@ export type rolesScalarWhereWithAggregatesInput = {
   allowRequestForPurchaseAccess?: Prisma.BoolNullableWithAggregatesFilter<"roles"> | boolean | null
   allowRequestForPurchaseAdd?: Prisma.BoolNullableWithAggregatesFilter<"roles"> | boolean | null
   allowRequestForPurchaseEdit?: Prisma.BoolNullableWithAggregatesFilter<"roles"> | boolean | null
+  allowRequestForPurchaseDelete?: Prisma.BoolNullableWithAggregatesFilter<"roles"> | boolean | null
   allowRequestForPurchaseCancel?: Prisma.BoolNullableWithAggregatesFilter<"roles"> | boolean | null
   allowRequestForPurchasePost?: Prisma.BoolNullableWithAggregatesFilter<"roles"> | boolean | null
   allowRequestForPurchaseSendEmail?: Prisma.BoolNullableWithAggregatesFilter<"roles"> | boolean | null
   allowFixedAssetAccess?: Prisma.BoolNullableWithAggregatesFilter<"roles"> | boolean | null
   allowFixedAssetAdd?: Prisma.BoolNullableWithAggregatesFilter<"roles"> | boolean | null
   allowFixedAssetEdit?: Prisma.BoolNullableWithAggregatesFilter<"roles"> | boolean | null
+  allowFixedAssetDelete?: Prisma.BoolNullableWithAggregatesFilter<"roles"> | boolean | null
   allowFixedAssetCancel?: Prisma.BoolNullableWithAggregatesFilter<"roles"> | boolean | null
   allowFixedAssetPost?: Prisma.BoolNullableWithAggregatesFilter<"roles"> | boolean | null
   allowFixedAssetSendEmail?: Prisma.BoolNullableWithAggregatesFilter<"roles"> | boolean | null
   allowUMAccess?: Prisma.BoolNullableWithAggregatesFilter<"roles"> | boolean | null
   allowUMAdd?: Prisma.BoolNullableWithAggregatesFilter<"roles"> | boolean | null
   allowUMEdit?: Prisma.BoolNullableWithAggregatesFilter<"roles"> | boolean | null
+  allowUMDelete?: Prisma.BoolNullableWithAggregatesFilter<"roles"> | boolean | null
   allowLibrariesAccess?: Prisma.BoolNullableWithAggregatesFilter<"roles"> | boolean | null
   allowLibrariesAdd?: Prisma.BoolNullableWithAggregatesFilter<"roles"> | boolean | null
   allowLibrariesEdit?: Prisma.BoolNullableWithAggregatesFilter<"roles"> | boolean | null
@@ -561,6 +609,7 @@ export type rolesCreateInput = {
   createdAt?: Date | string
   allowGradingSystem?: boolean | null
   allowInventorySystemAccess?: boolean | null
+  allowInventorySystemView?: boolean | null
   allowInventorySystemAdd?: boolean | null
   allowInventorySystemEdit?: boolean | null
   allowInventorySystemDelete?: boolean | null
@@ -569,18 +618,21 @@ export type rolesCreateInput = {
   allowRequestForPurchaseAccess?: boolean | null
   allowRequestForPurchaseAdd?: boolean | null
   allowRequestForPurchaseEdit?: boolean | null
+  allowRequestForPurchaseDelete?: boolean | null
   allowRequestForPurchaseCancel?: boolean | null
   allowRequestForPurchasePost?: boolean | null
   allowRequestForPurchaseSendEmail?: boolean | null
   allowFixedAssetAccess?: boolean | null
   allowFixedAssetAdd?: boolean | null
   allowFixedAssetEdit?: boolean | null
+  allowFixedAssetDelete?: boolean | null
   allowFixedAssetCancel?: boolean | null
   allowFixedAssetPost?: boolean | null
   allowFixedAssetSendEmail?: boolean | null
   allowUMAccess?: boolean | null
   allowUMAdd?: boolean | null
   allowUMEdit?: boolean | null
+  allowUMDelete?: boolean | null
   allowLibrariesAccess?: boolean | null
   allowLibrariesAdd?: boolean | null
   allowLibrariesEdit?: boolean | null
@@ -595,6 +647,7 @@ export type rolesUncheckedCreateInput = {
   createdAt?: Date | string
   allowGradingSystem?: boolean | null
   allowInventorySystemAccess?: boolean | null
+  allowInventorySystemView?: boolean | null
   allowInventorySystemAdd?: boolean | null
   allowInventorySystemEdit?: boolean | null
   allowInventorySystemDelete?: boolean | null
@@ -603,18 +656,21 @@ export type rolesUncheckedCreateInput = {
   allowRequestForPurchaseAccess?: boolean | null
   allowRequestForPurchaseAdd?: boolean | null
   allowRequestForPurchaseEdit?: boolean | null
+  allowRequestForPurchaseDelete?: boolean | null
   allowRequestForPurchaseCancel?: boolean | null
   allowRequestForPurchasePost?: boolean | null
   allowRequestForPurchaseSendEmail?: boolean | null
   allowFixedAssetAccess?: boolean | null
   allowFixedAssetAdd?: boolean | null
   allowFixedAssetEdit?: boolean | null
+  allowFixedAssetDelete?: boolean | null
   allowFixedAssetCancel?: boolean | null
   allowFixedAssetPost?: boolean | null
   allowFixedAssetSendEmail?: boolean | null
   allowUMAccess?: boolean | null
   allowUMAdd?: boolean | null
   allowUMEdit?: boolean | null
+  allowUMDelete?: boolean | null
   allowLibrariesAccess?: boolean | null
   allowLibrariesAdd?: boolean | null
   allowLibrariesEdit?: boolean | null
@@ -628,6 +684,7 @@ export type rolesUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   allowGradingSystem?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowInventorySystemAccess?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  allowInventorySystemView?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowInventorySystemAdd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowInventorySystemEdit?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowInventorySystemDelete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
@@ -636,18 +693,21 @@ export type rolesUpdateInput = {
   allowRequestForPurchaseAccess?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowRequestForPurchaseAdd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowRequestForPurchaseEdit?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  allowRequestForPurchaseDelete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowRequestForPurchaseCancel?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowRequestForPurchasePost?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowRequestForPurchaseSendEmail?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetAccess?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetAdd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetEdit?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  allowFixedAssetDelete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetCancel?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetPost?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetSendEmail?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowUMAccess?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowUMAdd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowUMEdit?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  allowUMDelete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowLibrariesAccess?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowLibrariesAdd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowLibrariesEdit?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
@@ -662,6 +722,7 @@ export type rolesUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   allowGradingSystem?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowInventorySystemAccess?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  allowInventorySystemView?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowInventorySystemAdd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowInventorySystemEdit?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowInventorySystemDelete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
@@ -670,18 +731,21 @@ export type rolesUncheckedUpdateInput = {
   allowRequestForPurchaseAccess?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowRequestForPurchaseAdd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowRequestForPurchaseEdit?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  allowRequestForPurchaseDelete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowRequestForPurchaseCancel?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowRequestForPurchasePost?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowRequestForPurchaseSendEmail?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetAccess?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetAdd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetEdit?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  allowFixedAssetDelete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetCancel?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetPost?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetSendEmail?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowUMAccess?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowUMAdd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowUMEdit?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  allowUMDelete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowLibrariesAccess?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowLibrariesAdd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowLibrariesEdit?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
@@ -696,6 +760,7 @@ export type rolesCreateManyInput = {
   createdAt?: Date | string
   allowGradingSystem?: boolean | null
   allowInventorySystemAccess?: boolean | null
+  allowInventorySystemView?: boolean | null
   allowInventorySystemAdd?: boolean | null
   allowInventorySystemEdit?: boolean | null
   allowInventorySystemDelete?: boolean | null
@@ -704,18 +769,21 @@ export type rolesCreateManyInput = {
   allowRequestForPurchaseAccess?: boolean | null
   allowRequestForPurchaseAdd?: boolean | null
   allowRequestForPurchaseEdit?: boolean | null
+  allowRequestForPurchaseDelete?: boolean | null
   allowRequestForPurchaseCancel?: boolean | null
   allowRequestForPurchasePost?: boolean | null
   allowRequestForPurchaseSendEmail?: boolean | null
   allowFixedAssetAccess?: boolean | null
   allowFixedAssetAdd?: boolean | null
   allowFixedAssetEdit?: boolean | null
+  allowFixedAssetDelete?: boolean | null
   allowFixedAssetCancel?: boolean | null
   allowFixedAssetPost?: boolean | null
   allowFixedAssetSendEmail?: boolean | null
   allowUMAccess?: boolean | null
   allowUMAdd?: boolean | null
   allowUMEdit?: boolean | null
+  allowUMDelete?: boolean | null
   allowLibrariesAccess?: boolean | null
   allowLibrariesAdd?: boolean | null
   allowLibrariesEdit?: boolean | null
@@ -727,6 +795,7 @@ export type rolesUpdateManyMutationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   allowGradingSystem?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowInventorySystemAccess?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  allowInventorySystemView?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowInventorySystemAdd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowInventorySystemEdit?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowInventorySystemDelete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
@@ -735,18 +804,21 @@ export type rolesUpdateManyMutationInput = {
   allowRequestForPurchaseAccess?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowRequestForPurchaseAdd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowRequestForPurchaseEdit?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  allowRequestForPurchaseDelete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowRequestForPurchaseCancel?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowRequestForPurchasePost?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowRequestForPurchaseSendEmail?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetAccess?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetAdd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetEdit?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  allowFixedAssetDelete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetCancel?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetPost?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetSendEmail?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowUMAccess?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowUMAdd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowUMEdit?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  allowUMDelete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowLibrariesAccess?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowLibrariesAdd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowLibrariesEdit?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
@@ -759,6 +831,7 @@ export type rolesUncheckedUpdateManyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   allowGradingSystem?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowInventorySystemAccess?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  allowInventorySystemView?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowInventorySystemAdd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowInventorySystemEdit?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowInventorySystemDelete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
@@ -767,18 +840,21 @@ export type rolesUncheckedUpdateManyInput = {
   allowRequestForPurchaseAccess?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowRequestForPurchaseAdd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowRequestForPurchaseEdit?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  allowRequestForPurchaseDelete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowRequestForPurchaseCancel?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowRequestForPurchasePost?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowRequestForPurchaseSendEmail?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetAccess?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetAdd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetEdit?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  allowFixedAssetDelete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetCancel?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetPost?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetSendEmail?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowUMAccess?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowUMAdd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowUMEdit?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  allowUMDelete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowLibrariesAccess?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowLibrariesAdd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowLibrariesEdit?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
@@ -797,6 +873,7 @@ export type rolesCountOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   allowGradingSystem?: Prisma.SortOrder
   allowInventorySystemAccess?: Prisma.SortOrder
+  allowInventorySystemView?: Prisma.SortOrder
   allowInventorySystemAdd?: Prisma.SortOrder
   allowInventorySystemEdit?: Prisma.SortOrder
   allowInventorySystemDelete?: Prisma.SortOrder
@@ -805,18 +882,21 @@ export type rolesCountOrderByAggregateInput = {
   allowRequestForPurchaseAccess?: Prisma.SortOrder
   allowRequestForPurchaseAdd?: Prisma.SortOrder
   allowRequestForPurchaseEdit?: Prisma.SortOrder
+  allowRequestForPurchaseDelete?: Prisma.SortOrder
   allowRequestForPurchaseCancel?: Prisma.SortOrder
   allowRequestForPurchasePost?: Prisma.SortOrder
   allowRequestForPurchaseSendEmail?: Prisma.SortOrder
   allowFixedAssetAccess?: Prisma.SortOrder
   allowFixedAssetAdd?: Prisma.SortOrder
   allowFixedAssetEdit?: Prisma.SortOrder
+  allowFixedAssetDelete?: Prisma.SortOrder
   allowFixedAssetCancel?: Prisma.SortOrder
   allowFixedAssetPost?: Prisma.SortOrder
   allowFixedAssetSendEmail?: Prisma.SortOrder
   allowUMAccess?: Prisma.SortOrder
   allowUMAdd?: Prisma.SortOrder
   allowUMEdit?: Prisma.SortOrder
+  allowUMDelete?: Prisma.SortOrder
   allowLibrariesAccess?: Prisma.SortOrder
   allowLibrariesAdd?: Prisma.SortOrder
   allowLibrariesEdit?: Prisma.SortOrder
@@ -833,6 +913,7 @@ export type rolesMaxOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   allowGradingSystem?: Prisma.SortOrder
   allowInventorySystemAccess?: Prisma.SortOrder
+  allowInventorySystemView?: Prisma.SortOrder
   allowInventorySystemAdd?: Prisma.SortOrder
   allowInventorySystemEdit?: Prisma.SortOrder
   allowInventorySystemDelete?: Prisma.SortOrder
@@ -841,18 +922,21 @@ export type rolesMaxOrderByAggregateInput = {
   allowRequestForPurchaseAccess?: Prisma.SortOrder
   allowRequestForPurchaseAdd?: Prisma.SortOrder
   allowRequestForPurchaseEdit?: Prisma.SortOrder
+  allowRequestForPurchaseDelete?: Prisma.SortOrder
   allowRequestForPurchaseCancel?: Prisma.SortOrder
   allowRequestForPurchasePost?: Prisma.SortOrder
   allowRequestForPurchaseSendEmail?: Prisma.SortOrder
   allowFixedAssetAccess?: Prisma.SortOrder
   allowFixedAssetAdd?: Prisma.SortOrder
   allowFixedAssetEdit?: Prisma.SortOrder
+  allowFixedAssetDelete?: Prisma.SortOrder
   allowFixedAssetCancel?: Prisma.SortOrder
   allowFixedAssetPost?: Prisma.SortOrder
   allowFixedAssetSendEmail?: Prisma.SortOrder
   allowUMAccess?: Prisma.SortOrder
   allowUMAdd?: Prisma.SortOrder
   allowUMEdit?: Prisma.SortOrder
+  allowUMDelete?: Prisma.SortOrder
   allowLibrariesAccess?: Prisma.SortOrder
   allowLibrariesAdd?: Prisma.SortOrder
   allowLibrariesEdit?: Prisma.SortOrder
@@ -865,6 +949,7 @@ export type rolesMinOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   allowGradingSystem?: Prisma.SortOrder
   allowInventorySystemAccess?: Prisma.SortOrder
+  allowInventorySystemView?: Prisma.SortOrder
   allowInventorySystemAdd?: Prisma.SortOrder
   allowInventorySystemEdit?: Prisma.SortOrder
   allowInventorySystemDelete?: Prisma.SortOrder
@@ -873,18 +958,21 @@ export type rolesMinOrderByAggregateInput = {
   allowRequestForPurchaseAccess?: Prisma.SortOrder
   allowRequestForPurchaseAdd?: Prisma.SortOrder
   allowRequestForPurchaseEdit?: Prisma.SortOrder
+  allowRequestForPurchaseDelete?: Prisma.SortOrder
   allowRequestForPurchaseCancel?: Prisma.SortOrder
   allowRequestForPurchasePost?: Prisma.SortOrder
   allowRequestForPurchaseSendEmail?: Prisma.SortOrder
   allowFixedAssetAccess?: Prisma.SortOrder
   allowFixedAssetAdd?: Prisma.SortOrder
   allowFixedAssetEdit?: Prisma.SortOrder
+  allowFixedAssetDelete?: Prisma.SortOrder
   allowFixedAssetCancel?: Prisma.SortOrder
   allowFixedAssetPost?: Prisma.SortOrder
   allowFixedAssetSendEmail?: Prisma.SortOrder
   allowUMAccess?: Prisma.SortOrder
   allowUMAdd?: Prisma.SortOrder
   allowUMEdit?: Prisma.SortOrder
+  allowUMDelete?: Prisma.SortOrder
   allowLibrariesAccess?: Prisma.SortOrder
   allowLibrariesAdd?: Prisma.SortOrder
   allowLibrariesEdit?: Prisma.SortOrder
@@ -949,6 +1037,7 @@ export type rolesCreateWithoutAccountsInput = {
   createdAt?: Date | string
   allowGradingSystem?: boolean | null
   allowInventorySystemAccess?: boolean | null
+  allowInventorySystemView?: boolean | null
   allowInventorySystemAdd?: boolean | null
   allowInventorySystemEdit?: boolean | null
   allowInventorySystemDelete?: boolean | null
@@ -957,18 +1046,21 @@ export type rolesCreateWithoutAccountsInput = {
   allowRequestForPurchaseAccess?: boolean | null
   allowRequestForPurchaseAdd?: boolean | null
   allowRequestForPurchaseEdit?: boolean | null
+  allowRequestForPurchaseDelete?: boolean | null
   allowRequestForPurchaseCancel?: boolean | null
   allowRequestForPurchasePost?: boolean | null
   allowRequestForPurchaseSendEmail?: boolean | null
   allowFixedAssetAccess?: boolean | null
   allowFixedAssetAdd?: boolean | null
   allowFixedAssetEdit?: boolean | null
+  allowFixedAssetDelete?: boolean | null
   allowFixedAssetCancel?: boolean | null
   allowFixedAssetPost?: boolean | null
   allowFixedAssetSendEmail?: boolean | null
   allowUMAccess?: boolean | null
   allowUMAdd?: boolean | null
   allowUMEdit?: boolean | null
+  allowUMDelete?: boolean | null
   allowLibrariesAccess?: boolean | null
   allowLibrariesAdd?: boolean | null
   allowLibrariesEdit?: boolean | null
@@ -982,6 +1074,7 @@ export type rolesUncheckedCreateWithoutAccountsInput = {
   createdAt?: Date | string
   allowGradingSystem?: boolean | null
   allowInventorySystemAccess?: boolean | null
+  allowInventorySystemView?: boolean | null
   allowInventorySystemAdd?: boolean | null
   allowInventorySystemEdit?: boolean | null
   allowInventorySystemDelete?: boolean | null
@@ -990,18 +1083,21 @@ export type rolesUncheckedCreateWithoutAccountsInput = {
   allowRequestForPurchaseAccess?: boolean | null
   allowRequestForPurchaseAdd?: boolean | null
   allowRequestForPurchaseEdit?: boolean | null
+  allowRequestForPurchaseDelete?: boolean | null
   allowRequestForPurchaseCancel?: boolean | null
   allowRequestForPurchasePost?: boolean | null
   allowRequestForPurchaseSendEmail?: boolean | null
   allowFixedAssetAccess?: boolean | null
   allowFixedAssetAdd?: boolean | null
   allowFixedAssetEdit?: boolean | null
+  allowFixedAssetDelete?: boolean | null
   allowFixedAssetCancel?: boolean | null
   allowFixedAssetPost?: boolean | null
   allowFixedAssetSendEmail?: boolean | null
   allowUMAccess?: boolean | null
   allowUMAdd?: boolean | null
   allowUMEdit?: boolean | null
+  allowUMDelete?: boolean | null
   allowLibrariesAccess?: boolean | null
   allowLibrariesAdd?: boolean | null
   allowLibrariesEdit?: boolean | null
@@ -1030,6 +1126,7 @@ export type rolesUpdateWithoutAccountsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   allowGradingSystem?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowInventorySystemAccess?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  allowInventorySystemView?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowInventorySystemAdd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowInventorySystemEdit?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowInventorySystemDelete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
@@ -1038,18 +1135,21 @@ export type rolesUpdateWithoutAccountsInput = {
   allowRequestForPurchaseAccess?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowRequestForPurchaseAdd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowRequestForPurchaseEdit?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  allowRequestForPurchaseDelete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowRequestForPurchaseCancel?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowRequestForPurchasePost?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowRequestForPurchaseSendEmail?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetAccess?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetAdd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetEdit?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  allowFixedAssetDelete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetCancel?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetPost?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetSendEmail?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowUMAccess?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowUMAdd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowUMEdit?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  allowUMDelete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowLibrariesAccess?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowLibrariesAdd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowLibrariesEdit?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
@@ -1063,6 +1163,7 @@ export type rolesUncheckedUpdateWithoutAccountsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   allowGradingSystem?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowInventorySystemAccess?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  allowInventorySystemView?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowInventorySystemAdd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowInventorySystemEdit?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowInventorySystemDelete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
@@ -1071,18 +1172,21 @@ export type rolesUncheckedUpdateWithoutAccountsInput = {
   allowRequestForPurchaseAccess?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowRequestForPurchaseAdd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowRequestForPurchaseEdit?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  allowRequestForPurchaseDelete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowRequestForPurchaseCancel?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowRequestForPurchasePost?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowRequestForPurchaseSendEmail?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetAccess?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetAdd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetEdit?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  allowFixedAssetDelete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetCancel?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetPost?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetSendEmail?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowUMAccess?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowUMAdd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowUMEdit?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  allowUMDelete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowLibrariesAccess?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowLibrariesAdd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowLibrariesEdit?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
@@ -1095,6 +1199,7 @@ export type rolesCreateWithoutAccountLogsInput = {
   createdAt?: Date | string
   allowGradingSystem?: boolean | null
   allowInventorySystemAccess?: boolean | null
+  allowInventorySystemView?: boolean | null
   allowInventorySystemAdd?: boolean | null
   allowInventorySystemEdit?: boolean | null
   allowInventorySystemDelete?: boolean | null
@@ -1103,18 +1208,21 @@ export type rolesCreateWithoutAccountLogsInput = {
   allowRequestForPurchaseAccess?: boolean | null
   allowRequestForPurchaseAdd?: boolean | null
   allowRequestForPurchaseEdit?: boolean | null
+  allowRequestForPurchaseDelete?: boolean | null
   allowRequestForPurchaseCancel?: boolean | null
   allowRequestForPurchasePost?: boolean | null
   allowRequestForPurchaseSendEmail?: boolean | null
   allowFixedAssetAccess?: boolean | null
   allowFixedAssetAdd?: boolean | null
   allowFixedAssetEdit?: boolean | null
+  allowFixedAssetDelete?: boolean | null
   allowFixedAssetCancel?: boolean | null
   allowFixedAssetPost?: boolean | null
   allowFixedAssetSendEmail?: boolean | null
   allowUMAccess?: boolean | null
   allowUMAdd?: boolean | null
   allowUMEdit?: boolean | null
+  allowUMDelete?: boolean | null
   allowLibrariesAccess?: boolean | null
   allowLibrariesAdd?: boolean | null
   allowLibrariesEdit?: boolean | null
@@ -1128,6 +1236,7 @@ export type rolesUncheckedCreateWithoutAccountLogsInput = {
   createdAt?: Date | string
   allowGradingSystem?: boolean | null
   allowInventorySystemAccess?: boolean | null
+  allowInventorySystemView?: boolean | null
   allowInventorySystemAdd?: boolean | null
   allowInventorySystemEdit?: boolean | null
   allowInventorySystemDelete?: boolean | null
@@ -1136,18 +1245,21 @@ export type rolesUncheckedCreateWithoutAccountLogsInput = {
   allowRequestForPurchaseAccess?: boolean | null
   allowRequestForPurchaseAdd?: boolean | null
   allowRequestForPurchaseEdit?: boolean | null
+  allowRequestForPurchaseDelete?: boolean | null
   allowRequestForPurchaseCancel?: boolean | null
   allowRequestForPurchasePost?: boolean | null
   allowRequestForPurchaseSendEmail?: boolean | null
   allowFixedAssetAccess?: boolean | null
   allowFixedAssetAdd?: boolean | null
   allowFixedAssetEdit?: boolean | null
+  allowFixedAssetDelete?: boolean | null
   allowFixedAssetCancel?: boolean | null
   allowFixedAssetPost?: boolean | null
   allowFixedAssetSendEmail?: boolean | null
   allowUMAccess?: boolean | null
   allowUMAdd?: boolean | null
   allowUMEdit?: boolean | null
+  allowUMDelete?: boolean | null
   allowLibrariesAccess?: boolean | null
   allowLibrariesAdd?: boolean | null
   allowLibrariesEdit?: boolean | null
@@ -1176,6 +1288,7 @@ export type rolesUpdateWithoutAccountLogsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   allowGradingSystem?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowInventorySystemAccess?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  allowInventorySystemView?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowInventorySystemAdd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowInventorySystemEdit?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowInventorySystemDelete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
@@ -1184,18 +1297,21 @@ export type rolesUpdateWithoutAccountLogsInput = {
   allowRequestForPurchaseAccess?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowRequestForPurchaseAdd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowRequestForPurchaseEdit?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  allowRequestForPurchaseDelete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowRequestForPurchaseCancel?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowRequestForPurchasePost?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowRequestForPurchaseSendEmail?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetAccess?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetAdd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetEdit?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  allowFixedAssetDelete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetCancel?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetPost?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetSendEmail?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowUMAccess?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowUMAdd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowUMEdit?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  allowUMDelete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowLibrariesAccess?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowLibrariesAdd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowLibrariesEdit?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
@@ -1209,6 +1325,7 @@ export type rolesUncheckedUpdateWithoutAccountLogsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   allowGradingSystem?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowInventorySystemAccess?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  allowInventorySystemView?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowInventorySystemAdd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowInventorySystemEdit?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowInventorySystemDelete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
@@ -1217,18 +1334,21 @@ export type rolesUncheckedUpdateWithoutAccountLogsInput = {
   allowRequestForPurchaseAccess?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowRequestForPurchaseAdd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowRequestForPurchaseEdit?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  allowRequestForPurchaseDelete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowRequestForPurchaseCancel?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowRequestForPurchasePost?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowRequestForPurchaseSendEmail?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetAccess?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetAdd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetEdit?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  allowFixedAssetDelete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetCancel?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetPost?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowFixedAssetSendEmail?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowUMAccess?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowUMAdd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowUMEdit?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  allowUMDelete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowLibrariesAccess?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowLibrariesAdd?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   allowLibrariesEdit?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
@@ -1282,6 +1402,7 @@ export type rolesSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   createdAt?: boolean
   allowGradingSystem?: boolean
   allowInventorySystemAccess?: boolean
+  allowInventorySystemView?: boolean
   allowInventorySystemAdd?: boolean
   allowInventorySystemEdit?: boolean
   allowInventorySystemDelete?: boolean
@@ -1290,18 +1411,21 @@ export type rolesSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   allowRequestForPurchaseAccess?: boolean
   allowRequestForPurchaseAdd?: boolean
   allowRequestForPurchaseEdit?: boolean
+  allowRequestForPurchaseDelete?: boolean
   allowRequestForPurchaseCancel?: boolean
   allowRequestForPurchasePost?: boolean
   allowRequestForPurchaseSendEmail?: boolean
   allowFixedAssetAccess?: boolean
   allowFixedAssetAdd?: boolean
   allowFixedAssetEdit?: boolean
+  allowFixedAssetDelete?: boolean
   allowFixedAssetCancel?: boolean
   allowFixedAssetPost?: boolean
   allowFixedAssetSendEmail?: boolean
   allowUMAccess?: boolean
   allowUMAdd?: boolean
   allowUMEdit?: boolean
+  allowUMDelete?: boolean
   allowLibrariesAccess?: boolean
   allowLibrariesAdd?: boolean
   allowLibrariesEdit?: boolean
@@ -1319,6 +1443,7 @@ export type rolesSelectScalar = {
   createdAt?: boolean
   allowGradingSystem?: boolean
   allowInventorySystemAccess?: boolean
+  allowInventorySystemView?: boolean
   allowInventorySystemAdd?: boolean
   allowInventorySystemEdit?: boolean
   allowInventorySystemDelete?: boolean
@@ -1327,25 +1452,28 @@ export type rolesSelectScalar = {
   allowRequestForPurchaseAccess?: boolean
   allowRequestForPurchaseAdd?: boolean
   allowRequestForPurchaseEdit?: boolean
+  allowRequestForPurchaseDelete?: boolean
   allowRequestForPurchaseCancel?: boolean
   allowRequestForPurchasePost?: boolean
   allowRequestForPurchaseSendEmail?: boolean
   allowFixedAssetAccess?: boolean
   allowFixedAssetAdd?: boolean
   allowFixedAssetEdit?: boolean
+  allowFixedAssetDelete?: boolean
   allowFixedAssetCancel?: boolean
   allowFixedAssetPost?: boolean
   allowFixedAssetSendEmail?: boolean
   allowUMAccess?: boolean
   allowUMAdd?: boolean
   allowUMEdit?: boolean
+  allowUMDelete?: boolean
   allowLibrariesAccess?: boolean
   allowLibrariesAdd?: boolean
   allowLibrariesEdit?: boolean
   allowLibrariesDelete?: boolean
 }
 
-export type rolesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "role" | "createdAt" | "allowGradingSystem" | "allowInventorySystemAccess" | "allowInventorySystemAdd" | "allowInventorySystemEdit" | "allowInventorySystemDelete" | "allowInventorySystemVoid" | "allowInventorySystemViewAuditTrail" | "allowRequestForPurchaseAccess" | "allowRequestForPurchaseAdd" | "allowRequestForPurchaseEdit" | "allowRequestForPurchaseCancel" | "allowRequestForPurchasePost" | "allowRequestForPurchaseSendEmail" | "allowFixedAssetAccess" | "allowFixedAssetAdd" | "allowFixedAssetEdit" | "allowFixedAssetCancel" | "allowFixedAssetPost" | "allowFixedAssetSendEmail" | "allowUMAccess" | "allowUMAdd" | "allowUMEdit" | "allowLibrariesAccess" | "allowLibrariesAdd" | "allowLibrariesEdit" | "allowLibrariesDelete", ExtArgs["result"]["roles"]>
+export type rolesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "role" | "createdAt" | "allowGradingSystem" | "allowInventorySystemAccess" | "allowInventorySystemView" | "allowInventorySystemAdd" | "allowInventorySystemEdit" | "allowInventorySystemDelete" | "allowInventorySystemVoid" | "allowInventorySystemViewAuditTrail" | "allowRequestForPurchaseAccess" | "allowRequestForPurchaseAdd" | "allowRequestForPurchaseEdit" | "allowRequestForPurchaseDelete" | "allowRequestForPurchaseCancel" | "allowRequestForPurchasePost" | "allowRequestForPurchaseSendEmail" | "allowFixedAssetAccess" | "allowFixedAssetAdd" | "allowFixedAssetEdit" | "allowFixedAssetDelete" | "allowFixedAssetCancel" | "allowFixedAssetPost" | "allowFixedAssetSendEmail" | "allowUMAccess" | "allowUMAdd" | "allowUMEdit" | "allowUMDelete" | "allowLibrariesAccess" | "allowLibrariesAdd" | "allowLibrariesEdit" | "allowLibrariesDelete", ExtArgs["result"]["roles"]>
 export type rolesInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   accounts?: boolean | Prisma.roles$accountsArgs<ExtArgs>
   accountLogs?: boolean | Prisma.roles$accountLogsArgs<ExtArgs>
@@ -1364,6 +1492,7 @@ export type $rolesPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     createdAt: Date
     allowGradingSystem: boolean | null
     allowInventorySystemAccess: boolean | null
+    allowInventorySystemView: boolean | null
     allowInventorySystemAdd: boolean | null
     allowInventorySystemEdit: boolean | null
     allowInventorySystemDelete: boolean | null
@@ -1372,18 +1501,21 @@ export type $rolesPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     allowRequestForPurchaseAccess: boolean | null
     allowRequestForPurchaseAdd: boolean | null
     allowRequestForPurchaseEdit: boolean | null
+    allowRequestForPurchaseDelete: boolean | null
     allowRequestForPurchaseCancel: boolean | null
     allowRequestForPurchasePost: boolean | null
     allowRequestForPurchaseSendEmail: boolean | null
     allowFixedAssetAccess: boolean | null
     allowFixedAssetAdd: boolean | null
     allowFixedAssetEdit: boolean | null
+    allowFixedAssetDelete: boolean | null
     allowFixedAssetCancel: boolean | null
     allowFixedAssetPost: boolean | null
     allowFixedAssetSendEmail: boolean | null
     allowUMAccess: boolean | null
     allowUMAdd: boolean | null
     allowUMEdit: boolean | null
+    allowUMDelete: boolean | null
     allowLibrariesAccess: boolean | null
     allowLibrariesAdd: boolean | null
     allowLibrariesEdit: boolean | null
@@ -1764,6 +1896,7 @@ export interface rolesFieldRefs {
   readonly createdAt: Prisma.FieldRef<"roles", 'DateTime'>
   readonly allowGradingSystem: Prisma.FieldRef<"roles", 'Boolean'>
   readonly allowInventorySystemAccess: Prisma.FieldRef<"roles", 'Boolean'>
+  readonly allowInventorySystemView: Prisma.FieldRef<"roles", 'Boolean'>
   readonly allowInventorySystemAdd: Prisma.FieldRef<"roles", 'Boolean'>
   readonly allowInventorySystemEdit: Prisma.FieldRef<"roles", 'Boolean'>
   readonly allowInventorySystemDelete: Prisma.FieldRef<"roles", 'Boolean'>
@@ -1772,18 +1905,21 @@ export interface rolesFieldRefs {
   readonly allowRequestForPurchaseAccess: Prisma.FieldRef<"roles", 'Boolean'>
   readonly allowRequestForPurchaseAdd: Prisma.FieldRef<"roles", 'Boolean'>
   readonly allowRequestForPurchaseEdit: Prisma.FieldRef<"roles", 'Boolean'>
+  readonly allowRequestForPurchaseDelete: Prisma.FieldRef<"roles", 'Boolean'>
   readonly allowRequestForPurchaseCancel: Prisma.FieldRef<"roles", 'Boolean'>
   readonly allowRequestForPurchasePost: Prisma.FieldRef<"roles", 'Boolean'>
   readonly allowRequestForPurchaseSendEmail: Prisma.FieldRef<"roles", 'Boolean'>
   readonly allowFixedAssetAccess: Prisma.FieldRef<"roles", 'Boolean'>
   readonly allowFixedAssetAdd: Prisma.FieldRef<"roles", 'Boolean'>
   readonly allowFixedAssetEdit: Prisma.FieldRef<"roles", 'Boolean'>
+  readonly allowFixedAssetDelete: Prisma.FieldRef<"roles", 'Boolean'>
   readonly allowFixedAssetCancel: Prisma.FieldRef<"roles", 'Boolean'>
   readonly allowFixedAssetPost: Prisma.FieldRef<"roles", 'Boolean'>
   readonly allowFixedAssetSendEmail: Prisma.FieldRef<"roles", 'Boolean'>
   readonly allowUMAccess: Prisma.FieldRef<"roles", 'Boolean'>
   readonly allowUMAdd: Prisma.FieldRef<"roles", 'Boolean'>
   readonly allowUMEdit: Prisma.FieldRef<"roles", 'Boolean'>
+  readonly allowUMDelete: Prisma.FieldRef<"roles", 'Boolean'>
   readonly allowLibrariesAccess: Prisma.FieldRef<"roles", 'Boolean'>
   readonly allowLibrariesAdd: Prisma.FieldRef<"roles", 'Boolean'>
   readonly allowLibrariesEdit: Prisma.FieldRef<"roles", 'Boolean'>

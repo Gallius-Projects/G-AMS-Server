@@ -2,6 +2,13 @@ import phtimezone from "../../middlewares/phtimezone.js";
 
 import { prisma } from "../../config/prisma.js";
 
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+const uploadPath = path.resolve(__dirname, "../../files");
+
 async function getAllAssets(
   requestedPage = 0,
   limit = 0,
@@ -74,13 +81,12 @@ async function getAllAssets(
         location: true,
         office: true,
         supplier: true,
-
+        files: true,
         assignedEmp: {
           include: {
             department: true,
           },
         },
-
         inventoryLogs: {
           include: {
             involvedUser: {
@@ -125,6 +131,7 @@ async function getAllAssets(
 
       return {
         ...asset,
+        inventoryLogs: asset?.inventoryLogs,
         updatedAt: latestLog?.updatedAt,
         updatedBy: latestLog?.involvedUser?.employee
           ? latestLog?.involvedUser?.employee.firstName +
@@ -134,7 +141,6 @@ async function getAllAssets(
       };
     });
 
-    // console.log({ itemsWithLatestLog });
     return {
       data: itemsWithLatestLog,
       pagination: {
@@ -152,7 +158,7 @@ async function getAllAssets(
   }
 }
 
-async function getAssetById(id) {
+async function getAsset(id) {
   try {
     const fetchedAsset = await prisma.inventoryItems.findFirst({
       where: {
@@ -164,13 +170,12 @@ async function getAssetById(id) {
         location: true,
         office: true,
         supplier: true,
-
+        files: true,
         assignedEmp: {
           include: {
             department: true,
           },
         },
-
         inventoryLogs: {
           include: {
             involvedUser: {
@@ -267,7 +272,7 @@ async function generateAssetTag(officeId, categoryId, locationId) {
   }
 }
 
-async function addAsset(assetDetails) {
+async function addAsset(assetDetails, user) {
   try {
     const {
       name,
@@ -290,7 +295,6 @@ async function addAsset(assetDetails) {
       assignedTo,
       purchasePrice,
       warrantyExpiry,
-      updatedBy,
       description,
       remarks,
     } = assetDetails;
@@ -364,7 +368,7 @@ async function addAsset(assetDetails) {
         activity: `Item ${name} created`,
         updatedItem: { connect: { id: newItem?.id } },
         involvedUser: {
-          connect: { uuid: updatedBy },
+          connect: { uuid: user?.uuid },
         },
       },
     });
@@ -376,7 +380,7 @@ async function addAsset(assetDetails) {
   }
 }
 
-async function updateAsset(id, assetDetails) {
+async function updateAsset(id, assetDetails, user) {
   try {
     const {
       name,
@@ -399,7 +403,6 @@ async function updateAsset(id, assetDetails) {
       assignedTo,
       purchasePrice,
       warrantyExpiry,
-      updatedBy,
       description,
       remarks,
     } = assetDetails;
@@ -474,7 +477,7 @@ async function updateAsset(id, assetDetails) {
         activity: `Item ${name} updated`,
         updatedItem: { connect: { id: newItem?.id } },
         involvedUser: {
-          connect: { uuid: updatedBy },
+          connect: { uuid: user?.uuid },
         },
       },
     });
@@ -484,6 +487,100 @@ async function updateAsset(id, assetDetails) {
     console.error("Error adding asset", error);
     throw error;
   }
+}
+
+async function uploadFiles(assetId, files, user) {
+  try {
+    const filesUploadTransaction = await prisma.$transaction(async (tx) => {
+      const uploadedFiles = files.map((file) => ({
+        originalName: file.originalname,
+        fileName: file.filename,
+        mimeType: file.mimetype,
+        size: file.size,
+        assetId: parseInt(assetId),
+      }));
+
+      await tx.files.createMany({
+        data: uploadedFiles,
+      });
+
+      if (user?.uuid) {
+        await tx.inventoryLogs.create({
+          data: {
+            actionCode: "UPLOAD",
+            activity: `Uploaded ${files.map((file) => file.originalname).join(", ")} on asset with assetId ${assetId}`,
+            updatedItem: { connect: { id: assetId } },
+            involvedUser: {
+              connect: { uuid: user?.uuid },
+            },
+          },
+        });
+      }
+
+      return uploadedFiles;
+    });
+
+    return filesUploadTransaction;
+  } catch (error) {
+    console.error("Error uploading files", error);
+    throw error;
+  }
+}
+
+async function getFile(fileId) {
+  const file = await prisma.files.findUnique({
+    where: { id: fileId },
+  });
+
+  return file;
+}
+
+async function deleteUnnecessaryFiles() {
+  const files = await prisma.files.findMany({
+    select: {
+      fileName: true,
+    },
+  });
+
+  const registeredFiles = new Set(files.map((file) => file.fileName));
+
+  // Retrieve physical files from the directory
+  const directoryFiles = await fs.readdir(uploadPath, {
+    withFileTypes: true,
+  });
+
+  const unnecessaryFiles = directoryFiles
+    .filter((file) => file.isFile() && !registeredFiles.has(file.name))
+    .map((file) => file.name);
+
+  const deletedFiles = [];
+  const failedFiles = [];
+
+  if (!dryRun) {
+    for (const fileName of unnecessaryFiles) {
+      try {
+        await fs.unlink(path.join(uploadPath, fileName));
+
+        deletedFiles.push(fileName);
+      } catch (error) {
+        failedFiles.push({
+          fileName,
+          error: error.message,
+        });
+      }
+    }
+  }
+
+  return {
+    dryRun,
+    totalRegisteredFiles: registeredFiles.size,
+    totalPhysicalFiles: directoryFiles.filter((file) => file.isFile()).length,
+    totalUnnecessaryFiles: unnecessaryFiles.length,
+    totalDeletedFiles: deletedFiles.length,
+    unnecessaryFiles,
+    deletedFiles,
+    failedFiles,
+  };
 }
 
 async function getAllTransactions(
@@ -578,9 +675,12 @@ async function getAllTransactions(
 
 export default {
   getAllAssets,
-  getAssetById,
+  getAsset,
   generateAssetTag,
   addAsset,
   updateAsset,
+  uploadFiles,
+  getFile,
+  deleteUnnecessaryFiles,
   getAllTransactions,
 };

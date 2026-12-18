@@ -52,6 +52,11 @@ export type refreshToken = Prisma.refreshTokenModel
  */
 export type roles = Prisma.rolesModel
 /**
+ * Model files
+ * 
+ */
+export type files = Prisma.filesModel
+/**
  * Model departments
  * 
  */

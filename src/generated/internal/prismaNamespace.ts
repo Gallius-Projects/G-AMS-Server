@@ -399,6 +399,7 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 export const ModelName = {
   refreshToken: 'refreshToken',
   roles: 'roles',
+  files: 'files',
   departments: 'departments',
   positions: 'positions',
   accounts: 'accounts',
@@ -427,7 +428,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "refreshToken" | "roles" | "departments" | "positions" | "accounts" | "categories" | "brands" | "suppliers" | "locations" | "offices" | "inventoryItems" | "employees" | "inventoryLogs" | "adminLogs" | "accountLogs"
+    modelProps: "refreshToken" | "roles" | "files" | "departments" | "positions" | "accounts" | "categories" | "brands" | "suppliers" | "locations" | "offices" | "inventoryItems" | "employees" | "inventoryLogs" | "adminLogs" | "accountLogs"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -560,6 +561,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.rolesCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.RolesCountAggregateOutputType> | number
+        }
+      }
+    }
+    files: {
+      payload: Prisma.$filesPayload<ExtArgs>
+      fields: Prisma.filesFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.filesFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$filesPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.filesFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$filesPayload>
+        }
+        findFirst: {
+          args: Prisma.filesFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$filesPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.filesFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$filesPayload>
+        }
+        findMany: {
+          args: Prisma.filesFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$filesPayload>[]
+        }
+        create: {
+          args: Prisma.filesCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$filesPayload>
+        }
+        createMany: {
+          args: Prisma.filesCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.filesDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$filesPayload>
+        }
+        update: {
+          args: Prisma.filesUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$filesPayload>
+        }
+        deleteMany: {
+          args: Prisma.filesDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.filesUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.filesUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$filesPayload>
+        }
+        aggregate: {
+          args: Prisma.FilesAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFiles>
+        }
+        groupBy: {
+          args: Prisma.filesGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FilesGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.filesCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FilesCountAggregateOutputType> | number
         }
       }
     }
@@ -1478,6 +1545,7 @@ export const RolesScalarFieldEnum = {
   createdAt: 'createdAt',
   allowGradingSystem: 'allowGradingSystem',
   allowInventorySystemAccess: 'allowInventorySystemAccess',
+  allowInventorySystemView: 'allowInventorySystemView',
   allowInventorySystemAdd: 'allowInventorySystemAdd',
   allowInventorySystemEdit: 'allowInventorySystemEdit',
   allowInventorySystemDelete: 'allowInventorySystemDelete',
@@ -1486,18 +1554,21 @@ export const RolesScalarFieldEnum = {
   allowRequestForPurchaseAccess: 'allowRequestForPurchaseAccess',
   allowRequestForPurchaseAdd: 'allowRequestForPurchaseAdd',
   allowRequestForPurchaseEdit: 'allowRequestForPurchaseEdit',
+  allowRequestForPurchaseDelete: 'allowRequestForPurchaseDelete',
   allowRequestForPurchaseCancel: 'allowRequestForPurchaseCancel',
   allowRequestForPurchasePost: 'allowRequestForPurchasePost',
   allowRequestForPurchaseSendEmail: 'allowRequestForPurchaseSendEmail',
   allowFixedAssetAccess: 'allowFixedAssetAccess',
   allowFixedAssetAdd: 'allowFixedAssetAdd',
   allowFixedAssetEdit: 'allowFixedAssetEdit',
+  allowFixedAssetDelete: 'allowFixedAssetDelete',
   allowFixedAssetCancel: 'allowFixedAssetCancel',
   allowFixedAssetPost: 'allowFixedAssetPost',
   allowFixedAssetSendEmail: 'allowFixedAssetSendEmail',
   allowUMAccess: 'allowUMAccess',
   allowUMAdd: 'allowUMAdd',
   allowUMEdit: 'allowUMEdit',
+  allowUMDelete: 'allowUMDelete',
   allowLibrariesAccess: 'allowLibrariesAccess',
   allowLibrariesAdd: 'allowLibrariesAdd',
   allowLibrariesEdit: 'allowLibrariesEdit',
@@ -1505,6 +1576,20 @@ export const RolesScalarFieldEnum = {
 } as const
 
 export type RolesScalarFieldEnum = (typeof RolesScalarFieldEnum)[keyof typeof RolesScalarFieldEnum]
+
+
+export const FilesScalarFieldEnum = {
+  id: 'id',
+  fileName: 'fileName',
+  originalName: 'originalName',
+  destination: 'destination',
+  assetId: 'assetId',
+  createdAt: 'createdAt',
+  mimeType: 'mimeType',
+  size: 'size'
+} as const
+
+export type FilesScalarFieldEnum = (typeof FilesScalarFieldEnum)[keyof typeof FilesScalarFieldEnum]
 
 
 export const DepartmentsScalarFieldEnum = {
@@ -1714,6 +1799,16 @@ export const rolesOrderByRelevanceFieldEnum = {
 } as const
 
 export type rolesOrderByRelevanceFieldEnum = (typeof rolesOrderByRelevanceFieldEnum)[keyof typeof rolesOrderByRelevanceFieldEnum]
+
+
+export const filesOrderByRelevanceFieldEnum = {
+  fileName: 'fileName',
+  originalName: 'originalName',
+  destination: 'destination',
+  mimeType: 'mimeType'
+} as const
+
+export type filesOrderByRelevanceFieldEnum = (typeof filesOrderByRelevanceFieldEnum)[keyof typeof filesOrderByRelevanceFieldEnum]
 
 
 export const departmentsOrderByRelevanceFieldEnum = {
@@ -2034,6 +2129,7 @@ export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaC
 export type GlobalOmitConfig = {
   refreshToken?: Prisma.refreshTokenOmit
   roles?: Prisma.rolesOmit
+  files?: Prisma.filesOmit
   departments?: Prisma.departmentsOmit
   positions?: Prisma.positionsOmit
   accounts?: Prisma.accountsOmit

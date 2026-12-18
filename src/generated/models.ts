@@ -10,6 +10,7 @@
  */
 export type * from './models/refreshToken.ts'
 export type * from './models/roles.ts'
+export type * from './models/files.ts'
 export type * from './models/departments.ts'
 export type * from './models/positions.ts'
 export type * from './models/accounts.ts'

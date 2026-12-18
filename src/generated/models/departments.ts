@@ -362,10 +362,6 @@ export type DepartmentsNullableScalarRelationFilter = {
   isNot?: Prisma.departmentsWhereInput | null
 }
 
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
-}
-
 export type departmentsCreateNestedOneWithoutPositionsInput = {
   create?: Prisma.XOR<Prisma.departmentsCreateWithoutPositionsInput, Prisma.departmentsUncheckedCreateWithoutPositionsInput>
   connectOrCreate?: Prisma.departmentsCreateOrConnectWithoutPositionsInput

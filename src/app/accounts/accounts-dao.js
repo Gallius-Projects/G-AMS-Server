@@ -32,7 +32,7 @@ async function getUserByUsername(username) {
   }
 }
 
-async function createAccount(data) {
+async function createAccount(data, user) {
   try {
     const { username, password, roleId, employeeId, status } = data;
 
@@ -51,6 +51,18 @@ async function createAccount(data) {
         status,
       },
     });
+
+    if (user?.userId) {
+      await tx.accountLogs.create({
+        data: {
+          activity: `Account ${account.username} created`,
+          changes,
+          involvedUser: {
+            connect: { uuid: user.userId },
+          },
+        },
+      });
+    }
 
     return createdUser;
   } catch (error) {
@@ -142,12 +154,18 @@ async function updateAccount(uuid, data, user) {
         select,
       });
 
+      const activity = changes
+        .map(
+          ({ field, oldValue, newValue }) =>
+            `${field} changed from "${oldValue}" to "${newValue}"`,
+        )
+        .join(", ");
+
       // Create account log
       if (user?.userId) {
         await tx.accountLogs.create({
           data: {
-            activity: `Account ${account.username} updated`,
-            changes,
+            activity,
             involvedUser: {
               connect: { uuid: user.userId },
             },

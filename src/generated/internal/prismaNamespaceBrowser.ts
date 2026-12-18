@@ -53,6 +53,7 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   refreshToken: 'refreshToken',
   roles: 'roles',
+  files: 'files',
   departments: 'departments',
   positions: 'positions',
   accounts: 'accounts',
@@ -102,6 +103,7 @@ export const RolesScalarFieldEnum = {
   createdAt: 'createdAt',
   allowGradingSystem: 'allowGradingSystem',
   allowInventorySystemAccess: 'allowInventorySystemAccess',
+  allowInventorySystemView: 'allowInventorySystemView',
   allowInventorySystemAdd: 'allowInventorySystemAdd',
   allowInventorySystemEdit: 'allowInventorySystemEdit',
   allowInventorySystemDelete: 'allowInventorySystemDelete',
@@ -110,18 +112,21 @@ export const RolesScalarFieldEnum = {
   allowRequestForPurchaseAccess: 'allowRequestForPurchaseAccess',
   allowRequestForPurchaseAdd: 'allowRequestForPurchaseAdd',
   allowRequestForPurchaseEdit: 'allowRequestForPurchaseEdit',
+  allowRequestForPurchaseDelete: 'allowRequestForPurchaseDelete',
   allowRequestForPurchaseCancel: 'allowRequestForPurchaseCancel',
   allowRequestForPurchasePost: 'allowRequestForPurchasePost',
   allowRequestForPurchaseSendEmail: 'allowRequestForPurchaseSendEmail',
   allowFixedAssetAccess: 'allowFixedAssetAccess',
   allowFixedAssetAdd: 'allowFixedAssetAdd',
   allowFixedAssetEdit: 'allowFixedAssetEdit',
+  allowFixedAssetDelete: 'allowFixedAssetDelete',
   allowFixedAssetCancel: 'allowFixedAssetCancel',
   allowFixedAssetPost: 'allowFixedAssetPost',
   allowFixedAssetSendEmail: 'allowFixedAssetSendEmail',
   allowUMAccess: 'allowUMAccess',
   allowUMAdd: 'allowUMAdd',
   allowUMEdit: 'allowUMEdit',
+  allowUMDelete: 'allowUMDelete',
   allowLibrariesAccess: 'allowLibrariesAccess',
   allowLibrariesAdd: 'allowLibrariesAdd',
   allowLibrariesEdit: 'allowLibrariesEdit',
@@ -129,6 +134,20 @@ export const RolesScalarFieldEnum = {
 } as const
 
 export type RolesScalarFieldEnum = (typeof RolesScalarFieldEnum)[keyof typeof RolesScalarFieldEnum]
+
+
+export const FilesScalarFieldEnum = {
+  id: 'id',
+  fileName: 'fileName',
+  originalName: 'originalName',
+  destination: 'destination',
+  assetId: 'assetId',
+  createdAt: 'createdAt',
+  mimeType: 'mimeType',
+  size: 'size'
+} as const
+
+export type FilesScalarFieldEnum = (typeof FilesScalarFieldEnum)[keyof typeof FilesScalarFieldEnum]
 
 
 export const DepartmentsScalarFieldEnum = {
@@ -338,6 +357,16 @@ export const rolesOrderByRelevanceFieldEnum = {
 } as const
 
 export type rolesOrderByRelevanceFieldEnum = (typeof rolesOrderByRelevanceFieldEnum)[keyof typeof rolesOrderByRelevanceFieldEnum]
+
+
+export const filesOrderByRelevanceFieldEnum = {
+  fileName: 'fileName',
+  originalName: 'originalName',
+  destination: 'destination',
+  mimeType: 'mimeType'
+} as const
+
+export type filesOrderByRelevanceFieldEnum = (typeof filesOrderByRelevanceFieldEnum)[keyof typeof filesOrderByRelevanceFieldEnum]
 
 
 export const departmentsOrderByRelevanceFieldEnum = {
