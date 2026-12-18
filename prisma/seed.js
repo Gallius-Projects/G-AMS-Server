@@ -43,6 +43,9 @@ async function main() {
     }
 
     if (officesCount === 0) {
+      // Create offices
+      console.log("Creating offices...");
+
       const offices = [
         {
           name: "Gallius Shared Services, OPC",
@@ -96,11 +99,17 @@ async function main() {
 
     // Auto-seed a default user if there are none (user-friendly development workflow)
     if (usersCount === 0) {
+      // Create users
+      console.log("Creating users...");
+
       const departmentsCount = await prisma.departments.count();
       const positionsCount = await prisma.positions.count();
       const rolesCount = await prisma.roles.count();
 
       if (departmentsCount === 0) {
+        // Create departments
+        console.log("Creating departments...");
+
         const departments = [
           {
             name: "Information Technology",
@@ -200,6 +209,9 @@ async function main() {
       }
 
       if (positionsCount === 0) {
+        // Create positions
+        console.log("Creating positions...");
+
         const positions = [
           {
             name: "IT Specialist",
@@ -323,6 +335,8 @@ async function main() {
             role: "superadmin",
             allowGradingSystem: true,
             allowInventorySystemAccess: true,
+            allowInventorySystemAttach: true,
+            allowInventorySystemView: true,
             allowInventorySystemAdd: true,
             allowInventorySystemEdit: true,
             allowInventorySystemDelete: true,
@@ -331,18 +345,21 @@ async function main() {
             allowRequestForPurchaseAccess: true,
             allowRequestForPurchaseAdd: true,
             allowRequestForPurchaseEdit: true,
+            allowRequestForPurchaseDelete: true,
             allowRequestForPurchaseCancel: true,
             allowRequestForPurchasePost: true,
             allowRequestForPurchaseSendEmail: true,
             allowFixedAssetAccess: true,
             allowFixedAssetAdd: true,
             allowFixedAssetEdit: true,
+            allowFixedAssetDelete: true,
             allowFixedAssetCancel: true,
             allowFixedAssetPost: true,
             allowFixedAssetSendEmail: true,
             allowUMAccess: true,
             allowUMAdd: true,
             allowUMEdit: true,
+            allowUMDelete: true,
             allowLibrariesAccess: true,
             allowLibrariesAdd: true,
             allowLibrariesEdit: true,
@@ -352,14 +369,17 @@ async function main() {
             role: "admin",
             allowGradingSystem: true,
             allowInventorySystemAccess: true,
+            allowInventorySystemAttach: true,
+            allowInventorySystemView: true,
             allowInventorySystemAdd: true,
             allowInventorySystemEdit: true,
             allowInventorySystemDelete: false,
-            allowInventorySystemVoid: false,
+            allowInventorySystemVoid: true,
             allowInventorySystemViewAuditTrail: true,
             allowRequestForPurchaseAccess: true,
             allowRequestForPurchaseAdd: true,
             allowRequestForPurchaseEdit: true,
+            allowRequestForPurchaseDelete: false,
             allowRequestForPurchaseCancel: false,
             allowRequestForPurchasePost: false,
             allowRequestForPurchaseSendEmail: false,
@@ -372,15 +392,18 @@ async function main() {
             allowUMAccess: false,
             allowUMAdd: false,
             allowUMEdit: false,
-            allowLibrariesAccess: true,
-            allowLibrariesAdd: true,
-            allowLibrariesEdit: true,
+            allowUMDelete: false,
+            allowLibrariesAccess: false,
+            allowLibrariesAdd: false,
+            allowLibrariesEdit: false,
             allowLibrariesDelete: false,
           },
           {
             role: "user",
             allowGradingSystem: false,
             allowInventorySystemAccess: true,
+            allowInventorySystemAttach: false,
+            allowInventorySystemView: false,
             allowInventorySystemAdd: false,
             allowInventorySystemEdit: false,
             allowInventorySystemDelete: false,
@@ -389,18 +412,21 @@ async function main() {
             allowRequestForPurchaseAccess: false,
             allowRequestForPurchaseAdd: false,
             allowRequestForPurchaseEdit: false,
+            allowRequestForPurchaseDelete: false,
             allowRequestForPurchaseCancel: false,
             allowRequestForPurchasePost: false,
             allowRequestForPurchaseSendEmail: false,
             allowFixedAssetAccess: false,
             allowFixedAssetAdd: false,
             allowFixedAssetEdit: false,
+            allowFixedAssetDelete: false,
             allowFixedAssetCancel: false,
             allowFixedAssetPost: false,
             allowFixedAssetSendEmail: false,
             allowUMAccess: false,
             allowUMAdd: false,
             allowUMEdit: false,
+            allowUMDelete: false,
             allowLibrariesAccess: false,
             allowLibrariesAdd: false,
             allowLibrariesEdit: false,
@@ -431,6 +457,9 @@ async function main() {
 
         console.log("✅ Roles created successfully");
       }
+
+      // Create user
+      console.log("Creating user...");
 
       try {
         const employee = await prisma.employees.create({
@@ -484,6 +513,9 @@ async function main() {
     console.log("✅ User created successfully");
 
     if (categoriesCount === 0) {
+      // Create categories
+      console.log("Creating categories...");
+
       const categories = [
         {
           name: "Monitor",
@@ -612,6 +644,9 @@ async function main() {
     }
 
     if (brandsCount === 0) {
+      // Create brands
+      console.log("Creating brands...");
+
       const brands = [
         "A1Tech",
         "A4Tech",
@@ -680,6 +715,9 @@ async function main() {
     }
 
     if (suppliersCount === 0) {
+      // Create suppliers
+      console.log("Creating suppliers...");
+
       const suppliers = [
         {
           name: "Columbia Technologies Inc",
@@ -857,6 +895,9 @@ async function main() {
     }
 
     if (locationsCount === 0) {
+      // Create locations
+      console.log("Creating locations...");
+
       const locations = [
         {
           name: "Robinson Summit Center",
